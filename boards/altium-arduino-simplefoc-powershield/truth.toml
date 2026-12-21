@@ -21,7 +21,6 @@ source = "coordinate lines after the M48 header in SimpleFOCDriver.TXT (T1 57 + 
 
 [[facts]]
 name = "outline_width"
-xfail = "board outline is drawn on Altium mechanical layer 1 (SimpleFOCDriver.GM1); it is not identified as the profile layer, so inspect reports no outline (status blocked, layer_outline_missing)"
 command = "inspect"
 path = "data.board.outline.width_nm"
 op = "approx"
@@ -31,7 +30,6 @@ source = "centerline bbox of all draws in SimpleFOCDriver.GM1 (mechanical 1 boar
 
 [[facts]]
 name = "outline_height"
-xfail = "board outline is drawn on Altium mechanical layer 1 (SimpleFOCDriver.GM1); it is not identified as the profile layer, so inspect reports no outline (status blocked, layer_outline_missing)"
 command = "inspect"
 path = "data.board.outline.height_nm"
 op = "approx"

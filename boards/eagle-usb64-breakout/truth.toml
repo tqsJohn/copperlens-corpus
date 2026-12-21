@@ -5,7 +5,6 @@ unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-xfail = "EAGLE 9.6 default CAM without X2 attributes; copper_top.gbr / copper_bottom.gbr are not role-identified by file name or %IN name (layer_role_unknown), so no copper layer is counted"
 command = "inspect"
 path = "data.board.copper_layer_count"
 op = "eq"
@@ -30,7 +29,6 @@ source = "10 members in board.zip (zip listing)"
 
 [[facts]]
 name = "outline_width"
-xfail = "EAGLE 9.6 default CAM without X2 attributes; profile.gbr is not identified as the profile layer (layer_outline_missing)"
 command = "inspect"
 path = "data.board.outline.width_nm"
 op = "approx"
@@ -40,7 +38,6 @@ source = "bbox of profile.gbr draw geometry incl. arc extrema (one-off script ou
 
 [[facts]]
 name = "outline_height"
-xfail = "EAGLE 9.6 default CAM without X2 attributes; profile.gbr is not identified as the profile layer (layer_outline_missing)"
 command = "inspect"
 path = "data.board.outline.height_nm"
 op = "approx"
