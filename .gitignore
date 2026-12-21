@@ -1,0 +1,9 @@
+.workflow/
+__pycache__/
+*.py[cod]
+/corpus-results/
+/baseline/
+/.corpus-work/
+.DS_Store
+Thumbs.db
+.maestroignore

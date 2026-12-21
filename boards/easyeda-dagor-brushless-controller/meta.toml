@@ -1,0 +1,91 @@
+schema_version = 1
+id = "easyeda-dagor-brushless-controller"
+title = "Dagor Brushless Controller Alpha 2.7 (ESP32 BLDC controller, 4-layer)"
+eda = "easyeda"
+eda_version = "6.5.42"
+eda_version_source = "Gerber_TopLayer.GTL: G04 EasyEDA v6.5.42, 2024-06-19 17:53:58*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/byDagor/Dagor-Brushless-Controller"
+source_commit = "7ed3c2f8b59181543c62872d1792d43e3d374eac"
+source_url = "https://github.com/byDagor/Dagor-Brushless-Controller/tree/7ed3c2f8b59181543c62872d1792d43e3d374eac/HW/Dagor%20Controler%20Alpha/2.7/Gerber"
+license = "MIT"
+license_url = "https://github.com/byDagor/Dagor-Brushless-Controller/blob/7ed3c2f8b59181543c62872d1792d43e3d374eac/LICENSE"
+license_evidence = "LICENSE@7ed3c2f8b59181543c62872d1792d43e3d374eac is the MIT license text (Copyright (c) 2020 David Gonzalez); GitHub reports MIT; README.md@7ed3c2f8b59181543c62872d1792d43e3d374eac has no license or hardware carve-out; no LICENSE under HW/."
+attribution = "David Gonzalez (Dagor project)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "650186f4b3a308cb7a9f9fbac0eb1a0e460d630f3c96b5ccefb36ef1529e72fc"
+board_zip_sha256 = "7c52247b1f4d7e55e28ca35eb49cb452f62709eaea434a6a176031c057936494"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). EasyEDA Std export of board revision 2.7. Excluded: How-to-order-PCB.txt, Gerber_DocumentLayer.GDL (documentation layer) and Drill_PTH_Through_Via.DRL, which is redundant: all of its 445 hits (same tool diameter and coordinates) are also in Drill_PTH_Through.DRL. The header line with two 32-hex identifiers is EasyEDA document metadata, reviewed as not personal data."
+
+[[files]]
+member = "Drill_PTH_Through.DRL"
+sha256 = "4439ccc002101c8aac835d1a19738dc4def24629e6bf9bd9906abdbe2bcb4f21"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Drill_PTH_Through.DRL"
+upstream_sha256 = "4439ccc002101c8aac835d1a19738dc4def24629e6bf9bd9906abdbe2bcb4f21"
+
+[[files]]
+member = "Gerber_BoardOutlineLayer.GKO"
+sha256 = "796acd4590cf4ff71ac7dfbd61c0d32325a6da0548d0c550d4e255a82694f5a0"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_BoardOutlineLayer.GKO"
+upstream_sha256 = "796acd4590cf4ff71ac7dfbd61c0d32325a6da0548d0c550d4e255a82694f5a0"
+
+[[files]]
+member = "Gerber_BottomLayer.GBL"
+sha256 = "badedeb63474056fd843df5cf9d84e06a5a610dbf2d2017cb1128bd69826f92c"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_BottomLayer.GBL"
+upstream_sha256 = "badedeb63474056fd843df5cf9d84e06a5a610dbf2d2017cb1128bd69826f92c"
+
+[[files]]
+member = "Gerber_BottomPasteMaskLayer.GBP"
+sha256 = "57283eea36940ea7dd19a0e442a690faf2a404be188699fb74eb6f1c320a27b9"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_BottomPasteMaskLayer.GBP"
+upstream_sha256 = "57283eea36940ea7dd19a0e442a690faf2a404be188699fb74eb6f1c320a27b9"
+
+[[files]]
+member = "Gerber_BottomSilkscreenLayer.GBO"
+sha256 = "489d39db6554f827375bc537f5d2faf0226ef804bff467f60bd2d167f60f456b"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_BottomSilkscreenLayer.GBO"
+upstream_sha256 = "489d39db6554f827375bc537f5d2faf0226ef804bff467f60bd2d167f60f456b"
+
+[[files]]
+member = "Gerber_BottomSolderMaskLayer.GBS"
+sha256 = "83250dec82d55359d2a11296c1231b20df7762a3b1e4ac6d889e09e697f3083e"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_BottomSolderMaskLayer.GBS"
+upstream_sha256 = "83250dec82d55359d2a11296c1231b20df7762a3b1e4ac6d889e09e697f3083e"
+
+[[files]]
+member = "Gerber_InnerLayer1.G1"
+sha256 = "d8e2a1ce3e514b9f1362855978850ddb9680d37f04b42527e90bb3a4919efdac"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_InnerLayer1.G1"
+upstream_sha256 = "d8e2a1ce3e514b9f1362855978850ddb9680d37f04b42527e90bb3a4919efdac"
+
+[[files]]
+member = "Gerber_InnerLayer2.G2"
+sha256 = "32a98e6105c6a530f2f55fe58f7404f1bac23bc6f59fbb9087edc1346667b90e"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_InnerLayer2.G2"
+upstream_sha256 = "32a98e6105c6a530f2f55fe58f7404f1bac23bc6f59fbb9087edc1346667b90e"
+
+[[files]]
+member = "Gerber_TopLayer.GTL"
+sha256 = "0f4117259a9e4e7e9473db9ff64ccc867d243e5ed15ca6b98dee556efced8a2c"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_TopLayer.GTL"
+upstream_sha256 = "0f4117259a9e4e7e9473db9ff64ccc867d243e5ed15ca6b98dee556efced8a2c"
+
+[[files]]
+member = "Gerber_TopPasteMaskLayer.GTP"
+sha256 = "3c91e807d8f5f9beb07bf77918a22fafea49a94e6204dc5c8ccb7dbbcc0e7451"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_TopPasteMaskLayer.GTP"
+upstream_sha256 = "3c91e807d8f5f9beb07bf77918a22fafea49a94e6204dc5c8ccb7dbbcc0e7451"
+
+[[files]]
+member = "Gerber_TopSilkscreenLayer.GTO"
+sha256 = "b036c1813190d7407a6dea52c487e817e0131668f654942ce599dff08f11aa21"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_TopSilkscreenLayer.GTO"
+upstream_sha256 = "b036c1813190d7407a6dea52c487e817e0131668f654942ce599dff08f11aa21"
+
+[[files]]
+member = "Gerber_TopSolderMaskLayer.GTS"
+sha256 = "003dbc3b4674a53e59e8931b51bff5a6e64e7d2bf4d7a0e0ace14392ee22af0b"
+upstream_path = "HW/Dagor Controler Alpha/2.7/Gerber/Gerber_TopSolderMaskLayer.GTS"
+upstream_sha256 = "003dbc3b4674a53e59e8931b51bff5a6e64e7d2bf4d7a0e0ace14392ee22af0b"

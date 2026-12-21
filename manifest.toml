@@ -1,0 +1,146 @@
+# Corpus manifest: policy enforced by `python3 runner/corpus_runner.py verify`,
+# run parameters used by `run`, and the list of boards.
+schema_version = 1
+
+[policy]
+license_whitelist = [
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "0BSD",
+  "CC0-1.0",
+  "CC-BY-3.0",
+  "CC-BY-4.0",
+  "Apache-2.0",
+  "CERN-OHL-P-2.0",
+  "CC-BY-SA-3.0",
+  "CC-BY-SA-4.0",
+  "CERN-OHL-S-2.0",
+  "CERN-OHL-W-2.0",
+]
+# Licenses that require boards/<id>/NOTICE (attribution / change notes).
+notice_required = [
+  "CC-BY-3.0",
+  "CC-BY-4.0",
+  "CC-BY-SA-3.0",
+  "CC-BY-SA-4.0",
+  "Apache-2.0",
+  "CERN-OHL-P-2.0",
+  "CERN-OHL-S-2.0",
+  "CERN-OHL-W-2.0",
+]
+# Share-alike licenses: the whole board directory is distributed under the upstream license.
+share_alike = [
+  "CC-BY-SA-3.0",
+  "CC-BY-SA-4.0",
+  "CERN-OHL-S-2.0",
+  "CERN-OHL-W-2.0",
+]
+categories = ["kicad", "eagle", "altium", "easyeda-legacy"]
+min_boards_per_category = 3
+min_boards_total = 12
+min_truth_facts = 3
+max_board_zip_bytes = 20971520
+max_member_bytes = 134217728
+max_total_uncompressed_bytes = 268435456
+max_members = 4096
+max_compression_ratio = 200
+forbidden_keywords = [
+  "Confidential",
+  "Proprietary",
+  "ITAR",
+  "EAR99",
+  "Export Controlled",
+  "Internal Use Only",
+  "NDA",
+]
+
+[policy.category_eda]
+kicad = ["kicad"]
+eagle = ["eagle"]
+altium = ["altium", "circuitmaker", "protel"]
+easyeda-legacy = ["easyeda", "diptrace", "allegro", "orcad", "siemens", "designspark"]
+
+[run]
+audit_profile = "jlcpcb"
+repeat = 3
+render_dpi = 600
+drift_threshold = 0.15
+# Seconds per invocation (slowest real command: about 2 s). A timeout skips that command's
+# remaining repetitions, so a fully hung corpus costs boards x 4 x timeout_s: 12 x 4 x 60 s = 48 min,
+# inside the nightly template's run-step budget (timeout-minutes: 55). Keep both in step.
+timeout_s = 60
+
+# [[boards]] entries: id, eda, category, path = "boards/<id>", optional audit_profile
+
+[[boards]]
+id = "altium-arduino-simplefoc-powershield"
+eda = "altium"
+category = "altium"
+path = "boards/altium-arduino-simplefoc-powershield"
+
+[[boards]]
+id = "altium-fpd-linkiii-raspberry-hw"
+eda = "altium"
+category = "altium"
+path = "boards/altium-fpd-linkiii-raspberry-hw"
+
+[[boards]]
+id = "altium-vision-fpga-som"
+eda = "altium"
+category = "altium"
+path = "boards/altium-vision-fpga-som"
+
+[[boards]]
+id = "eagle-gyw-555-timer"
+eda = "eagle"
+category = "eagle"
+path = "boards/eagle-gyw-555-timer"
+
+[[boards]]
+id = "eagle-tiny-tdr"
+eda = "eagle"
+category = "eagle"
+path = "boards/eagle-tiny-tdr"
+
+[[boards]]
+id = "eagle-usb64-breakout"
+eda = "eagle"
+category = "eagle"
+path = "boards/eagle-usb64-breakout"
+
+[[boards]]
+id = "easyeda-dagor-brushless-controller"
+eda = "easyeda"
+category = "easyeda-legacy"
+path = "boards/easyeda-dagor-brushless-controller"
+
+[[boards]]
+id = "easyeda-hystepper"
+eda = "easyeda"
+category = "easyeda-legacy"
+path = "boards/easyeda-hystepper"
+
+[[boards]]
+id = "easyeda-picow-copter"
+eda = "easyeda"
+category = "easyeda-legacy"
+path = "boards/easyeda-picow-copter"
+
+[[boards]]
+id = "kicad-allpixel-mini"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-allpixel-mini"
+
+[[boards]]
+id = "kicad-simplebus2-buzzer"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-simplebus2-buzzer"
+
+[[boards]]
+id = "kicad-tv070wxm-hat"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-tv070wxm-hat"

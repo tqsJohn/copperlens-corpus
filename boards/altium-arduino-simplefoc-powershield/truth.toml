@@ -1,0 +1,48 @@
+schema_version = 1
+board = "altium-arduino-simplefoc-powershield"
+expected_status = "ok"
+unrecognized_ok = []
+
+[[facts]]
+name = "copper_layer_count"
+command = "inspect"
+path = "data.board.copper_layer_count"
+op = "eq"
+expect = 2
+source = "2 copper Gerbers SimpleFOCDriver.GTL/.GBL carrying G04 Layer_Physical_Order=1/2 (one-off script); README describes a 2-layer shield"
+
+[[facts]]
+name = "total_hits"
+command = "inspect"
+path = "data.board.holes.total_hits"
+op = "eq"
+expect = 99
+source = "coordinate lines after the M48 header in SimpleFOCDriver.TXT (T1 57 + T2 37 + T3 5), no G85/rout segments (one-off script)"
+
+[[facts]]
+name = "outline_width"
+xfail = "board outline is drawn on Altium mechanical layer 1 (SimpleFOCDriver.GM1); it is not identified as the profile layer, so inspect reports no outline (status blocked, layer_outline_missing)"
+command = "inspect"
+path = "data.board.outline.width_nm"
+op = "approx"
+expect = 58881518
+abs_tol = 500000
+source = "centerline bbox of all draws in SimpleFOCDriver.GM1 (mechanical 1 board outline), inch %FSLAX25Y25% (one-off script)"
+
+[[facts]]
+name = "outline_height"
+xfail = "board outline is drawn on Altium mechanical layer 1 (SimpleFOCDriver.GM1); it is not identified as the profile layer, so inspect reports no outline (status blocked, layer_outline_missing)"
+command = "inspect"
+path = "data.board.outline.height_nm"
+op = "approx"
+expect = 53000148
+abs_tol = 500000
+source = "centerline bbox of all draws in SimpleFOCDriver.GM1, inch %FSLAX25Y25% (one-off script); README states 53mm x 60mm"
+
+[[facts]]
+name = "files_count"
+command = "inspect"
+path = "len(data.files)"
+op = "eq"
+expect = 10
+source = "number of members in board.zip (10 Gerber/Excellon files)"

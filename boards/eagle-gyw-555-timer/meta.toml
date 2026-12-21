@@ -1,0 +1,79 @@
+schema_version = 1
+id = "eagle-gyw-555-timer"
+title = "GYW Electro Curriculum 555 timer module (02. Időzítő modul)"
+eda = "eagle"
+eda_version = "9.0.0"
+eda_version_source = "copper_top.gbr: G04 #@! %TF.GenerationSoftware,Autodesk,EAGLE,9.0.0*"
+category = "eagle"
+source_repo = "https://github.com/GanzYouthWorkshop/GYW-Electro-Curriculum"
+source_commit = "bf388911916acfbd988aefcdc4d9a512d7956835"
+source_url = "https://github.com/GanzYouthWorkshop/GYW-Electro-Curriculum/tree/bf388911916acfbd988aefcdc4d9a512d7956835/modules/02.%20Id%C5%91z%C3%ADt%C5%91%20modul/outputs"
+license = "MIT"
+license_url = "https://github.com/GanzYouthWorkshop/GYW-Electro-Curriculum/blob/bf388911916acfbd988aefcdc4d9a512d7956835/LICENSE"
+license_evidence = "LICENSE@bf388911916acfbd988aefcdc4d9a512d7956835 (repository root) is the MIT License text (Copyright (c) 2019 Ganz Youth Workshop); README.md and DESCRIPTION have no other license terms"
+attribution = "Ganz Youth Workshop"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "cd11c67685c47b7c85e6e82bde2073b5c77fb33a98e42a185f29da0799636380"
+board_zip_sha256 = "dccd5dbacc7e8015b35f4ef3fd1353dc3f4ee2824898190622ff06cb1dca2f35"
+notes = "Repacked: 9 Gerber files and drills.xln from the module outputs/ directory. The upstream gerber_job.gbrjob in that directory was not included because its owner text field holds a personal name and e-mail address. All included files are byte-identical to upstream."
+
+[[files]]
+member = "copper_bottom.gbr"
+sha256 = "c082fb00884c628c6b8bdb29570de0737a7f2645ac778756706e4cf7c0016f3e"
+upstream_path = "modules/02. Időzítő modul/outputs/copper_bottom.gbr"
+upstream_sha256 = "c082fb00884c628c6b8bdb29570de0737a7f2645ac778756706e4cf7c0016f3e"
+
+[[files]]
+member = "copper_top.gbr"
+sha256 = "1257f73756be275f1d92f9d2796fdeb7d59255d693a809214b192f49efade18f"
+upstream_path = "modules/02. Időzítő modul/outputs/copper_top.gbr"
+upstream_sha256 = "1257f73756be275f1d92f9d2796fdeb7d59255d693a809214b192f49efade18f"
+
+[[files]]
+member = "drills.xln"
+sha256 = "28f275d576b09dab3c6cd77d330f43709beb704fd07f5744c815513bd25bb276"
+upstream_path = "modules/02. Időzítő modul/outputs/drills.xln"
+upstream_sha256 = "28f275d576b09dab3c6cd77d330f43709beb704fd07f5744c815513bd25bb276"
+
+[[files]]
+member = "profile.gbr"
+sha256 = "8d6c61b62ff2484057ce79e3d769b3e16d37b5d7fbcaf6526671788aa607cc49"
+upstream_path = "modules/02. Időzítő modul/outputs/profile.gbr"
+upstream_sha256 = "8d6c61b62ff2484057ce79e3d769b3e16d37b5d7fbcaf6526671788aa607cc49"
+
+[[files]]
+member = "silkscreen_bottom.gbr"
+sha256 = "958bce47431aef02e1556d996c79d927df37c16a384a5c9f9fe59e83a678a500"
+upstream_path = "modules/02. Időzítő modul/outputs/silkscreen_bottom.gbr"
+upstream_sha256 = "958bce47431aef02e1556d996c79d927df37c16a384a5c9f9fe59e83a678a500"
+
+[[files]]
+member = "silkscreen_top.gbr"
+sha256 = "572398c3c7207b04245d23d6722740edc2011fd3cdda895bc58e2db68f7abaa9"
+upstream_path = "modules/02. Időzítő modul/outputs/silkscreen_top.gbr"
+upstream_sha256 = "572398c3c7207b04245d23d6722740edc2011fd3cdda895bc58e2db68f7abaa9"
+
+[[files]]
+member = "soldermask_bottom.gbr"
+sha256 = "5f3448d505e33dba07d3852c46135b053e4e564db7e76a27f2e9fd7e8382094b"
+upstream_path = "modules/02. Időzítő modul/outputs/soldermask_bottom.gbr"
+upstream_sha256 = "5f3448d505e33dba07d3852c46135b053e4e564db7e76a27f2e9fd7e8382094b"
+
+[[files]]
+member = "soldermask_top.gbr"
+sha256 = "9c6458fc0adae14ebefc91b8e0650fc3ab956e30beda2d07f8151f881171c113"
+upstream_path = "modules/02. Időzítő modul/outputs/soldermask_top.gbr"
+upstream_sha256 = "9c6458fc0adae14ebefc91b8e0650fc3ab956e30beda2d07f8151f881171c113"
+
+[[files]]
+member = "solderpaste_bottom.gbr"
+sha256 = "e688940bd90cce91ad13d10fd2dd054368d8a937bd913c78e44305dde5b7a23d"
+upstream_path = "modules/02. Időzítő modul/outputs/solderpaste_bottom.gbr"
+upstream_sha256 = "e688940bd90cce91ad13d10fd2dd054368d8a937bd913c78e44305dde5b7a23d"
+
+[[files]]
+member = "solderpaste_top.gbr"
+sha256 = "2fe4d1d50cd7893abbc87f96f9abf76bc090f49a5c33ee043cb9f0c29512fa54"
+upstream_path = "modules/02. Időzítő modul/outputs/solderpaste_top.gbr"
+upstream_sha256 = "2fe4d1d50cd7893abbc87f96f9abf76bc090f49a5c33ee043cb9f0c29512fa54"

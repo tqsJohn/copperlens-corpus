@@ -1,0 +1,91 @@
+schema_version = 1
+id = "kicad-simplebus2-buzzer"
+title = "simplebus2-intercom buzzer board"
+eda = "kicad"
+eda_version = "6.0.2"
+eda_version_source = "buzzer-F_Cu.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,6.0.2+dfsg-1*%"
+category = "kicad"
+source_repo = "https://github.com/plusvic/simplebus2-intercom"
+source_commit = "d3a0fd15acb94dc279f4a11ddfe211b590f1c61a"
+source_url = "https://github.com/plusvic/simplebus2-intercom/tree/d3a0fd15acb94dc279f4a11ddfe211b590f1c61a/buzzer/pcb"
+license = "CC0-1.0"
+license_url = "https://github.com/plusvic/simplebus2-intercom/blob/d3a0fd15acb94dc279f4a11ddfe211b590f1c61a/LICENSE.md"
+license_evidence = "LICENSE.md@d3a0fd15acb94dc279f4a11ddfe211b590f1c61a (repository root) is the CC0 1.0 Universal text; README.md and buzzer/README.md contain no other license terms"
+attribution = "plusvic (simplebus2-intercom)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "da481d099cb2e88be3ee713c28499b106519e02443a5fffe99c9ec86dd7f617d"
+board_zip_sha256 = "4454cb853fa3ff4c94b9c06287cb637c1c1df597eb9e0b929350f2f49570d057"
+notes = "Repacked: the 9 Gerber files, 2 Excellon files and buzzer-job.gbrjob from buzzer/pcb/; the empty buzzer.txt and the KiCad design sources in that directory were not included. All included files are byte-identical to upstream."
+
+[[files]]
+member = "buzzer-B_Cu.gbr"
+sha256 = "37d6d2da096b121da8f80cd8557b8bf5387c846b35ed9044b3294cf3edce1083"
+upstream_path = "buzzer/pcb/buzzer-B_Cu.gbr"
+upstream_sha256 = "37d6d2da096b121da8f80cd8557b8bf5387c846b35ed9044b3294cf3edce1083"
+
+[[files]]
+member = "buzzer-B_Mask.gbr"
+sha256 = "d73b3c2804e4a6c4216c5d2e035bcc9f5522f23f33379b0f83ef6d03ab926be6"
+upstream_path = "buzzer/pcb/buzzer-B_Mask.gbr"
+upstream_sha256 = "d73b3c2804e4a6c4216c5d2e035bcc9f5522f23f33379b0f83ef6d03ab926be6"
+
+[[files]]
+member = "buzzer-B_Paste.gbr"
+sha256 = "ebe49aa36ec3d946327d67c6f7ea97183ccae1d0c3676e3ae31827f8815acf77"
+upstream_path = "buzzer/pcb/buzzer-B_Paste.gbr"
+upstream_sha256 = "ebe49aa36ec3d946327d67c6f7ea97183ccae1d0c3676e3ae31827f8815acf77"
+
+[[files]]
+member = "buzzer-B_Silkscreen.gbr"
+sha256 = "e6d325479453da3e6f7e235c1f79fe0f0aa97dfcf943aecf0c339de7f7b82408"
+upstream_path = "buzzer/pcb/buzzer-B_Silkscreen.gbr"
+upstream_sha256 = "e6d325479453da3e6f7e235c1f79fe0f0aa97dfcf943aecf0c339de7f7b82408"
+
+[[files]]
+member = "buzzer-Edge_Cuts.gbr"
+sha256 = "61b791a39414876fadef32b234241cd194da8242290ac79fba7c773be2618bd6"
+upstream_path = "buzzer/pcb/buzzer-Edge_Cuts.gbr"
+upstream_sha256 = "61b791a39414876fadef32b234241cd194da8242290ac79fba7c773be2618bd6"
+
+[[files]]
+member = "buzzer-F_Cu.gbr"
+sha256 = "faf422d7dff243c9d1187540d68715177b128b31a33f15a0fec81f83339c5e2e"
+upstream_path = "buzzer/pcb/buzzer-F_Cu.gbr"
+upstream_sha256 = "faf422d7dff243c9d1187540d68715177b128b31a33f15a0fec81f83339c5e2e"
+
+[[files]]
+member = "buzzer-F_Mask.gbr"
+sha256 = "c45f2b0c88e526186c51d21fc5f7e0262f5e77589d68835ed5cfc62bddcf5da1"
+upstream_path = "buzzer/pcb/buzzer-F_Mask.gbr"
+upstream_sha256 = "c45f2b0c88e526186c51d21fc5f7e0262f5e77589d68835ed5cfc62bddcf5da1"
+
+[[files]]
+member = "buzzer-F_Paste.gbr"
+sha256 = "f352e30f35e38fb0a84e377553f2425b5576aa7abbf050ac5fc2613e97295496"
+upstream_path = "buzzer/pcb/buzzer-F_Paste.gbr"
+upstream_sha256 = "f352e30f35e38fb0a84e377553f2425b5576aa7abbf050ac5fc2613e97295496"
+
+[[files]]
+member = "buzzer-F_Silkscreen.gbr"
+sha256 = "340c2d189d00004204d080f6edcf8f9e6512107820feb2914d72016d84a04dab"
+upstream_path = "buzzer/pcb/buzzer-F_Silkscreen.gbr"
+upstream_sha256 = "340c2d189d00004204d080f6edcf8f9e6512107820feb2914d72016d84a04dab"
+
+[[files]]
+member = "buzzer-NPTH.drl"
+sha256 = "a9f0faaa5876225ab6e3cf78efcc16952d50be0c51c6db62da355bd319bac56c"
+upstream_path = "buzzer/pcb/buzzer-NPTH.drl"
+upstream_sha256 = "a9f0faaa5876225ab6e3cf78efcc16952d50be0c51c6db62da355bd319bac56c"
+
+[[files]]
+member = "buzzer-PTH.drl"
+sha256 = "2f31c2f37f2e55d71eef0bae282a9251efa5478860b5edfeaf6ad1dd918d4704"
+upstream_path = "buzzer/pcb/buzzer-PTH.drl"
+upstream_sha256 = "2f31c2f37f2e55d71eef0bae282a9251efa5478860b5edfeaf6ad1dd918d4704"
+
+[[files]]
+member = "buzzer-job.gbrjob"
+sha256 = "7243af5445e608f4ef1c218eb3792312c051602324224acb2a3aaadf52eaace2"
+upstream_path = "buzzer/pcb/buzzer-job.gbrjob"
+upstream_sha256 = "7243af5445e608f4ef1c218eb3792312c051602324224acb2a3aaadf52eaace2"

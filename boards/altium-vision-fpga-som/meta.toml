@@ -1,0 +1,103 @@
+schema_version = 1
+id = "altium-vision-fpga-som"
+title = "Vision FPGA SoM (TINYMODULE-V3, 6-layer)"
+eda = "altium"
+eda_version = "20.1.11"
+eda_version_source = "TINYMODULE-V3_Copper_Signal_Top.gbr: %TF.GenerationSoftware,Altium Limited,Altium Designer,20.1.11 (218)*%"
+category = "altium"
+source_repo = "https://github.com/tinyvision-ai-inc/Vision-FPGA-SoM"
+source_commit = "ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a"
+source_url = "https://github.com/tinyvision-ai-inc/Vision-FPGA-SoM/tree/ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a/SoM/Boards/som/v3/Output%20Files"
+license = "MIT"
+license_url = "https://github.com/tinyvision-ai-inc/Vision-FPGA-SoM/blob/ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a/LICENSE"
+license_evidence = "LICENSE@ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a is the MIT license text (Copyright (c) 2019 tinyvision-ai-inc); GitHub reports MIT; README.md@ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a has no separate hardware license; no hardware-subdirectory LICENSE."
+attribution = "tinyvision-ai-inc"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "dd6a28ca109fbedf358909161323ceedeb8e9f2e29a49a10a7e2b3bd81973ebf"
+board_zip_sha256 = "bf71b56e3cd7ed4b293f1d9bde39af3bf5009ca843af649575ac91057ca015e0"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). Board revision som/v3: Gerber X2 layers (inch, %FSLAX26Y26%) from Output Files/GerberX2 plus the combined plated/non-plated Excellon Output Files/NC Drill/TINYMODULE-V3.TXT. Excluded as redundant: Gerber X2 drill files (PTH_Drill/NPTH_Drill .gbr, same 294+1 hits as the Excellon). Excluded: Altium reports and documentation/assembly Gerbers (Drawing_1, Drillmap_1, Keep-out, Pads_*, Mechanical_*)."
+
+[[files]]
+member = "TINYMODULE-V3.TXT"
+sha256 = "5890d9e13b960fa479024136b99453f32647202ade7b47a45a42fc76ad800ea1"
+upstream_path = "SoM/Boards/som/v3/Output Files/NC Drill/TINYMODULE-V3.TXT"
+upstream_sha256 = "5890d9e13b960fa479024136b99453f32647202ade7b47a45a42fc76ad800ea1"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_1.gbr"
+sha256 = "d7499dde4c9977faeee428154fb7a4068fe9b766a4d5df3ec854c069cec59258"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_1.gbr"
+upstream_sha256 = "d7499dde4c9977faeee428154fb7a4068fe9b766a4d5df3ec854c069cec59258"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_2.gbr"
+sha256 = "d8eeaa1b038f3719aee892fde58960394de0f3fb6f783c417327626336bfb56f"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_2.gbr"
+upstream_sha256 = "d8eeaa1b038f3719aee892fde58960394de0f3fb6f783c417327626336bfb56f"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_3.gbr"
+sha256 = "7b047eba7cb52f9edcda16cb9aad8863abfe8552e67827fe2dc1c68c4d29726c"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_3.gbr"
+upstream_sha256 = "7b047eba7cb52f9edcda16cb9aad8863abfe8552e67827fe2dc1c68c4d29726c"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_4.gbr"
+sha256 = "33140a339646e0d12f410e0a5fc391ecf7695aef835570587d3d14518890c2a1"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_4.gbr"
+upstream_sha256 = "33140a339646e0d12f410e0a5fc391ecf7695aef835570587d3d14518890c2a1"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_Bot.gbr"
+sha256 = "1535762bd275810dd77ee937052284f992586d7dd28d05996dc8445d75a80641"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_Bot.gbr"
+upstream_sha256 = "1535762bd275810dd77ee937052284f992586d7dd28d05996dc8445d75a80641"
+
+[[files]]
+member = "TINYMODULE-V3_Copper_Signal_Top.gbr"
+sha256 = "1adcdb92e034658ea9eb7e6057c476c86a9ca306be12ee4012bdeb0ff2ba41d6"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Copper_Signal_Top.gbr"
+upstream_sha256 = "1adcdb92e034658ea9eb7e6057c476c86a9ca306be12ee4012bdeb0ff2ba41d6"
+
+[[files]]
+member = "TINYMODULE-V3_Legend_Bot.gbr"
+sha256 = "aa30bfbbc7577936850e47164032dff9fb623765101a8a2e116e386a6453bd71"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Legend_Bot.gbr"
+upstream_sha256 = "aa30bfbbc7577936850e47164032dff9fb623765101a8a2e116e386a6453bd71"
+
+[[files]]
+member = "TINYMODULE-V3_Legend_Top.gbr"
+sha256 = "508661dbd499cca8c055064bcabf1aa515e36315453029819530ee34d1b315f9"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Legend_Top.gbr"
+upstream_sha256 = "508661dbd499cca8c055064bcabf1aa515e36315453029819530ee34d1b315f9"
+
+[[files]]
+member = "TINYMODULE-V3_Paste_Bot.gbr"
+sha256 = "57c09103a986b1876626ac5be1019475a440895ab46669d2ccce8309adf111d7"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Paste_Bot.gbr"
+upstream_sha256 = "57c09103a986b1876626ac5be1019475a440895ab46669d2ccce8309adf111d7"
+
+[[files]]
+member = "TINYMODULE-V3_Paste_Top.gbr"
+sha256 = "ebc2d9fb395c5c98261e5cd8ca593a68297c7f8fb1ba823bc9e02b01488cc7ec"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Paste_Top.gbr"
+upstream_sha256 = "ebc2d9fb395c5c98261e5cd8ca593a68297c7f8fb1ba823bc9e02b01488cc7ec"
+
+[[files]]
+member = "TINYMODULE-V3_Profile.gbr"
+sha256 = "18cec18449eb1b2f1df4031490d15306be6a13ed74cff5b54886da9564a5215d"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Profile.gbr"
+upstream_sha256 = "18cec18449eb1b2f1df4031490d15306be6a13ed74cff5b54886da9564a5215d"
+
+[[files]]
+member = "TINYMODULE-V3_Soldermask_Bot.gbr"
+sha256 = "f42102c73c9e2e069f0df9099bf43076fd58d181a83301f37f2f716f8793739d"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Soldermask_Bot.gbr"
+upstream_sha256 = "f42102c73c9e2e069f0df9099bf43076fd58d181a83301f37f2f716f8793739d"
+
+[[files]]
+member = "TINYMODULE-V3_Soldermask_Top.gbr"
+sha256 = "7f5f85aa81ac9b2463c3f35ced048ff034e263b0304d8b6f01be6f1cf64481b1"
+upstream_path = "SoM/Boards/som/v3/Output Files/GerberX2/TINYMODULE-V3_Soldermask_Top.gbr"
+upstream_sha256 = "7f5f85aa81ac9b2463c3f35ced048ff034e263b0304d8b6f01be6f1cf64481b1"

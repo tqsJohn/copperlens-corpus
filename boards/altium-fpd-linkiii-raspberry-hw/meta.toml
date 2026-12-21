@@ -1,0 +1,85 @@
+schema_version = 1
+id = "altium-fpd-linkiii-raspberry-hw"
+title = "FPD-Link III to Raspberry Pi CSI adapter (fpdlink2raspi, 4-layer)"
+eda = "altium"
+eda_version = "20.1.12"
+eda_version_source = "fpdlink2raspi_Copper_Signal_Top.gbr: %TF.GenerationSoftware,Altium Limited,Altium Designer,20.1.12 (249)*%"
+category = "altium"
+source_repo = "https://github.com/InES-HPMM/FPD-LinkIII_Raspberry_HW"
+source_commit = "ad1290789d75610de8e16953e364a523a6244d1a"
+source_url = "https://github.com/InES-HPMM/FPD-LinkIII_Raspberry_HW/tree/ad1290789d75610de8e16953e364a523a6244d1a/fpdlink2raspi/GerberX2"
+license = "MIT"
+license_url = "https://github.com/InES-HPMM/FPD-LinkIII_Raspberry_HW/blob/ad1290789d75610de8e16953e364a523a6244d1a/LICENSE"
+license_evidence = "LICENSE@ad1290789d75610de8e16953e364a523a6244d1a is the MIT license text (Copyright ZHAW InES - High Performance Multimedia); GitHub reports MIT; README.md@ad1290789d75610de8e16953e364a523a6244d1a has no license or hardware carve-out; no subdirectory LICENSE."
+attribution = "ZHAW InES - High Performance Multimedia"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "1be3acfe3b33a5a785fdd9ca2dcdb0f6e9bd196779e0b685b87bf5abb7afced5"
+board_zip_sha256 = "8e6c6dbe81f993e9301736898c2a82d425281fa96ac5b9b0909008376221a809"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). Board fpdlink2raspi only (the repo also contains piCam2fpdlink). Gerber X2 (mm, %FSLAX45Y45%) with Gerber drill files (PTH_Drill/NPTH_Drill .gbr, no Excellon upstream); the board has no legend layer upstream. Excluded: Altium reports (.REP/.RUL/.EXTREP/.apr/APR_LIB) and documentation/assembly Gerbers (Drawing_1, Drillmap_1, Keep-out, Pads_Top/Bot, Mechanical_*)."
+
+[[files]]
+member = "fpdlink2raspi_Copper_Signal_1.gbr"
+sha256 = "2a5db293a5c4e20d0c368a0a62114e3720fc31c103eb1e8ea9fa8cd4909fd0f3"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Copper_Signal_1.gbr"
+upstream_sha256 = "2a5db293a5c4e20d0c368a0a62114e3720fc31c103eb1e8ea9fa8cd4909fd0f3"
+
+[[files]]
+member = "fpdlink2raspi_Copper_Signal_2.gbr"
+sha256 = "d628a589940070c5e6b77ff5d9cb04d5e1b552b306c628d5d2b50e1ed9f63d64"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Copper_Signal_2.gbr"
+upstream_sha256 = "d628a589940070c5e6b77ff5d9cb04d5e1b552b306c628d5d2b50e1ed9f63d64"
+
+[[files]]
+member = "fpdlink2raspi_Copper_Signal_Bot.gbr"
+sha256 = "c19f61805c3b706e6cc61a3ab9ab5f1e483267e49495c0308099387842413299"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Copper_Signal_Bot.gbr"
+upstream_sha256 = "c19f61805c3b706e6cc61a3ab9ab5f1e483267e49495c0308099387842413299"
+
+[[files]]
+member = "fpdlink2raspi_Copper_Signal_Top.gbr"
+sha256 = "69f123f3066fc79df3d9c6dfb62ce1c7ea29718aa126bcc7730e31491e12e199"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Copper_Signal_Top.gbr"
+upstream_sha256 = "69f123f3066fc79df3d9c6dfb62ce1c7ea29718aa126bcc7730e31491e12e199"
+
+[[files]]
+member = "fpdlink2raspi_NPTH_Drill.gbr"
+sha256 = "7b6fba3291207e1f39fca57df41585b4536e91793c829f1aa4edbd2b99658ee2"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_NPTH_Drill.gbr"
+upstream_sha256 = "7b6fba3291207e1f39fca57df41585b4536e91793c829f1aa4edbd2b99658ee2"
+
+[[files]]
+member = "fpdlink2raspi_PTH_Drill.gbr"
+sha256 = "5089f960e2b5203c707210c0f3a5503f7af0f31beef0811763dd44ce70ea9a57"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_PTH_Drill.gbr"
+upstream_sha256 = "5089f960e2b5203c707210c0f3a5503f7af0f31beef0811763dd44ce70ea9a57"
+
+[[files]]
+member = "fpdlink2raspi_Paste_Bot.gbr"
+sha256 = "0cb787fa00f9a7461b88562a0a7e9a6f168d70fac56ad67913ae4c85b974eb5f"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Paste_Bot.gbr"
+upstream_sha256 = "0cb787fa00f9a7461b88562a0a7e9a6f168d70fac56ad67913ae4c85b974eb5f"
+
+[[files]]
+member = "fpdlink2raspi_Paste_Top.gbr"
+sha256 = "0425ce7b2a5cee601b2a2622c9ab6c4f5da79120a0da025372cb68c28d438c9d"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Paste_Top.gbr"
+upstream_sha256 = "0425ce7b2a5cee601b2a2622c9ab6c4f5da79120a0da025372cb68c28d438c9d"
+
+[[files]]
+member = "fpdlink2raspi_Profile.gbr"
+sha256 = "f24ab2e80c05b5f5d8b10a854de845452345cacdea9879551c64858a8b132bcc"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Profile.gbr"
+upstream_sha256 = "f24ab2e80c05b5f5d8b10a854de845452345cacdea9879551c64858a8b132bcc"
+
+[[files]]
+member = "fpdlink2raspi_Soldermask_Bot.gbr"
+sha256 = "8736bfa9e75cae6a8c7f935fe21c2ba79b69a990622c38aaeecf49c701ffcca3"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Soldermask_Bot.gbr"
+upstream_sha256 = "8736bfa9e75cae6a8c7f935fe21c2ba79b69a990622c38aaeecf49c701ffcca3"
+
+[[files]]
+member = "fpdlink2raspi_Soldermask_Top.gbr"
+sha256 = "5ce5c8b3f0098a535b86d549c8719d8961826c87e3eedd4b2f298fa4eac30d97"
+upstream_path = "fpdlink2raspi/GerberX2/fpdlink2raspi_Soldermask_Top.gbr"
+upstream_sha256 = "5ce5c8b3f0098a535b86d549c8719d8961826c87e3eedd4b2f298fa4eac30d97"

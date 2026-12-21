@@ -1,0 +1,103 @@
+schema_version = 1
+id = "kicad-tv070wxm-hat"
+title = "TV070WXM MIPI display adapter HAT for Raspberry Pi"
+eda = "kicad"
+eda_version = "9.0.9"
+eda_version_source = "tv070hat-F_Cu.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,9.0.9-9.0.9~ubuntu24.04.1*%"
+category = "kicad"
+source_repo = "https://github.com/ScandentLLC/tv070wxm-hat"
+source_commit = "2299914500a9d1bdfc43bdbb44e0e76727f3ea3b"
+source_url = "https://github.com/ScandentLLC/tv070wxm-hat/tree/2299914500a9d1bdfc43bdbb44e0e76727f3ea3b/gerbers"
+license = "CC0-1.0"
+license_url = "https://github.com/ScandentLLC/tv070wxm-hat/blob/2299914500a9d1bdfc43bdbb44e0e76727f3ea3b/LICENSE"
+license_evidence = "LICENSE@2299914500a9d1bdfc43bdbb44e0e76727f3ea3b (repository root) is the CC0 1.0 Universal text; README.md: files are licensed under CC0-1.0 unless otherwise specified, the only stated exception is the Linux kernel patch (GPLv2), not the gerbers/"
+attribution = "ScandentLLC (tv070wxm-hat)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "4a454294f499a7db33c5d0177d9946bafa313c82c378cca82ac087b83b6bf738"
+board_zip_sha256 = "e2b73b7dc02c4d65ce2daf04d53425eda5072eab38def0cd8ca8557c72aae5d0"
+notes = "Repacked: all 14 files of gerbers/, byte-identical to upstream."
+
+[[files]]
+member = "tv070hat-B_Cu.gbr"
+sha256 = "ed07385fdb267e0c6086962aea73de2e8028bef418c5ff48747a45dfe053c35d"
+upstream_path = "gerbers/tv070hat-B_Cu.gbr"
+upstream_sha256 = "ed07385fdb267e0c6086962aea73de2e8028bef418c5ff48747a45dfe053c35d"
+
+[[files]]
+member = "tv070hat-B_Mask.gbr"
+sha256 = "19cbedb02df867861d1337f62926064beed1ac640af93e7614e8fd8cf7debd7a"
+upstream_path = "gerbers/tv070hat-B_Mask.gbr"
+upstream_sha256 = "19cbedb02df867861d1337f62926064beed1ac640af93e7614e8fd8cf7debd7a"
+
+[[files]]
+member = "tv070hat-B_Paste.gbr"
+sha256 = "bde7fffaa95e0795bbca6b65fb887cf7279a901b9c4c9befbe41f1f1b9e22811"
+upstream_path = "gerbers/tv070hat-B_Paste.gbr"
+upstream_sha256 = "bde7fffaa95e0795bbca6b65fb887cf7279a901b9c4c9befbe41f1f1b9e22811"
+
+[[files]]
+member = "tv070hat-B_Silkscreen.gbr"
+sha256 = "2453384add3fdac20105591778b593b6ee6556f9b5b6b9370bf7edc9b43297ed"
+upstream_path = "gerbers/tv070hat-B_Silkscreen.gbr"
+upstream_sha256 = "2453384add3fdac20105591778b593b6ee6556f9b5b6b9370bf7edc9b43297ed"
+
+[[files]]
+member = "tv070hat-Edge_Cuts.gbr"
+sha256 = "3b726389514b01cd265b28ab08432accbbb94077949cb70fc4d5b1eae5caf0c0"
+upstream_path = "gerbers/tv070hat-Edge_Cuts.gbr"
+upstream_sha256 = "3b726389514b01cd265b28ab08432accbbb94077949cb70fc4d5b1eae5caf0c0"
+
+[[files]]
+member = "tv070hat-F_Cu.gbr"
+sha256 = "965e74267664754ef72580bbb344e76af121141d60e6c68ef4b2636337bce0d5"
+upstream_path = "gerbers/tv070hat-F_Cu.gbr"
+upstream_sha256 = "965e74267664754ef72580bbb344e76af121141d60e6c68ef4b2636337bce0d5"
+
+[[files]]
+member = "tv070hat-F_Mask.gbr"
+sha256 = "7ade40e71923949b3e32c72166a9c8259807a586df018c438743e5b0dda68e42"
+upstream_path = "gerbers/tv070hat-F_Mask.gbr"
+upstream_sha256 = "7ade40e71923949b3e32c72166a9c8259807a586df018c438743e5b0dda68e42"
+
+[[files]]
+member = "tv070hat-F_Paste.gbr"
+sha256 = "d2a0bb75379018e66a8ee698437beb639b2bc1e4159340015f575b3d61fb0109"
+upstream_path = "gerbers/tv070hat-F_Paste.gbr"
+upstream_sha256 = "d2a0bb75379018e66a8ee698437beb639b2bc1e4159340015f575b3d61fb0109"
+
+[[files]]
+member = "tv070hat-F_Silkscreen.gbr"
+sha256 = "9c212d47b9810051826a5766440f1b670962cf3439200016eaf8a184b5ab71c3"
+upstream_path = "gerbers/tv070hat-F_Silkscreen.gbr"
+upstream_sha256 = "9c212d47b9810051826a5766440f1b670962cf3439200016eaf8a184b5ab71c3"
+
+[[files]]
+member = "tv070hat-In1_Cu.gbr"
+sha256 = "8dfc7a26a0bef9e1a1775a999b12dce894911140b4f7dceea2120304eb0cf82d"
+upstream_path = "gerbers/tv070hat-In1_Cu.gbr"
+upstream_sha256 = "8dfc7a26a0bef9e1a1775a999b12dce894911140b4f7dceea2120304eb0cf82d"
+
+[[files]]
+member = "tv070hat-In2_Cu.gbr"
+sha256 = "cbfa6de63c79758642ef4394e45123ec59a0cc22be855984f600f85be39435c5"
+upstream_path = "gerbers/tv070hat-In2_Cu.gbr"
+upstream_sha256 = "cbfa6de63c79758642ef4394e45123ec59a0cc22be855984f600f85be39435c5"
+
+[[files]]
+member = "tv070hat-NPTH.drl"
+sha256 = "9ae272a04afb9c19e20fc9bdacf85b7100a792566dda64e8fc2d8dfda6738f53"
+upstream_path = "gerbers/tv070hat-NPTH.drl"
+upstream_sha256 = "9ae272a04afb9c19e20fc9bdacf85b7100a792566dda64e8fc2d8dfda6738f53"
+
+[[files]]
+member = "tv070hat-PTH.drl"
+sha256 = "c120e0b2cf9d7202aff3a5883a20307d2d9ee9e560d31e23480c25a1d74fdb23"
+upstream_path = "gerbers/tv070hat-PTH.drl"
+upstream_sha256 = "c120e0b2cf9d7202aff3a5883a20307d2d9ee9e560d31e23480c25a1d74fdb23"
+
+[[files]]
+member = "tv070hat-job.gbrjob"
+sha256 = "f1da0b6d3b88521fbf9cd9537fed5482b167b4732c5c14fec78eee6599c2ffd2"
+upstream_path = "gerbers/tv070hat-job.gbrjob"
+upstream_sha256 = "f1da0b6d3b88521fbf9cd9537fed5482b167b4732c5c14fec78eee6599c2ffd2"

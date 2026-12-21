@@ -1,0 +1,79 @@
+schema_version = 1
+id = "eagle-tiny-tdr"
+title = "tiny-tdr TDR pulse generator"
+eda = "eagle"
+eda_version = "9.2.2"
+eda_version_source = "TDR1.drills.xln: ;GenerationSoftware,Autodesk,EAGLE,9.2.2*% (Gerber files: G04 EAGLE Gerber RS-274X export*)"
+category = "eagle"
+source_repo = "https://github.com/tedyapo/tiny-tdr"
+source_commit = "bc82f027367c27662082f04307507c1eb50562c1"
+source_url = "https://github.com/tedyapo/tiny-tdr/tree/bc82f027367c27662082f04307507c1eb50562c1/gerbers"
+license = "MIT"
+license_url = "https://github.com/tedyapo/tiny-tdr/blob/bc82f027367c27662082f04307507c1eb50562c1/LICENSE"
+license_evidence = "LICENSE@bc82f027367c27662082f04307507c1eb50562c1 (repository root) is the MIT License text (Copyright (c) 2019 Ted Yapo); README.md has no other license terms"
+attribution = "Ted Yapo"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "697264384f707c2c4ae1167a7396cdeca3c6389d06cf3d0c17201eb8889b1b28"
+board_zip_sha256 = "2f45b33fd468eee4139818b762ac09499d6439d6e7e584850e75bfed5314115a"
+notes = "Repacked: all 10 files of gerbers/, byte-identical to upstream."
+
+[[files]]
+member = "TDR1.bcream.ger"
+sha256 = "e9e82078b25d3d59bb70d5055284265886928d7f2610333ebddb19bc65f26b97"
+upstream_path = "gerbers/TDR1.bcream.ger"
+upstream_sha256 = "e9e82078b25d3d59bb70d5055284265886928d7f2610333ebddb19bc65f26b97"
+
+[[files]]
+member = "TDR1.boardoutline.ger"
+sha256 = "ccae766aba2a539c9525f04785f5317cb3e8873366a04419a0ab1f2d3a12e2e1"
+upstream_path = "gerbers/TDR1.boardoutline.ger"
+upstream_sha256 = "ccae766aba2a539c9525f04785f5317cb3e8873366a04419a0ab1f2d3a12e2e1"
+
+[[files]]
+member = "TDR1.bottomlayer.ger"
+sha256 = "653eccf1e84aa9027529facbe21ebdbf8ad4176c550e5bae3f22fe4e29aa99cf"
+upstream_path = "gerbers/TDR1.bottomlayer.ger"
+upstream_sha256 = "653eccf1e84aa9027529facbe21ebdbf8ad4176c550e5bae3f22fe4e29aa99cf"
+
+[[files]]
+member = "TDR1.bottomsilkscreen.ger"
+sha256 = "de4257903d6005625140390e81d3c03e77f68dd7f8b27d1c70e2a36338509b05"
+upstream_path = "gerbers/TDR1.bottomsilkscreen.ger"
+upstream_sha256 = "de4257903d6005625140390e81d3c03e77f68dd7f8b27d1c70e2a36338509b05"
+
+[[files]]
+member = "TDR1.bottomsoldermask.ger"
+sha256 = "0fe8a7daabed5692bd5d1b2133b52d428d924b5b20689bba2552ecfb5441613c"
+upstream_path = "gerbers/TDR1.bottomsoldermask.ger"
+upstream_sha256 = "0fe8a7daabed5692bd5d1b2133b52d428d924b5b20689bba2552ecfb5441613c"
+
+[[files]]
+member = "TDR1.drills.xln"
+sha256 = "b77832e926043caeb8c9ef88f85de6d882be6cc06890e2a78ef362bd479aa6b8"
+upstream_path = "gerbers/TDR1.drills.xln"
+upstream_sha256 = "b77832e926043caeb8c9ef88f85de6d882be6cc06890e2a78ef362bd479aa6b8"
+
+[[files]]
+member = "TDR1.tcream.ger"
+sha256 = "11dae2cb91059c5759b9f19e756ad2ada05d36c8d2d34a934cbbed59618a5f27"
+upstream_path = "gerbers/TDR1.tcream.ger"
+upstream_sha256 = "11dae2cb91059c5759b9f19e756ad2ada05d36c8d2d34a934cbbed59618a5f27"
+
+[[files]]
+member = "TDR1.toplayer.ger"
+sha256 = "ff7cce07dffef3ffc9c9b9b9048f92e9c5514f066aabc43c60b9f46958189e41"
+upstream_path = "gerbers/TDR1.toplayer.ger"
+upstream_sha256 = "ff7cce07dffef3ffc9c9b9b9048f92e9c5514f066aabc43c60b9f46958189e41"
+
+[[files]]
+member = "TDR1.topsilkscreen.ger"
+sha256 = "93435b32d5653fc140ef3d7d1918359f5b85aa6bfe5b8bb58b53dfdaa0c7905e"
+upstream_path = "gerbers/TDR1.topsilkscreen.ger"
+upstream_sha256 = "93435b32d5653fc140ef3d7d1918359f5b85aa6bfe5b8bb58b53dfdaa0c7905e"
+
+[[files]]
+member = "TDR1.topsoldermask.ger"
+sha256 = "d072731a905e2bf2446335cb0180a6c69a4febf38c92e145fb57fe4f5227e398"
+upstream_path = "gerbers/TDR1.topsoldermask.ger"
+upstream_sha256 = "d072731a905e2bf2446335cb0180a6c69a4febf38c92e145fb57fe4f5227e398"

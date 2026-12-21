@@ -1,0 +1,85 @@
+schema_version = 1
+id = "easyeda-picow-copter"
+title = "PicoW Copter (Raspberry Pi Pico W quadcopter frame PCB)"
+eda = "easyeda"
+eda_version = "6.5.23"
+eda_version_source = "Gerber_TopLayer.GTL: G04 EasyEDA v6.5.23, 2023-05-02 21:24:27*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/anish-natekar/PicoW_Copter"
+source_commit = "61f158cb834de13f8db9d29ea3db3497b5c901f3"
+source_url = "https://github.com/anish-natekar/PicoW_Copter/tree/61f158cb834de13f8db9d29ea3db3497b5c901f3/Hardware/PCB_Gerber_PicoW_Copter"
+license = "MIT"
+license_url = "https://github.com/anish-natekar/PicoW_Copter/blob/61f158cb834de13f8db9d29ea3db3497b5c901f3/LICENSE"
+license_evidence = "LICENSE@61f158cb834de13f8db9d29ea3db3497b5c901f3 is the MIT license text (Copyright (c) 2023 Anish); GitHub reports MIT; README.md@61f158cb834de13f8db9d29ea3db3497b5c901f3 has no license or hardware carve-out; no LICENSE under Hardware/."
+attribution = "Anish (PicoW_Copter project)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "d05e0b449c9a7c8e7d7e93d7d53d93aa5e37f808cd29e0bbb376c9464c43b3d8"
+board_zip_sha256 = "10a08f784a9a392d6cec7bebe821c34725819e72a969982a59f10dc04908ef3f"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). EasyEDA Std export of the base PicoW_Copter board (not the FPV-camera variant). Excluded: How-to-order-PCB.txt. All three drill files are kept: plated, via and non-plated hits are disjoint."
+
+[[files]]
+member = "Drill_NPTH_Through.DRL"
+sha256 = "5b6108e50f937d48f1ed236be1773e19ad9f6877a6d1d3deab5aef0e3ea6da04"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Drill_NPTH_Through.DRL"
+upstream_sha256 = "5b6108e50f937d48f1ed236be1773e19ad9f6877a6d1d3deab5aef0e3ea6da04"
+
+[[files]]
+member = "Drill_PTH_Through.DRL"
+sha256 = "7443c8c2b6feccf66734ca2f3c6137c0c288ed6b69774afe7eee770a4477bf8e"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Drill_PTH_Through.DRL"
+upstream_sha256 = "7443c8c2b6feccf66734ca2f3c6137c0c288ed6b69774afe7eee770a4477bf8e"
+
+[[files]]
+member = "Drill_PTH_Through_Via.DRL"
+sha256 = "b8f700d439aecd384de54c2f2313ccb8360378d21c2e32532dfa86aec0e2d969"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Drill_PTH_Through_Via.DRL"
+upstream_sha256 = "b8f700d439aecd384de54c2f2313ccb8360378d21c2e32532dfa86aec0e2d969"
+
+[[files]]
+member = "Gerber_BoardOutlineLayer.GKO"
+sha256 = "e5f28849a801a98dd9d9eefa12aedf6f296371af58c53b4470d4b9af8f7550db"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_BoardOutlineLayer.GKO"
+upstream_sha256 = "e5f28849a801a98dd9d9eefa12aedf6f296371af58c53b4470d4b9af8f7550db"
+
+[[files]]
+member = "Gerber_BottomLayer.GBL"
+sha256 = "2cd48e1b7068ee9cc3304ed565397c9cdc0cc4eed70b952c8f385992616cb9f3"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_BottomLayer.GBL"
+upstream_sha256 = "2cd48e1b7068ee9cc3304ed565397c9cdc0cc4eed70b952c8f385992616cb9f3"
+
+[[files]]
+member = "Gerber_BottomSilkscreenLayer.GBO"
+sha256 = "8085565c94d5893a6ca25bf80e42c69b47cf481686d44ff78cd4229af10be18b"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_BottomSilkscreenLayer.GBO"
+upstream_sha256 = "8085565c94d5893a6ca25bf80e42c69b47cf481686d44ff78cd4229af10be18b"
+
+[[files]]
+member = "Gerber_BottomSolderMaskLayer.GBS"
+sha256 = "d8537c7b432398a3265b1ee5d17d27523d292aad41611908162defd787d8f794"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_BottomSolderMaskLayer.GBS"
+upstream_sha256 = "d8537c7b432398a3265b1ee5d17d27523d292aad41611908162defd787d8f794"
+
+[[files]]
+member = "Gerber_TopLayer.GTL"
+sha256 = "dfb33fd06b6c7f65001719d8dce50decf787865967582cd4d26c1ca8b019adf7"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_TopLayer.GTL"
+upstream_sha256 = "dfb33fd06b6c7f65001719d8dce50decf787865967582cd4d26c1ca8b019adf7"
+
+[[files]]
+member = "Gerber_TopPasteMaskLayer.GTP"
+sha256 = "b6e9f6eebe607be2270791e1be670c2b42063e2196e4690574ef570ac7faa508"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_TopPasteMaskLayer.GTP"
+upstream_sha256 = "b6e9f6eebe607be2270791e1be670c2b42063e2196e4690574ef570ac7faa508"
+
+[[files]]
+member = "Gerber_TopSilkscreenLayer.GTO"
+sha256 = "6ed1c4fbb60ec6c9a95b62b208b3ce72f08fce131b7033baa95afb22711c0ace"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_TopSilkscreenLayer.GTO"
+upstream_sha256 = "6ed1c4fbb60ec6c9a95b62b208b3ce72f08fce131b7033baa95afb22711c0ace"
+
+[[files]]
+member = "Gerber_TopSolderMaskLayer.GTS"
+sha256 = "f3c2cf940dbed95d5d16cb5e611a28cb0339f9b008033a8e58b78391dd7dae74"
+upstream_path = "Hardware/PCB_Gerber_PicoW_Copter/Gerber_TopSolderMaskLayer.GTS"
+upstream_sha256 = "f3c2cf940dbed95d5d16cb5e611a28cb0339f9b008033a8e58b78391dd7dae74"

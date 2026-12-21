@@ -1,0 +1,85 @@
+schema_version = 1
+id = "easyeda-hystepper"
+title = "hyStepper (NEMA17 closed-loop stepper controller with RS485)"
+eda = "easyeda"
+eda_version = "Pro 2.1.35"
+eda_version_source = "Gerber_TopLayer.GTL: G04 EasyEDA Pro v2.1.35.b8f67982.0908df, 2023-11-24 13:13:42*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/m24h/hyStepper"
+source_commit = "ff2fd66444f30e20eb8bf87c3be3e7807825f22e"
+source_url = "https://github.com/m24h/hyStepper/tree/ff2fd66444f30e20eb8bf87c3be3e7807825f22e/circuit/Gerber"
+license = "Apache-2.0"
+license_url = "https://github.com/m24h/hyStepper/blob/ff2fd66444f30e20eb8bf87c3be3e7807825f22e/LICENSE"
+license_evidence = "LICENSE@ff2fd66444f30e20eb8bf87c3be3e7807825f22e is the Apache License 2.0 text; GitHub reports Apache-2.0; README.md@ff2fd66444f30e20eb8bf87c3be3e7807825f22e states the hardware is designed in lcEDA and gives no separate hardware license; no upstream NOTICE file; no LICENSE under circuit/."
+attribution = "m24h (hyStepper project)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "110ea32dfd2ed21e34bdb5b58de09015ce93cbaf13fb0e1ecaaeeed74b988f24"
+board_zip_sha256 = "6a7a619e768dbe9d40a36ec505f0986322bb9ab0f2796aee75631cdabf31a1bf"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). EasyEDA Pro export (Gerber Generator 0.3, mm %FSLAX33Y33%). Excluded: Gerber_DocumentLayer.GDL, Gerber_DrillDrawingLayer.GDD (documentation) and Drill_PTH_Through_Via.DRL, which is byte-identical to Drill_PTH_Through.DRL apart from its ;Layer: comment (redundant copy)."
+
+[[files]]
+member = "Drill_NPTH_Through.DRL"
+sha256 = "7578a77c7cacef2602177b635e83abc54e2025e2c112643aa179ccfe28d1d232"
+upstream_path = "circuit/Gerber/Drill_NPTH_Through.DRL"
+upstream_sha256 = "7578a77c7cacef2602177b635e83abc54e2025e2c112643aa179ccfe28d1d232"
+
+[[files]]
+member = "Drill_PTH_Through.DRL"
+sha256 = "de36b752b68ffd96e2a1a0e277400eff0067486a8a6d4d5112281a0de2f84b84"
+upstream_path = "circuit/Gerber/Drill_PTH_Through.DRL"
+upstream_sha256 = "de36b752b68ffd96e2a1a0e277400eff0067486a8a6d4d5112281a0de2f84b84"
+
+[[files]]
+member = "Gerber_BoardOutlineLayer.GKO"
+sha256 = "5dd24bef59d48c91d17f86514f9cfc5c531a3891749b32e26a6cd25cde407b9a"
+upstream_path = "circuit/Gerber/Gerber_BoardOutlineLayer.GKO"
+upstream_sha256 = "5dd24bef59d48c91d17f86514f9cfc5c531a3891749b32e26a6cd25cde407b9a"
+
+[[files]]
+member = "Gerber_BottomLayer.GBL"
+sha256 = "123e69d49a7b74af85c6444da0f6518a4a012c35e66f01060b5bee49cf9daa06"
+upstream_path = "circuit/Gerber/Gerber_BottomLayer.GBL"
+upstream_sha256 = "123e69d49a7b74af85c6444da0f6518a4a012c35e66f01060b5bee49cf9daa06"
+
+[[files]]
+member = "Gerber_BottomPasteMaskLayer.GBP"
+sha256 = "16e02885e25071b01bfa0351576f74973ae61055796e81bd2e1c19972b50c77f"
+upstream_path = "circuit/Gerber/Gerber_BottomPasteMaskLayer.GBP"
+upstream_sha256 = "16e02885e25071b01bfa0351576f74973ae61055796e81bd2e1c19972b50c77f"
+
+[[files]]
+member = "Gerber_BottomSilkscreenLayer.GBO"
+sha256 = "7f60407b125c18fdf6156256db4f62d8f8ba24558f19e2f91050bf9d8143ad8b"
+upstream_path = "circuit/Gerber/Gerber_BottomSilkscreenLayer.GBO"
+upstream_sha256 = "7f60407b125c18fdf6156256db4f62d8f8ba24558f19e2f91050bf9d8143ad8b"
+
+[[files]]
+member = "Gerber_BottomSolderMaskLayer.GBS"
+sha256 = "12d968d4752c254887792d2575528b2a79f3f3ff6a0ae7e7046eaa7ae0430c58"
+upstream_path = "circuit/Gerber/Gerber_BottomSolderMaskLayer.GBS"
+upstream_sha256 = "12d968d4752c254887792d2575528b2a79f3f3ff6a0ae7e7046eaa7ae0430c58"
+
+[[files]]
+member = "Gerber_TopLayer.GTL"
+sha256 = "8aac031c59ca65edbc97da4c56d8e6faf79b7f44a5b1d44ec1cceaeba748b4fe"
+upstream_path = "circuit/Gerber/Gerber_TopLayer.GTL"
+upstream_sha256 = "8aac031c59ca65edbc97da4c56d8e6faf79b7f44a5b1d44ec1cceaeba748b4fe"
+
+[[files]]
+member = "Gerber_TopPasteMaskLayer.GTP"
+sha256 = "6cc0684dad3ca49b6ee89da604e83ccbf1c2f70ef68383801b7cc73de4cb61e0"
+upstream_path = "circuit/Gerber/Gerber_TopPasteMaskLayer.GTP"
+upstream_sha256 = "6cc0684dad3ca49b6ee89da604e83ccbf1c2f70ef68383801b7cc73de4cb61e0"
+
+[[files]]
+member = "Gerber_TopSilkscreenLayer.GTO"
+sha256 = "c4113bcc3d4de6bc1593e6ff4c7bffa10b8af286f09fc0ebebdaf52bf32eee03"
+upstream_path = "circuit/Gerber/Gerber_TopSilkscreenLayer.GTO"
+upstream_sha256 = "c4113bcc3d4de6bc1593e6ff4c7bffa10b8af286f09fc0ebebdaf52bf32eee03"
+
+[[files]]
+member = "Gerber_TopSolderMaskLayer.GTS"
+sha256 = "5613c3c9a7257948563964063329637b4eefb33577b03433fbe6426c32b87fdb"
+upstream_path = "circuit/Gerber/Gerber_TopSolderMaskLayer.GTS"
+upstream_sha256 = "5613c3c9a7257948563964063329637b4eefb33577b03433fbe6426c32b87fdb"

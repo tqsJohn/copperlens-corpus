@@ -1,0 +1,46 @@
+schema_version = 1
+board = "easyeda-hystepper"
+expected_status = "ok"
+unrecognized_ok = []
+
+[[facts]]
+name = "copper_layer_count"
+command = "inspect"
+path = "data.board.copper_layer_count"
+op = "eq"
+expect = 2
+source = "EasyEDA copper Gerbers TopLayer/BottomLayer (G04 Layer: comments, one-off script)"
+
+[[facts]]
+name = "total_hits"
+command = "inspect"
+path = "data.board.holes.total_hits"
+op = "eq"
+expect = 136
+source = "coordinate lines after the M48 header: Drill_PTH_Through.DRL 132 + Drill_NPTH_Through.DRL 4, no G85/rout segments (one-off script)"
+
+[[facts]]
+name = "outline_width"
+command = "inspect"
+path = "data.board.outline.width_nm"
+op = "approx"
+expect = 40000000
+abs_tol = 500000
+source = "centerline bbox of Gerber_BoardOutlineLayer.GKO (rounded rectangle, G03 corner arcs), mm %FSLAX33Y33% (one-off script)"
+
+[[facts]]
+name = "outline_height"
+command = "inspect"
+path = "data.board.outline.height_nm"
+op = "approx"
+expect = 40000000
+abs_tol = 500000
+source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G03 corner arcs (one-off script)"
+
+[[facts]]
+name = "files_count"
+command = "inspect"
+path = "len(data.files)"
+op = "eq"
+expect = 11
+source = "number of members in board.zip (9 Gerber + 2 Excellon)"

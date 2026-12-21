@@ -1,0 +1,91 @@
+schema_version = 1
+id = "kicad-allpixel-mini"
+title = "AllPixel Mini LED controller (4-layer)"
+eda = "kicad"
+eda_version = "4.0.4"
+eda_version_source = "APmini-F.Cu.gbr: G04 Created by KiCad (PCBNEW 4.0.4-stable) date 03/14/17 06:36:14*"
+category = "kicad"
+source_repo = "https://github.com/ManiacalLabs/AllPixel"
+source_commit = "20bef16a42ae6cde7445153fe22a3c419e95f3a8"
+source_url = "https://github.com/ManiacalLabs/AllPixel/tree/20bef16a42ae6cde7445153fe22a3c419e95f3a8/PCB/AllPixelMini/PCB/gerber"
+license = "MIT"
+license_url = "https://github.com/ManiacalLabs/AllPixel/blob/20bef16a42ae6cde7445153fe22a3c419e95f3a8/LICENSE"
+license_evidence = "LICENSE@20bef16a42ae6cde7445153fe22a3c419e95f3a8 (repository root) is the MIT License text (Copyright (c) 2014 - Maniacal Labs, LLC); README.md has no separate hardware license and there is no other LICENSE under PCB/"
+attribution = "Maniacal Labs, LLC"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "46300edfca2716ea19ce877a30670e0d29da59cde0c31fa73e67a98a554b2474"
+board_zip_sha256 = "5f295f74a6ff5200ebd8a8688590837d6368279b56ab7e85362b2ca39a467ffe"
+notes = "Repacked: the 11 Gerber files and APmini.drl from PCB/AllPixelMini/PCB/gerber/; the placement files APmini-top.pos and APmini-bottom.pos in that directory are assembly data and were not included. All included files are byte-identical to upstream."
+
+[[files]]
+member = "APmini-B.Cu.gbr"
+sha256 = "ecac10e1d1dc968fe17ca547cae6b42a3205fd61a4a1dfeb5d5b8bead81483c0"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-B.Cu.gbr"
+upstream_sha256 = "ecac10e1d1dc968fe17ca547cae6b42a3205fd61a4a1dfeb5d5b8bead81483c0"
+
+[[files]]
+member = "APmini-B.Mask.gbr"
+sha256 = "3dbec0ebd892efda38e34f63321300068afdd26aed815ffc63a1fa28d22b4ead"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-B.Mask.gbr"
+upstream_sha256 = "3dbec0ebd892efda38e34f63321300068afdd26aed815ffc63a1fa28d22b4ead"
+
+[[files]]
+member = "APmini-B.Paste.gbr"
+sha256 = "53df3e3287afdbfa80979f468c720d44d325df5b92de20678b6c98086dbe8419"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-B.Paste.gbr"
+upstream_sha256 = "53df3e3287afdbfa80979f468c720d44d325df5b92de20678b6c98086dbe8419"
+
+[[files]]
+member = "APmini-B.SilkS.gbr"
+sha256 = "1d8a95901fa8762c6583c7258aea81be10c3d80917182e470bf4185545ba0386"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-B.SilkS.gbr"
+upstream_sha256 = "1d8a95901fa8762c6583c7258aea81be10c3d80917182e470bf4185545ba0386"
+
+[[files]]
+member = "APmini-Edge.Cuts.gbr"
+sha256 = "e112d728d743f24a6d77aa361a39690a7b6859f0ee72b6e4cbaa0760246ae3fe"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-Edge.Cuts.gbr"
+upstream_sha256 = "e112d728d743f24a6d77aa361a39690a7b6859f0ee72b6e4cbaa0760246ae3fe"
+
+[[files]]
+member = "APmini-F.Cu.gbr"
+sha256 = "a22e57ed68e6e4a08063c20b2caa9c5bfcdc5b3ca373a7bfd8cc4440aecc8b0a"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-F.Cu.gbr"
+upstream_sha256 = "a22e57ed68e6e4a08063c20b2caa9c5bfcdc5b3ca373a7bfd8cc4440aecc8b0a"
+
+[[files]]
+member = "APmini-F.Mask.gbr"
+sha256 = "baf721ea88e0b2cc34519e31ab9d42ac14f3f9a77ba12112ffc888872d9384cc"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-F.Mask.gbr"
+upstream_sha256 = "baf721ea88e0b2cc34519e31ab9d42ac14f3f9a77ba12112ffc888872d9384cc"
+
+[[files]]
+member = "APmini-F.Paste.gbr"
+sha256 = "abd24f79295a0d3ddd994c855d6390b9283149e2e05bf3a99bd4bf70131807eb"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-F.Paste.gbr"
+upstream_sha256 = "abd24f79295a0d3ddd994c855d6390b9283149e2e05bf3a99bd4bf70131807eb"
+
+[[files]]
+member = "APmini-F.SilkS.gbr"
+sha256 = "d4f50c37107043760bbda65617d602d77fcf74eca3a191154617ce5cf464f358"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-F.SilkS.gbr"
+upstream_sha256 = "d4f50c37107043760bbda65617d602d77fcf74eca3a191154617ce5cf464f358"
+
+[[files]]
+member = "APmini-In1.Cu.gbr"
+sha256 = "e8b88806e520b73d48b437c495d872bc71d0914d158a07b28dce19da7232f872"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-In1.Cu.gbr"
+upstream_sha256 = "e8b88806e520b73d48b437c495d872bc71d0914d158a07b28dce19da7232f872"
+
+[[files]]
+member = "APmini-In2.Cu.gbr"
+sha256 = "2bb157c3556d06fc971cf7503b4acb710b90fd6734eb6522e0ca31f1323e3423"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini-In2.Cu.gbr"
+upstream_sha256 = "2bb157c3556d06fc971cf7503b4acb710b90fd6734eb6522e0ca31f1323e3423"
+
+[[files]]
+member = "APmini.drl"
+sha256 = "a16032e28bc8e760209a38d861f09bc4852fc024f8cb6890138185e74836998a"
+upstream_path = "PCB/AllPixelMini/PCB/gerber/APmini.drl"
+upstream_sha256 = "a16032e28bc8e760209a38d861f09bc4852fc024f8cb6890138185e74836998a"

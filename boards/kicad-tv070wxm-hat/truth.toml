@@ -1,0 +1,54 @@
+schema_version = 1
+board = "kicad-tv070wxm-hat"
+expected_status = "ok"
+unrecognized_ok = []
+
+[[facts]]
+name = "copper_layer_count"
+command = "inspect"
+path = "data.board.copper_layer_count"
+op = "eq"
+expect = 4
+source = "tv070hat-job.gbrjob GeneralSpecs.LayerNumber = 4; X2 TF.FileFunction Copper,L1..L4"
+
+[[facts]]
+name = "total_hits"
+command = "inspect"
+path = "data.board.holes.total_hits"
+op = "eq"
+expect = 241
+source = "count of coordinate lines after the M48 header in tv070hat-PTH.drl (237) and tv070hat-NPTH.drl (4), excluding G85 slots and routed segments (one-off script count_drills.py)"
+
+[[facts]]
+name = "file_count"
+command = "inspect"
+path = "len(data.files)"
+op = "eq"
+expect = 14
+source = "14 members in board.zip (zip listing)"
+
+[[facts]]
+name = "job_layer_number"
+command = "inspect"
+path = "data.board.job.layer_number"
+op = "eq"
+expect = 4
+source = "tv070hat-job.gbrjob GeneralSpecs.LayerNumber"
+
+[[facts]]
+name = "outline_width"
+command = "inspect"
+path = "data.board.outline.width_nm"
+op = "approx"
+expect = 56500000
+abs_tol = 500000
+source = "bbox of tv070hat-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 56.55 x 65.05 incl. line width"
+
+[[facts]]
+name = "outline_height"
+command = "inspect"
+path = "data.board.outline.height_nm"
+op = "approx"
+expect = 65000000
+abs_tol = 500000
+source = "bbox of tv070hat-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 56.55 x 65.05 incl. line width"

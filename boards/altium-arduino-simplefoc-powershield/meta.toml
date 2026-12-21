@@ -1,0 +1,79 @@
+schema_version = 1
+id = "altium-arduino-simplefoc-powershield"
+title = "SimpleFOC PowerShield v0.2 (Arduino BLDC driver shield)"
+eda = "altium"
+eda_version = "18.0.7"
+eda_version_source = "SimpleFOCDriver.GTL: G04 #@! TF.GenerationSoftware,Altium Limited,Altium Designer,18.0.7 (293)*"
+category = "altium"
+source_repo = "https://github.com/simplefoc/Arduino-SimpleFOC-PowerShield"
+source_commit = "54bfe5be802040bc11d9c4d433e4b78ea358059a"
+source_url = "https://github.com/simplefoc/Arduino-SimpleFOC-PowerShield/tree/54bfe5be802040bc11d9c4d433e4b78ea358059a/Gerber"
+license = "MIT"
+license_url = "https://github.com/simplefoc/Arduino-SimpleFOC-PowerShield/blob/54bfe5be802040bc11d9c4d433e4b78ea358059a/LICENSE"
+license_evidence = "LICENSE@54bfe5be802040bc11d9c4d433e4b78ea358059a is the MIT license text (Copyright (c) 2021 Antun Skuric); GitHub reports MIT; README.md@54bfe5be802040bc11d9c4d433e4b78ea358059a states no separate hardware license; no hardware-subdirectory LICENSE."
+attribution = "Antun Skuric (SimpleFOC project)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "5faa590a7effc04b3d5aa1434145ec40a3f9095bd4357edb3d05b8bb2deda831"
+board_zip_sha256 = "3325187fe951cffdc3fa7fa9a7f18a6a7527d3d153a87fa46ad9d3464eddd314"
+notes = "Repacked from the upstream fabrication directory: only fabrication Gerber/Excellon layers are kept (copper, solder mask, paste, legend, board outline, drill). Excluded: SimpleFOCDriver.apr (Altium aperture report, not a Gerber/Excellon file). Gerber X1 (RS-274X, inch, %FSLAX25Y25%); board outline on mechanical layer 1 (SimpleFOCDriver.GM1); single plated Excellon file SimpleFOCDriver.TXT."
+
+[[files]]
+member = "SimpleFOCDriver.GBL"
+sha256 = "806702dd1317cf56a92cc5ed1b085cd220bf90a5be7ca27b48eb93476406f166"
+upstream_path = "Gerber/SimpleFOCDriver.GBL"
+upstream_sha256 = "806702dd1317cf56a92cc5ed1b085cd220bf90a5be7ca27b48eb93476406f166"
+
+[[files]]
+member = "SimpleFOCDriver.GBO"
+sha256 = "251e65b7aedea2e2c78c8cc6c055e734862d96d2f7e13ca4bb9312f7eb6f0629"
+upstream_path = "Gerber/SimpleFOCDriver.GBO"
+upstream_sha256 = "251e65b7aedea2e2c78c8cc6c055e734862d96d2f7e13ca4bb9312f7eb6f0629"
+
+[[files]]
+member = "SimpleFOCDriver.GBP"
+sha256 = "235e4669935c2b51f4c8b18456893167116ff4db51ee54858fe655480b430348"
+upstream_path = "Gerber/SimpleFOCDriver.GBP"
+upstream_sha256 = "235e4669935c2b51f4c8b18456893167116ff4db51ee54858fe655480b430348"
+
+[[files]]
+member = "SimpleFOCDriver.GBS"
+sha256 = "680b28a6ee89f7225d1ae609315a479f50a750628f4063180a78040081fa37f2"
+upstream_path = "Gerber/SimpleFOCDriver.GBS"
+upstream_sha256 = "680b28a6ee89f7225d1ae609315a479f50a750628f4063180a78040081fa37f2"
+
+[[files]]
+member = "SimpleFOCDriver.GM1"
+sha256 = "b881d67929bcc7a452d360e200ba89981a6d4b5d11a889e48d457b45c7500dc3"
+upstream_path = "Gerber/SimpleFOCDriver.GM1"
+upstream_sha256 = "b881d67929bcc7a452d360e200ba89981a6d4b5d11a889e48d457b45c7500dc3"
+
+[[files]]
+member = "SimpleFOCDriver.GTL"
+sha256 = "3c6b373a8b6a739053445157e3f94ad217a364dfd21973c1612ee291d83a8dea"
+upstream_path = "Gerber/SimpleFOCDriver.GTL"
+upstream_sha256 = "3c6b373a8b6a739053445157e3f94ad217a364dfd21973c1612ee291d83a8dea"
+
+[[files]]
+member = "SimpleFOCDriver.GTO"
+sha256 = "dc095797feaba465d72a72d71ee20bb3feadd368317f1386bf97fe79c77aa91c"
+upstream_path = "Gerber/SimpleFOCDriver.GTO"
+upstream_sha256 = "dc095797feaba465d72a72d71ee20bb3feadd368317f1386bf97fe79c77aa91c"
+
+[[files]]
+member = "SimpleFOCDriver.GTP"
+sha256 = "5d776ce028502c6f9d84c7dac6d46dd0cdeb9443c28f144141003e97ba78d617"
+upstream_path = "Gerber/SimpleFOCDriver.GTP"
+upstream_sha256 = "5d776ce028502c6f9d84c7dac6d46dd0cdeb9443c28f144141003e97ba78d617"
+
+[[files]]
+member = "SimpleFOCDriver.GTS"
+sha256 = "c38878c460fb2ced2085315231211f513091448ac24b7b38c14a08fa622b07dd"
+upstream_path = "Gerber/SimpleFOCDriver.GTS"
+upstream_sha256 = "c38878c460fb2ced2085315231211f513091448ac24b7b38c14a08fa622b07dd"
+
+[[files]]
+member = "SimpleFOCDriver.TXT"
+sha256 = "6687e57d8baef12d8c7a9299016e99dc999a2ab78d915a46d6c02962e07e249d"
+upstream_path = "Gerber/SimpleFOCDriver.TXT"
+upstream_sha256 = "6687e57d8baef12d8c7a9299016e99dc999a2ab78d915a46d6c02962e07e249d"

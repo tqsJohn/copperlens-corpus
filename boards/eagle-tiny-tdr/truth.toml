@@ -1,0 +1,49 @@
+schema_version = 1
+board = "eagle-tiny-tdr"
+expected_status = "ok"
+unrecognized_ok = []
+
+[[facts]]
+name = "copper_layer_count"
+xfail = "EAGLE RS-274X without X2 attributes; layer roles are not identified from the %IN layer names or the TDR1.<layer>.ger file names (layer_role_unknown), so no copper layer is counted"
+command = "inspect"
+path = "data.board.copper_layer_count"
+op = "eq"
+expect = 2
+source = "2 copper Gerber files (%INTop Copper Layer*% / %INBottom Copper Layer*%)"
+
+[[facts]]
+name = "total_hits"
+command = "inspect"
+path = "data.board.holes.total_hits"
+op = "eq"
+expect = 57
+source = "count of coordinate lines after the M48 header in TDR1.drills.xln, excluding G85 slots and routed segments (one-off script count_drills.py)"
+
+[[facts]]
+name = "file_count"
+command = "inspect"
+path = "len(data.files)"
+op = "eq"
+expect = 10
+source = "10 members in board.zip (zip listing)"
+
+[[facts]]
+name = "outline_width"
+xfail = "EAGLE RS-274X without X2 attributes; TDR1.boardoutline.ger is not identified as the profile layer (layer_outline_missing)"
+command = "inspect"
+path = "data.board.outline.width_nm"
+op = "approx"
+expect = 26650000
+abs_tol = 500000
+source = "bbox of TDR1.boardoutline.ger (%INBoard Outline*%) draw geometry incl. arc extrema (one-off script outline_extents.py)"
+
+[[facts]]
+name = "outline_height"
+xfail = "EAGLE RS-274X without X2 attributes; TDR1.boardoutline.ger is not identified as the profile layer (layer_outline_missing)"
+command = "inspect"
+path = "data.board.outline.height_nm"
+op = "approx"
+expect = 23165000
+abs_tol = 500000
+source = "bbox of TDR1.boardoutline.ger (%INBoard Outline*%) draw geometry incl. arc extrema (one-off script outline_extents.py)"

@@ -1,0 +1,79 @@
+schema_version = 1
+id = "eagle-usb64-breakout"
+title = "usb64 breakout PCB"
+eda = "eagle"
+eda_version = "9.6.2"
+eda_version_source = "drill_1_16.xln: ;GenerationSoftware,Autodesk,EAGLE,9.6.2*% (Gerber files: G04 EAGLE Gerber RS-274X export*)"
+category = "eagle"
+source_repo = "https://github.com/Ryzee119/usb64"
+source_commit = "02b63b4833374e6e246771bf3f91b3cf1b35871b"
+source_url = "https://github.com/Ryzee119/usb64/tree/02b63b4833374e6e246771bf3f91b3cf1b35871b/.kitspace"
+license = "MIT"
+license_url = "https://github.com/Ryzee119/usb64/blob/02b63b4833374e6e246771bf3f91b3cf1b35871b/LICENSE"
+license_evidence = "LICENSE@02b63b4833374e6e246771bf3f91b3cf1b35871b (repository root) is the MIT License text (Copyright (c) 2020 Ryan Wendland); README.md states usb64 is shared under the MIT license (third-party notes concern firmware code only); hw/README.md has no other license terms"
+attribution = "Ryan Wendland (Ryzee119)"
+retrieved = "2026-12-21"
+packaging = "repacked"
+upstream_sha256 = "2e50d3070ca23ad0a3b84cef89ba56eacfd292fb971aec0c6734d7f2e40dd52f"
+board_zip_sha256 = "d4b358dfd8badc534d4d497152ee86fd888938fac0f57104997938c817c295b3"
+notes = "Repacked: 9 Gerber files and drill_1_16.xln from .kitspace/ (the fabrication outputs Kitspace uses for ordering). The upstream gerber_job.gbrjob was not included because its owner text field holds a personal name and e-mail address; bom.csv is not a fabrication output. All included files are byte-identical to upstream."
+
+[[files]]
+member = "copper_bottom.gbr"
+sha256 = "40f7b9af3b43153f5234fa1e60b797e8a2b7a6e9b6b727103ec57ed5a784f7a3"
+upstream_path = ".kitspace/copper_bottom.gbr"
+upstream_sha256 = "40f7b9af3b43153f5234fa1e60b797e8a2b7a6e9b6b727103ec57ed5a784f7a3"
+
+[[files]]
+member = "copper_top.gbr"
+sha256 = "b602a7284be00523a6e7f9c2c49c4ef41cf0c4f91dfd85d62d1bb48d4c576ccf"
+upstream_path = ".kitspace/copper_top.gbr"
+upstream_sha256 = "b602a7284be00523a6e7f9c2c49c4ef41cf0c4f91dfd85d62d1bb48d4c576ccf"
+
+[[files]]
+member = "drill_1_16.xln"
+sha256 = "9a4638e83b35ad27b6ecf19572162ea5bc196c5e9bcb38626b27290f4754b497"
+upstream_path = ".kitspace/drill_1_16.xln"
+upstream_sha256 = "9a4638e83b35ad27b6ecf19572162ea5bc196c5e9bcb38626b27290f4754b497"
+
+[[files]]
+member = "profile.gbr"
+sha256 = "af52b0a6428b94e38bfbb92568e093d91a360217abb61f1cfd09e4a7d9eb2c75"
+upstream_path = ".kitspace/profile.gbr"
+upstream_sha256 = "af52b0a6428b94e38bfbb92568e093d91a360217abb61f1cfd09e4a7d9eb2c75"
+
+[[files]]
+member = "silkscreen_bottom.gbr"
+sha256 = "4e5b1b432f8d37dc4abd8659feb7fed742f9283cac0d8b1b097e9436e81d0c36"
+upstream_path = ".kitspace/silkscreen_bottom.gbr"
+upstream_sha256 = "4e5b1b432f8d37dc4abd8659feb7fed742f9283cac0d8b1b097e9436e81d0c36"
+
+[[files]]
+member = "silkscreen_top.gbr"
+sha256 = "6ffebefb9f4642efac748b5c278e5e8e099f595878af992af530a6fd24d77c26"
+upstream_path = ".kitspace/silkscreen_top.gbr"
+upstream_sha256 = "6ffebefb9f4642efac748b5c278e5e8e099f595878af992af530a6fd24d77c26"
+
+[[files]]
+member = "soldermask_bottom.gbr"
+sha256 = "890a3b890cf2c3b05330eef58b0881c54f725b66d8df00cf1999017617d6d3e2"
+upstream_path = ".kitspace/soldermask_bottom.gbr"
+upstream_sha256 = "890a3b890cf2c3b05330eef58b0881c54f725b66d8df00cf1999017617d6d3e2"
+
+[[files]]
+member = "soldermask_top.gbr"
+sha256 = "5f800375f1ff94b0535b730c15a275d1539fc42954a1a14a48a9ec842f85c7da"
+upstream_path = ".kitspace/soldermask_top.gbr"
+upstream_sha256 = "5f800375f1ff94b0535b730c15a275d1539fc42954a1a14a48a9ec842f85c7da"
+
+[[files]]
+member = "solderpaste_bottom.gbr"
+sha256 = "bc3cc3bbefac66fa66802a8b1151e2daa7af6b897fafc3de93c0f929aa20edc1"
+upstream_path = ".kitspace/solderpaste_bottom.gbr"
+upstream_sha256 = "bc3cc3bbefac66fa66802a8b1151e2daa7af6b897fafc3de93c0f929aa20edc1"
+
+[[files]]
+member = "solderpaste_top.gbr"
+sha256 = "d77028b1ad283c3dd3424eed4f9edca703548692a3ccf949ff191f251219a0f4"
+upstream_path = ".kitspace/solderpaste_top.gbr"
+upstream_sha256 = "d77028b1ad283c3dd3424eed4f9edca703548692a3ccf949ff191f251219a0f4"
