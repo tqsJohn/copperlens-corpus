@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import sys
@@ -100,6 +101,7 @@ MOD_KEYS = frozenset({"member", "kind", "description", "upstream_sha256", "sha25
 TRUTH_KEYS = frozenset({"schema_version", "board", "facts"})
 FACT_KEYS = frozenset({"name", "expect", "source", "abs_tol", "rel_tol"})
 FACT_VOCAB_KEYS = frozenset({"unit", "description"})
+FACT_UNITS = frozenset({"count", "nm"})
 
 
 @dataclass(frozen=True)
@@ -162,6 +164,10 @@ def _is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _is_finite_number(value: object) -> bool:
+    return _is_number(value) and math.isfinite(value)
+
+
 def check_policy(manifest: dict) -> list[Problem]:
     """Problems that make the policy unusable (verification stops on any)."""
     out: list[Problem] = []
@@ -191,12 +197,15 @@ def check_policy(manifest: dict) -> list[Problem]:
         out.append(Problem(p, "manifest_type", "[facts] must be a table of fact tables"))
     else:
         for name, entry in sorted(facts.items()):
-            if not FACT_NAME_RE.match(name):
+            if not FACT_NAME_RE.fullmatch(name):
                 out.append(Problem(p, "manifest_facts", f"facts.{name}: name must match [a-z0-9_]+"))
             if (not isinstance(entry, dict) or set(entry) != FACT_VOCAB_KEYS
                     or not all(isinstance(v, str) and v.strip() for v in entry.values())):
                 out.append(Problem(p, "manifest_facts",
                                    f"facts.{name}: must have exactly non-empty string keys unit, description"))
+            elif entry["unit"] not in FACT_UNITS:
+                out.append(Problem(p, "manifest_facts",
+                                   f"facts.{name}: unit must be one of {', '.join(sorted(FACT_UNITS))}"))
     if out:
         return out
     wl, nr, sa = set(policy["license_whitelist"]), set(policy["notice_required"]), set(policy["share_alike"])
@@ -550,24 +559,27 @@ def check_truth(truth: dict, board_id: str, policy: dict, vocab: dict) -> list[P
             if key not in f:
                 out.append(Problem(s, "truth_missing_key", f"{label}: {key}"))
         name = f.get("name")
-        if not isinstance(name, str) or not FACT_NAME_RE.match(name) or name in names:
+        unit = None
+        if not isinstance(name, str) or not FACT_NAME_RE.fullmatch(name) or name in names:
             out.append(Problem(s, "truth_bad_name", f"{label}: name must match [a-z0-9_]+ and be unique"))
         else:
             names.add(name)
             if name not in vocab:
                 out.append(Problem(s, "truth_unknown_fact", f"{label}: {name!r} is not defined in manifest [facts]"))
+            else:
+                unit = vocab[name]["unit"]
         for key in ("abs_tol", "rel_tol"):
-            if key in f and (not _is_number(f[key]) or f[key] < 0):
-                out.append(Problem(s, "truth_bad_expect", f"{label}: {key} must be a non-negative number"))
+            if key in f and (not _is_finite_number(f[key]) or f[key] < 0):
+                out.append(Problem(s, "truth_bad_expect", f"{label}: {key} must be a finite non-negative number"))
         if "expect" in f:
             expect = f["expect"]
-            if "abs_tol" in f or "rel_tol" in f:
-                if not _is_number(expect):
-                    out.append(Problem(s, "truth_bad_expect",
-                                       f"{label}: expect must be a number when abs_tol/rel_tol is set"))
-            elif not isinstance(expect, (int, str, bool)):
-                out.append(Problem(s, "truth_bad_expect", f"{label}: exact expect must be an integer, string or "
-                                   "boolean (add abs_tol/rel_tol for decimals)"))
+            if not _is_finite_number(expect):
+                out.append(Problem(s, "truth_bad_expect", f"{label}: expect must be a finite number"))
+            elif "abs_tol" not in f and "rel_tol" not in f and not _is_int(expect):
+                out.append(Problem(s, "truth_bad_expect",
+                                   f"{label}: exact expect must be an integer (add abs_tol/rel_tol for decimals)"))
+            elif unit == "count" and not _is_int(expect):
+                out.append(Problem(s, "truth_bad_expect", f"{label}: expect must be an integer for unit count"))
         source = f.get("source")
         if not isinstance(source, str) or not source.strip():
             out.append(Problem(s, "truth_missing_source", f"{label}: source is required"))
@@ -652,6 +664,9 @@ def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[
     problems = check_manifest(manifest)
     policy = manifest["policy"]
     vocab = manifest["facts"]
+    problems += scan_pii((corpus / "manifest.toml").read_bytes(), "manifest.toml", "manifest")
+    descriptions = "\n".join(e["description"] for e in vocab.values()).encode()
+    problems += scan_keywords(descriptions, "manifest.toml [facts]", policy["forbidden_keywords"], "manifest")
     boards_dir = corpus / "boards"
     entries = {b["id"]: b for b in manifest.get("boards", []) if isinstance(b, dict) and isinstance(b.get("id"), str)}
     if board_ids is None:

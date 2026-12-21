@@ -34,7 +34,8 @@ performance measurement live in the copperlens repository.
 - `manifest.toml` holds the policy enforced by `verify` (license whitelist,
   NOTICE and share-alike sets, zip limits, forbidden keywords, coverage
   targets, category -> EDA mapping), the fact vocabulary (one
-  `[facts.<name>]` table per fact name with `unit` and `description`) and one
+  `[facts.<name>]` table per fact name with `unit` (`count` or `nm`) and
+  `description`) and one
   `[[boards]]` entry (`id`, `eda`, `category`, `path`) per board.
 - `meta.toml` records where the board came from: `source_repo`,
   `source_commit` (40 hex), `source_url` and `license_url` (both at that
@@ -45,10 +46,12 @@ performance measurement live in the copperlens repository.
   member and of its upstream original.
 - `truth.toml` has `schema_version = 2`, `board` and a list of facts
   (`[[facts]]`: `name`, `expect`, `source`, optional `abs_tol` / `rel_tol`).
-  `name` must be defined in `manifest.toml` `[facts]`. Without a tolerance a
-  fact is exact: `expect` is an integer, string or boolean and a value matches
-  when `actual == expect`. With `abs_tol` and/or `rel_tol`, `expect` is a
-  number and a value matches when
+  `name` must be defined in `manifest.toml` `[facts]`. `expect`, `abs_tol`
+  and `rel_tol` are finite numbers (booleans, strings, nan and inf are
+  rejected; tolerances are non-negative). A `count` fact has an integer
+  `expect`; an `nm` fact has a number. Without a tolerance a fact is exact:
+  `expect` is an integer and a value matches when `actual == expect`. With
+  `abs_tol` and/or `rel_tol` a value matches when
   `|actual - expect| <= max(abs_tol, rel_tol * |expect|)` (a missing tolerance
   counts as 0). Consumers (the copperlens regression suite) implement this
   comparison. Facts are derived without copperlens (Gerber job files, X2
@@ -114,7 +117,8 @@ Every subcommand accepts `--corpus DIR` (default: the repository containing the
 runner).
 
 - `verify`: static compliance gate (no copperlens needed). Checks the manifest
-  policy and fact vocabulary, every board's layout, license, provenance, zip
+  policy and fact vocabulary (PII in `manifest.toml`, keywords in fact
+  descriptions), every board's layout, license, provenance, zip
   safety, PII and keywords, and every `truth.toml` against the schema and the
   `[facts]` vocabulary. Prints `FAIL <scope> <code>: <detail>` lines and
   `verify: <N> boards, <M> problems`.
@@ -132,14 +136,15 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    `NOTICE` when the license requires it.
 3. Take manufacturing outputs only (Gerber, Excellon, Gerber job). Never
    regenerate Gerbers from design files. Use the upstream zip unchanged when it
-   only contains manufacturing outputs, otherwise stage the files and run
-   `pack`.
+   only contains manufacturing outputs, otherwise stage the files (the
+   git-ignored `.corpus-work/` is the scratch area) and run `pack`.
 4. Identify the EDA tool and version from file content
    (`%TF.GenerationSoftware`, G04 headers, Excellon header comments), not from
    the repository description.
 5. Write `meta.toml` and at least 3 independently derived truth facts whose
    names are defined in `manifest.toml` `[facts]` (add a `[facts.<name>]`
-   entry with `unit` and `description` for a new kind of fact).
+   entry with `unit` `count` or `nm` and `description` for a new kind of
+   fact).
 6. Render the legend layers and review them for personal data.
 7. Add the `[[boards]]` entry and run
    `python3 runner/corpus_runner.py verify --boards <id>`; it must report 0

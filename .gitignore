@@ -1,6 +1,7 @@
 .workflow/
 __pycache__/
 *.py[cod]
+/.corpus-work/
 .DS_Store
 Thumbs.db
 .maestroignore

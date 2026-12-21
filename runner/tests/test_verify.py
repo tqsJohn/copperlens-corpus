@@ -458,14 +458,14 @@ class TruthTests(TmpCase):
         self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
     def test_truth_valid_kinds_ok(self):
-        vocab = dict(VOCAB, eda_name={"unit": "text", "description": "d"},
-                     has_job={"unit": "flag", "description": "d"}, outline_width={"unit": "nm", "description": "d"})
+        vocab = dict(VOCAB, outline_width={"unit": "nm", "description": "d"},
+                     outline_height={"unit": "nm", "description": "d"})
         t = default_truth()
         t["facts"] = [
             {"name": "copper_layer_count", "expect": 2, "source": "x"},
-            {"name": "eda_name", "expect": "kicad", "source": "x"},
-            {"name": "has_job", "expect": True, "source": "x"},
-            {"name": "outline_width", "expect": 21.3, "rel_tol": 0.01, "source": "x"},
+            {"name": "total_hits", "expect": 3, "abs_tol": 1, "source": "x"},
+            {"name": "outline_width", "expect": 21300000, "source": "x"},
+            {"name": "outline_height", "expect": 21.3e6, "rel_tol": 0.01, "source": "x"},
         ]
         self.assertEqual(cr.check_truth(t, BOARD_ID, POLICY, vocab), [])
 
@@ -474,6 +474,39 @@ class TruthTests(TmpCase):
         t["facts"][1]["name"] = "copper_layer_count"
         self.assertIn("truth_bad_name", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
+    def test_truth_bad_name_pattern(self):
+        for name in ("Copper-Layers", "copper_layer_count\n"):
+            t = self.truth_with(name=name)
+            self.assertIn("truth_bad_name", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)), msg=name)
+
+    def test_truth_missing_expect(self):
+        t = default_truth()
+        del t["facts"][0]["expect"]
+        self.assertIn("truth_missing_key", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_exact_str_bool_rejected(self):
+        for expect in ("2", True):
+            t = self.truth_with(expect=expect)
+            self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)), msg=expect)
+
+    def test_truth_bool_tolerance_rejected(self):
+        for tol in ({"abs_tol": True}, {"rel_tol": False}):
+            t = self.truth_with(**tol)
+            self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)), msg=tol)
+
+    def test_truth_tolerance_bool_expect_rejected(self):
+        t = self.truth_with(expect=True, abs_tol=1)
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_nan_inf_rejected(self):
+        nan, inf = float("nan"), float("inf")
+        for kw in ({"rel_tol": inf}, {"abs_tol": nan}, {"expect": nan, "abs_tol": 1}, {"expect": inf, "rel_tol": 0.1}):
+            t = self.truth_with(**kw)
+            self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)), msg=kw)
+
+    def test_truth_unit_count_needs_integer(self):
+        t = self.truth_with(expect=2.5, abs_tol=1)
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
 
 class ManifestTests(TmpCase):
@@ -536,13 +569,29 @@ class ManifestTests(TmpCase):
 
     def test_manifest_facts_bad_entry(self):
         for bad in ({"description": "d"}, {"unit": "count", "description": "d", "extra": "x"},
-                    {"unit": "count", "description": "  "}):
+                    {"unit": "count", "description": "  "}, {"unit": "text", "description": "d"}, 1):
             m = tomllib.loads(MANIFEST_HEAD)
             m["facts"]["copper_layer_count"] = bad
             self.assertIn("manifest_facts", codes(cr.check_policy(m)), msg=bad)
+        for name in ("Bad-Name", "file_count\n"):
+            m = tomllib.loads(MANIFEST_HEAD)
+            m["facts"][name] = {"unit": "count", "description": "d"}
+            self.assertIn("manifest_facts", codes(cr.check_policy(m)), msg=name)
+
+    def test_manifest_facts_not_table(self):
         m = tomllib.loads(MANIFEST_HEAD)
-        m["facts"]["Bad-Name"] = {"unit": "count", "description": "d"}
-        self.assertIn("manifest_facts", codes(cr.check_policy(m)))
+        m["facts"] = 1
+        self.assertIn("manifest_type", codes(cr.check_policy(m)))
+
+    def test_manifest_pii_and_keywords_scanned(self):
+        corpus = make_corpus(self.tmp)
+        text = (corpus / "manifest.toml").read_text().replace(
+            'description = "Number of file members in board.zip."',
+            f'description = "Confidential count, ask {EMAIL}"')
+        (corpus / "manifest.toml").write_text(text)
+        _, problems = cr.verify_corpus(corpus, [BOARD_ID])
+        self.assertEqual({(p.scope, p.code) for p in problems},
+                         {("manifest", "pii_email"), ("manifest", "forbidden_keyword")})
 
     def test_manifest_run_not_required(self):
         self.assertEqual(cr.check_policy(tomllib.loads(MANIFEST_HEAD)), [])
