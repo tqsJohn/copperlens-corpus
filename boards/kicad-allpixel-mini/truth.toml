@@ -1,54 +1,34 @@
-schema_version = 1
+schema_version = 2
 board = "kicad-allpixel-mini"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 4
 source = "4 Gerber files with X2 TF.FileFunction Copper,L1..L4 in G04 #@! comments (one-off script copper_layers.py)"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 36
 source = "count of coordinate lines after the M48 header in APmini.drl (T1 29, T3 4, T4 3), excluding G85 slots and routed segments (one-off script count_drills.py)"
 
 [[facts]]
 name = "file_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
 expect = 12
 source = "12 members in board.zip (zip listing)"
 
 [[facts]]
 name = "total_slots"
-command = "inspect"
-path = "data.board.holes.total_slots"
-op = "eq"
 expect = 2
 source = "2 G85 slot lines (tool T2) in APmini.drl (one-off script count_drills.py)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 40000000
 abs_tol = 500000
 source = "bbox of APmini-Edge.Cuts.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 30250000
 abs_tol = 500000
 source = "bbox of APmini-Edge.Cuts.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"

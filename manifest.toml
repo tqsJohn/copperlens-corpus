@@ -1,5 +1,5 @@
 # Corpus manifest: policy enforced by `python3 runner/corpus_runner.py verify`,
-# run parameters used by `run`, and the list of boards.
+# the fact vocabulary used by truth.toml, and the list of boards.
 schema_version = 1
 
 [policy]
@@ -61,17 +61,39 @@ eagle = ["eagle"]
 altium = ["altium", "circuitmaker", "protel"]
 easyeda-legacy = ["easyeda", "diptrace", "allegro", "orcad", "siemens", "designspark"]
 
-[run]
-audit_profile = "jlcpcb"
-repeat = 3
-render_dpi = 600
-drift_threshold = 0.15
-# Seconds per invocation (slowest real command: about 2 s). A timeout skips that command's
-# remaining repetitions, so a fully hung corpus costs boards x 4 x timeout_s: 12 x 4 x 60 s = 48 min,
-# inside the nightly template's run-step budget (timeout-minutes: 55). Keep both in step.
-timeout_s = 60
+# Fact vocabulary: every truth.toml fact name must be defined here.
+# unit is the unit of expect; description says what is counted or measured,
+# independent of any tool.
 
-# [[boards]] entries: id, eda, category, path = "boards/<id>", optional audit_profile
+[facts.copper_layer_count]
+unit = "count"
+description = "Number of copper layers in the board stack-up."
+
+[facts.file_count]
+unit = "count"
+description = "Number of file members in board.zip (directory entries excluded)."
+
+[facts.total_hits]
+unit = "count"
+description = "Drill hits across all Excellon files: coordinate lines after the M48 header, excluding G85 slots and routed segments."
+
+[facts.total_slots]
+unit = "count"
+description = "G85 slot lines across all Excellon files."
+
+[facts.job_layer_number]
+unit = "count"
+description = "GeneralSpecs.LayerNumber in the Gerber job file (.gbrjob)."
+
+[facts.outline_width]
+unit = "nm"
+description = "X extent of the board outline bounding box, measured on draw centerlines including arc extrema."
+
+[facts.outline_height]
+unit = "nm"
+description = "Y extent of the board outline bounding box, measured on draw centerlines including arc extrema."
+
+# [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
 id = "altium-arduino-simplefoc-powershield"

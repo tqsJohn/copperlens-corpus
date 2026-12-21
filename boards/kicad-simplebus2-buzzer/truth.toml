@@ -1,54 +1,34 @@
-schema_version = 1
+schema_version = 2
 board = "kicad-simplebus2-buzzer"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 2
 source = "buzzer-job.gbrjob GeneralSpecs.LayerNumber = 2; X2 TF.FileFunction Copper,L1,Top and Copper,L2,Bot"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 20
 source = "count of coordinate lines after the M48 header in buzzer-PTH.drl (20) and buzzer-NPTH.drl (0), excluding G85 slots and routed segments (one-off script count_drills.py)"
 
 [[facts]]
 name = "file_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
 expect = 12
 source = "12 members in board.zip (zip listing)"
 
 [[facts]]
 name = "job_layer_number"
-command = "inspect"
-path = "data.board.job.layer_number"
-op = "eq"
 expect = 2
 source = "buzzer-job.gbrjob GeneralSpecs.LayerNumber"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 45000000
 abs_tol = 500000
 source = "bbox of buzzer-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 45.1 x 39.1 incl. line width"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 39000000
 abs_tol = 500000
 source = "bbox of buzzer-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 45.1 x 39.1 incl. line width"

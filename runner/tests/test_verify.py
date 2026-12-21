@@ -47,15 +47,21 @@ eagle = ["eagle"]
 altium = ["altium", "circuitmaker", "protel"]
 easyeda-legacy = ["easyeda", "diptrace", "allegro", "orcad", "siemens", "designspark"]
 
-[run]
-audit_profile = "jlcpcb"
-repeat = 3
-render_dpi = 600
-drift_threshold = 0.15
-timeout_s = 600
+[facts.copper_layer_count]
+unit = "count"
+description = "Number of copper layers in the board stack-up."
+
+[facts.total_hits]
+unit = "count"
+description = "Drill hits across all Excellon files."
+
+[facts.file_count]
+unit = "count"
+description = "Number of file members in board.zip."
 """
 
 POLICY = tomllib.loads(MANIFEST_HEAD)["policy"]
+VOCAB = tomllib.loads(MANIFEST_HEAD)["facts"]
 BOARD_ID = "kicad-test-board"
 COMMIT = "0123456789abcdef0123456789abcdef01234567"
 REPO = "https://github.com/example/board"
@@ -98,16 +104,12 @@ def toml_dumps(doc: dict) -> str:
 
 def default_truth(board_id: str = BOARD_ID) -> dict:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "board": board_id,
-        "expected_status": "ok",
         "facts": [
-            {"name": "copper_layer_count", "command": "inspect", "path": "data.board.copper_layer_count",
-             "op": "eq", "expect": 2, "source": "two X2 copper FileFunction attributes"},
-            {"name": "total_hits", "command": "inspect", "path": "data.board.holes.total_hits",
-             "op": "eq", "expect": 3, "source": "three coordinate lines in test.drl"},
-            {"name": "files", "command": "inspect", "path": "len(data.files)",
-             "op": "eq", "expect": 3, "source": "three zip members"},
+            {"name": "copper_layer_count", "expect": 2, "source": "two X2 copper FileFunction attributes"},
+            {"name": "total_hits", "expect": 3, "source": "three coordinate lines in test.drl"},
+            {"name": "file_count", "expect": 3, "source": "three zip members"},
         ],
     }
 
@@ -408,50 +410,70 @@ class TruthTests(TmpCase):
     def test_truth_missing_source(self):
         t = default_truth()
         del t["facts"][0]["source"]
-        self.assertIn("truth_missing_source", codes(cr.check_truth(t, BOARD_ID, POLICY)))
+        self.assertIn("truth_missing_source", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
     def test_truth_source_cites_copperlens(self):
         t = self.truth_with(source="copied from CopperLens inspect output")
-        self.assertIn("truth_source_cites_copperlens", codes(cr.check_truth(t, BOARD_ID, POLICY)))
-
-    def test_truth_bad_op(self):
-        self.assertIn("truth_bad_op", codes(cr.check_truth(self.truth_with(op="gt"), BOARD_ID, POLICY)))
-
-    def test_truth_approx_needs_tolerance(self):
-        t = self.truth_with(op="approx", expect=1.0)
-        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY)))
+        self.assertIn("truth_source_cites_copperlens", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
     def test_truth_board_mismatch(self):
-        self.assertIn("truth_board", codes(cr.check_truth(default_truth("kicad-other"), BOARD_ID, POLICY)))
+        self.assertIn("truth_board", codes(cr.check_truth(default_truth("kicad-other"), BOARD_ID, POLICY, VOCAB)))
 
     def test_truth_too_few_facts(self):
         t = default_truth()
         t["facts"] = t["facts"][:2]
-        self.assertIn("truth_too_few_facts", codes(cr.check_truth(t, BOARD_ID, POLICY)))
+        self.assertIn("truth_too_few_facts", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
-    def test_truth_bad_path(self):
-        t = self.truth_with(path="data.checks[check=x")
-        self.assertIn("truth_bad_path", codes(cr.check_truth(t, BOARD_ID, POLICY)))
+    def test_truth_schema_must_be_2(self):
+        t = default_truth()
+        t["schema_version"] = 1
+        self.assertIn("truth_schema", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
-    def test_parse_path_multi_key_selector(self):
-        tokens = cr.parse_path("data.checks[check=copper_spacing,scope=board].verdict")
-        self.assertEqual(tokens, [
-            ("key", "data"), ("key", "checks"),
-            ("select", (("check", "copper_spacing"), ("scope", "board"))),
-            ("key", "verdict"),
-        ])
+    def test_truth_legacy_keys_rejected(self):
+        t = self.truth_with(command="inspect", path="data.board.copper_layer_count", op="eq", xfail="known gap")
+        t["expected_status"] = "ok"
+        t["unrecognized_ok"] = []
+        details = {p.detail for p in cr.check_truth(t, BOARD_ID, POLICY, VOCAB) if p.code == "truth_unknown_key"}
+        self.assertEqual(details, {"expected_status", "unrecognized_ok", "facts[0]: command", "facts[0]: op",
+                                   "facts[0]: path", "facts[0]: xfail"})
 
-    def test_parse_path_len_and_index(self):
-        self.assertEqual(cr.parse_path("len(data.files)"), [("key", "data"), ("key", "files"), ("len", None)])
-        self.assertEqual(cr.parse_path("data.layers[0].path"),
-                         [("key", "data"), ("key", "layers"), ("index", 0), ("key", "path")])
-        self.assertEqual(cr.parse_path("data.layers[path=board.zip!/a.gtl]")[2],
-                         ("select", (("path", "board.zip!/a.gtl"),)))
+    def test_truth_unknown_fact(self):
+        t = self.truth_with(name="files")
+        self.assertIn("truth_unknown_fact", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
 
-    def test_parse_path_incomplete_selector(self):
-        for bad in ("[a=1", "data..x", ".data", "data[", "data.x[1", ""):
-            with self.assertRaises(ValueError, msg=bad):
-                cr.parse_path(bad)
+    def test_truth_exact_float_rejected(self):
+        t = self.truth_with(expect=1.5)
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_exact_list_rejected(self):
+        t = self.truth_with(expect=[1, 2])
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_tolerance_needs_number(self):
+        t = self.truth_with(expect="2", abs_tol=1)
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_negative_tolerance(self):
+        t = self.truth_with(rel_tol=-0.1)
+        self.assertIn("truth_bad_expect", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
+    def test_truth_valid_kinds_ok(self):
+        vocab = dict(VOCAB, eda_name={"unit": "text", "description": "d"},
+                     has_job={"unit": "flag", "description": "d"}, outline_width={"unit": "nm", "description": "d"})
+        t = default_truth()
+        t["facts"] = [
+            {"name": "copper_layer_count", "expect": 2, "source": "x"},
+            {"name": "eda_name", "expect": "kicad", "source": "x"},
+            {"name": "has_job", "expect": True, "source": "x"},
+            {"name": "outline_width", "expect": 21.3, "rel_tol": 0.01, "source": "x"},
+        ]
+        self.assertEqual(cr.check_truth(t, BOARD_ID, POLICY, vocab), [])
+
+    def test_truth_duplicate_name(self):
+        t = default_truth()
+        t["facts"][1]["name"] = "copper_layer_count"
+        self.assertIn("truth_bad_name", codes(cr.check_truth(t, BOARD_ID, POLICY, VOCAB)))
+
 
 
 class ManifestTests(TmpCase):
@@ -506,6 +528,30 @@ class ManifestTests(TmpCase):
         with contextlib.redirect_stderr(err):
             rc = cr.main(["verify", "--corpus", str(self.tmp)])
         self.assertEqual(rc, 2)
+
+    def test_manifest_missing_facts(self):
+        m = tomllib.loads(MANIFEST_HEAD)
+        del m["facts"]
+        self.assertIn("manifest_missing_key", codes(cr.check_policy(m)))
+
+    def test_manifest_facts_bad_entry(self):
+        for bad in ({"description": "d"}, {"unit": "count", "description": "d", "extra": "x"},
+                    {"unit": "count", "description": "  "}):
+            m = tomllib.loads(MANIFEST_HEAD)
+            m["facts"]["copper_layer_count"] = bad
+            self.assertIn("manifest_facts", codes(cr.check_policy(m)), msg=bad)
+        m = tomllib.loads(MANIFEST_HEAD)
+        m["facts"]["Bad-Name"] = {"unit": "count", "description": "d"}
+        self.assertIn("manifest_facts", codes(cr.check_policy(m)))
+
+    def test_manifest_run_not_required(self):
+        self.assertEqual(cr.check_policy(tomllib.loads(MANIFEST_HEAD)), [])
+
+    def test_manifest_board_audit_profile_rejected(self):
+        m = tomllib.loads(MANIFEST_HEAD)
+        m["boards"] = [{"id": BOARD_ID, "eda": "kicad", "category": "kicad", "path": f"boards/{BOARD_ID}",
+                        "audit_profile": "jlcpcb"}]
+        self.assertIn("manifest_board_unknown_key", codes(cr.check_manifest(m)))
 
 
 class PackTests(TmpCase):
@@ -577,6 +623,12 @@ class CliTests(TmpCase):
         doc = json.loads(out.getvalue())
         self.assertTrue(doc["ok"])
         self.assertEqual(doc["boards"], 1)
+
+    def test_cli_only_verify_and_pack(self):
+        for argv in (["run"], ["diff", "a", "b"]):
+            with self.assertRaises(SystemExit) as cm, contextlib.redirect_stderr(io.StringIO()):
+                cr.main(argv)
+            self.assertEqual(cm.exception.code, 2, msg=argv)
 
 
 if __name__ == "__main__":

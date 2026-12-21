@@ -1,46 +1,29 @@
-schema_version = 1
+schema_version = 2
 board = "altium-vision-fpga-som"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 6
 source = "%TF.FileFunction,Copper,L1..L6 in 6 Gerber X2 files (one-off script)"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 295
 source = "coordinate lines after the M48 header in TINYMODULE-V3.TXT (294 plated + 1 non-plated), no G85/rout segments (one-off script); matches 294+1 D03 flashes in the upstream X2 drill Gerbers"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 21300034
 abs_tol = 500000
 source = "centerline bbox of TINYMODULE-V3_Profile.gbr (%TF.FileFunction,Profile,NP), inch %FSLAX26Y26% (one-off script)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 31300014
 abs_tol = 500000
 source = "centerline bbox of TINYMODULE-V3_Profile.gbr, inch %FSLAX26Y26% (one-off script)"
 
 [[facts]]
-name = "files_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
+name = "file_count"
 expect = 14
 source = "number of members in board.zip (13 Gerber X2 + 1 Excellon)"

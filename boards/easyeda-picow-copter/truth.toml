@@ -1,46 +1,29 @@
-schema_version = 1
+schema_version = 2
 board = "easyeda-picow-copter"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 2
 source = "EasyEDA copper Gerbers TopLayer/BottomLayer (G04 Layer: comments, one-off script)"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 69
 source = "coordinate lines after the M48 header: Drill_PTH_Through.DRL 57 + Drill_PTH_Through_Via.DRL 8 + Drill_NPTH_Through.DRL 4 (disjoint), no G85/rout segments (one-off script)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 59999880
 abs_tol = 500000
 source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner arcs, mm %FSLAX45Y45% (one-off script)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 39999920
 abs_tol = 500000
 source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner arcs (one-off script)"
 
 [[facts]]
-name = "files_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
+name = "file_count"
 expect = 11
 source = "number of members in board.zip (8 Gerber + 3 Excellon)"

@@ -1,10 +1,13 @@
 # copperlens-corpus
 
 A corpus of real, openly licensed PCB manufacturing outputs (Gerber, Excellon,
-Gerber job files) used to test copperlens
-for EDA compatibility and regressions. Every board is pinned to a public
-upstream commit, carries its upstream license, and has a small set of
-independently derived "truth" facts.
+Gerber job files) plus independently derived, tool-independent "truth" facts
+(standard answers) for every board. Every board is pinned to a public upstream
+commit and carries its upstream license.
+
+This repository only holds the data and its static compliance check
+(`verify`). Running copperlens against the corpus, regression comparison and
+performance measurement live in the copperlens repository.
 
 ## Layout
 
@@ -20,20 +23,19 @@ independently derived "truth" facts.
 │   └── <id>/          one directory per board, <id> = <eda>-<slug>
 │       ├── board.zip  manufacturing outputs only
 │       ├── meta.toml  provenance: upstream repo + commit, license, per-member sha256
-│       ├── truth.toml independently derived facts checked against copperlens JSON
+│       ├── truth.toml independently derived facts (standard answers)
 │       ├── LICENSE    upstream license text, verbatim
 │       └── NOTICE     attribution / share-alike / modification notes (when required)
-├── runner/
-│   ├── corpus_runner.py
-│   └── tests/{test_verify.py, test_run_diff.py}
-└── templates/copperlens-nightly-regression.yml
+└── runner/
+    ├── corpus_runner.py
+    └── tests/test_verify.py
 ```
 
 - `manifest.toml` holds the policy enforced by `verify` (license whitelist,
   NOTICE and share-alike sets, zip limits, forbidden keywords, coverage
-  targets, category -> EDA mapping), the `run` parameters (audit profile,
-  repetitions, render DPI, drift threshold, timeout) and one `[[boards]]`
-  entry (`id`, `eda`, `category`, `path`) per board.
+  targets, category -> EDA mapping), the fact vocabulary (one
+  `[facts.<name>]` table per fact name with `unit` and `description`) and one
+  `[[boards]]` entry (`id`, `eda`, `category`, `path`) per board.
 - `meta.toml` records where the board came from: `source_repo`,
   `source_commit` (40 hex), `source_url` and `license_url` (both at that
   commit), `license` (SPDX id), `license_evidence`, `attribution`, the EDA
@@ -41,15 +43,22 @@ independently derived "truth" facts.
   (`upstream-zip` = byte copy of an upstream zip, `repacked` = deterministic
   zip made with `pack`), and a `[[files]]` table with the sha256 of every zip
   member and of its upstream original.
-- `truth.toml` lists facts (`[[facts]]`: `name`, `command`, `path`, `op` =
-  `eq` | `approx` | `in`, `expect`, `source`, optional `abs_tol` / `rel_tol` /
-  `xfail`). Facts are derived without copperlens (Gerber job files, X2
-  attributes, README dimensions, one-off parsing scripts) and `source` says how.
+- `truth.toml` has `schema_version = 2`, `board` and a list of facts
+  (`[[facts]]`: `name`, `expect`, `source`, optional `abs_tol` / `rel_tol`).
+  `name` must be defined in `manifest.toml` `[facts]`. Without a tolerance a
+  fact is exact: `expect` is an integer, string or boolean and a value matches
+  when `actual == expect`. With `abs_tol` and/or `rel_tol`, `expect` is a
+  number and a value matches when
+  `|actual - expect| <= max(abs_tol, rel_tol * |expect|)` (a missing tolerance
+  counts as 0). Consumers (the copperlens regression suite) implement this
+  comparison. Facts are derived without copperlens (Gerber job files, X2
+  attributes, README dimensions, one-off parsing scripts); `source` says how
+  and must not cite copperlens.
 
 ## License policy
 
 The root `LICENSE` (MIT) covers only the tooling: the runner, its tests, CI
-workflows, templates and documentation. Each board is distributed under its own
+workflows and documentation. Each board is distributed under its own
 upstream license, recorded in `boards/<id>/meta.toml` and kept verbatim in
 `boards/<id>/LICENSE`.
 
@@ -94,36 +103,21 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
 
 ## Usage
 
-Requires Python 3.11+ (standard library only). `run` needs a copperlens
-binary, passed with `--bin` or found on `PATH`.
+Requires Python 3.11+ (standard library only).
 
 ```
 python3 runner/corpus_runner.py verify [--boards id,id] [--json]
-python3 runner/corpus_runner.py run --bin <path/to/copperlens> [--boards id,id] [--out corpus-results] [--repeat N] [--timeout S]
-python3 runner/corpus_runner.py diff BASE CUR [--threshold 0.15] [--out diff.md] [--fail-on-drift]
 python3 runner/corpus_runner.py pack --src DIR --out board.zip [--force]
 ```
 
 Every subcommand accepts `--corpus DIR` (default: the repository containing the
 runner).
 
-- `verify`: static compliance gate (no copperlens needed). Prints
-  `FAIL <scope> <code>: <detail>` lines and `verify: <N> boards, <M> problems`.
-- `run`: L1 = every command (`inspect`, `measure`, `audit`, `render`) exits 0
-  with `ok: true` and a sane structure, and is byte-identical across
-  repetitions (stdout and rendered PNG); `render` must write the PNG and report
-  its sha256; `inspect` status must match the board's `expected_status`. Wall
-  time and peak RSS are recorded; each command runs under a small fresh helper
-  process so the runner's own memory does not leak into the RSS, and values
-  within 5% of that helper's floor are marked `floor_limited`. A timeout kills
-  the command's whole process group. L2 = the board's truth facts. Every
-  selected `truth.toml` is checked before anything runs (problems: exit 2).
-  Writes `<out>/results.json` (no absolute paths) after every board, so an
-  interrupted run keeps the finished boards (`_meta.complete = false`), and
-  `<out>/raw/<id>/<command>.json`.
-- `diff`: L3 = Markdown comparison of two `results.json` files; metrics that
-  moved more than the threshold are flagged `**DRIFT**` (wall time is
-  advisory only).
+- `verify`: static compliance gate (no copperlens needed). Checks the manifest
+  policy and fact vocabulary, every board's layout, license, provenance, zip
+  safety, PII and keywords, and every `truth.toml` against the schema and the
+  `[facts]` vocabulary. Prints `FAIL <scope> <code>: <detail>` lines and
+  `verify: <N> boards, <M> problems`.
 - `pack`: deterministic zip (sorted members, 1980-01-01 timestamps, deflate
   level 9, mode 0644).
 
@@ -143,7 +137,9 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
 4. Identify the EDA tool and version from file content
    (`%TF.GenerationSoftware`, G04 headers, Excellon header comments), not from
    the repository description.
-5. Write `meta.toml` and at least 3 independently derived truth facts.
+5. Write `meta.toml` and at least 3 independently derived truth facts whose
+   names are defined in `manifest.toml` `[facts]` (add a `[facts.<name>]`
+   entry with `unit` and `description` for a new kind of fact).
 6. Render the legend layers and review them for personal data.
 7. Add the `[[boards]]` entry and run
    `python3 runner/corpus_runner.py verify --boards <id>`; it must report 0
@@ -157,19 +153,6 @@ Each category (`kicad`, `eagle`, `altium`, `easyeda-legacy`) needs at least 3
 boards and the corpus at least 12; `verify` fails otherwise. The `altium`
 category also accepts CircuitMaker and Protel output; `easyeda-legacy` accepts
 EasyEDA and other tools (DipTrace, Allegro, OrCAD, Siemens, DesignSpark).
-
-## Nightly regression
-
-`templates/copperlens-nightly-regression.yml` is meant to be copied into the
-copperlens repository as `.github/workflows/copperlens-nightly-regression.yml`
-(keep the file name: the baseline lookup depends on it). It builds copperlens
-in release mode, checks out this corpus, runs `run`, downloads the
-`corpus-results` artifact of the latest earlier run with a complete
-`results.json` as the baseline (whatever that run's conclusion, so known L1
-failures do not stop the diff), writes the `diff` to the job summary and
-uploads the new `corpus-results`, also when the run fails or times out. Its
-step timeouts assume `run.timeout_s = 60`; raise them together when boards are
-added.
 
 ## Boards
 

@@ -1,46 +1,29 @@
-schema_version = 1
+schema_version = 2
 board = "eagle-gyw-555-timer"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 2
 source = "2 Gerber files with X2 TF.FileFunction Copper,L1,Top / Copper,L2,Bot (one-off script copper_layers.py)"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 49
 source = "count of coordinate lines after the M48 header in drills.xln, excluding G85 slots and routed segments (one-off script count_drills.py)"
 
 [[facts]]
 name = "file_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
 expect = 10
 source = "10 members in board.zip (zip listing)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 45700000
 abs_tol = 500000
 source = "bbox of profile.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 46660000
 abs_tol = 500000
 source = "bbox of profile.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"

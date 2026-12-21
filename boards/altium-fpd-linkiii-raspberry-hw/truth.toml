@@ -1,38 +1,24 @@
-schema_version = 1
+schema_version = 2
 board = "altium-fpd-linkiii-raspberry-hw"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 4
 source = "%TF.FileFunction,Copper,L1..L4 in 4 Gerber X2 files (one-off script)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 39000030
 abs_tol = 500000
 source = "centerline bbox of fpdlink2raspi_Profile.gbr (%TF.FileFunction,Profile,NP), mm %FSLAX45Y45% (one-off script)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 56000000
 abs_tol = 500000
 source = "centerline bbox of fpdlink2raspi_Profile.gbr, mm %FSLAX45Y45% (one-off script)"
 
 [[facts]]
-name = "files_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
+name = "file_count"
 expect = 11
 source = "number of members in board.zip (11 Gerber X2 files)"

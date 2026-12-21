@@ -1,46 +1,29 @@
-schema_version = 1
+schema_version = 2
 board = "easyeda-dagor-brushless-controller"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 4
 source = "EasyEDA copper Gerbers TopLayer/InnerLayer1/InnerLayer2/BottomLayer (G04 Layer: comments, one-off script)"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 467
 source = "coordinate lines after the M48 header in Drill_PTH_Through.DRL (8 tools), no G85/rout segments (one-off script)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 44234730
 abs_tol = 500000
 source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner-arc extrema, mm %FSLAX45Y45% (one-off script)"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 44263230
 abs_tol = 500000
 source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner-arc extrema (one-off script)"
 
 [[facts]]
-name = "files_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
+name = "file_count"
 expect = 12
 source = "number of members in board.zip (11 Gerber + 1 Excellon)"

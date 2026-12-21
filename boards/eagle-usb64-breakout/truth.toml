@@ -1,46 +1,29 @@
-schema_version = 1
+schema_version = 2
 board = "eagle-usb64-breakout"
-expected_status = "ok"
-unrecognized_ok = []
 
 [[facts]]
 name = "copper_layer_count"
-command = "inspect"
-path = "data.board.copper_layer_count"
-op = "eq"
 expect = 2
 source = "2 copper Gerber files (%INTop Copper*% / %INBottom Copper*%); upstream gbrjob LayerNumber = 2"
 
 [[facts]]
 name = "total_hits"
-command = "inspect"
-path = "data.board.holes.total_hits"
-op = "eq"
 expect = 92
 source = "count of coordinate lines after the M48 header in drill_1_16.xln, excluding G85 slots and routed segments (one-off script count_drills.py)"
 
 [[facts]]
 name = "file_count"
-command = "inspect"
-path = "len(data.files)"
-op = "eq"
 expect = 10
 source = "10 members in board.zip (zip listing)"
 
 [[facts]]
 name = "outline_width"
-command = "inspect"
-path = "data.board.outline.width_nm"
-op = "approx"
 expect = 68560000
 abs_tol = 500000
 source = "bbox of profile.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); upstream gbrjob Size 68.56 x 62.535"
 
 [[facts]]
 name = "outline_height"
-command = "inspect"
-path = "data.board.outline.height_nm"
-op = "approx"
 expect = 62535000
 abs_tol = 500000
 source = "bbox of profile.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); upstream gbrjob Size 68.56 x 62.535"
