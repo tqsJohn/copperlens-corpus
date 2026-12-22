@@ -1,0 +1,39 @@
+schema_version = 1
+pair = "altium-as5600-sensor"
+
+[[facts]]
+name = "drill_hits_unchanged"
+expect = 5
+source = "AS5600_AS5601.TXT, old 7 and new 7 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; two 2.0 mm holes became 2.1 mm, all seven positions unchanged"
+
+[[facts]]
+name = "drill_hits_removed"
+expect = 2
+source = "AS5600_AS5601.TXT, old 7 and new 7 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; two 2.0 mm holes became 2.1 mm, all seven positions unchanged"
+
+[[facts]]
+name = "drill_hits_added"
+expect = 2
+source = "AS5600_AS5601.TXT, old 7 and new 7 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; two 2.0 mm holes became 2.1 mm, all seven positions unchanged"
+
+[[facts]]
+name = "copper_xor_area_top"
+expect = 11062800
+rel_tol = 0.0005
+source = "AS5600_AS5601.GTL old XOR new, exact geometry (removed 10380306 + added 682494 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 2 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "copper_xor_area_bottom"
+expect = 1069476
+rel_tol = 0.0005
+source = "AS5600_AS5601.GBL old XOR new, exact geometry (removed 305821 + added 763655 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 12 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "outline_width_delta"
+expect = 0
+source = "AS5600_AS5601.GM2 (circle) centerline bbox, old 15.999968 mm, new 15.999968 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical, same outline geometry in both versions"
+
+[[facts]]
+name = "outline_height_delta"
+expect = 0
+source = "AS5600_AS5601.GM2 (circle) centerline bbox, old 15.999968 mm, new 15.999968 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical, same outline geometry in both versions"

@@ -1,0 +1,150 @@
+schema_version = 1
+id = "kicad-kvm-opto-harness"
+title = "kvm-opto-harness ATX power-control board, Rev 1 vs Rev 2"
+eda = "kicad"
+source_repo = "https://github.com/IMUR/kvm-opto-harness"
+license = "CERN-OHL-P-2.0"
+license_evidence = "LICENSE@575cc088026a4ef026e24f1124eed01e5b4097ec is the CERN-OHL-P-2.0 text; README.md@575cc088026a4ef026e24f1124eed01e5b4097ec states that the licence covers the design files, documentation and scripts. Both revisions are directories of the same commit."
+attribution = "IMUR (kvm-opto-harness project)"
+retrieved = "2026-12-22"
+notes = "Repacked from rev1/fab and rev2/fab of the same upstream commit: Gerber, Excellon and the Gerber job file are kept. The .gbrjob files were checked and contain no owner attribute or personal data. Excluded: drill map PDFs."
+
+[old]
+eda_version = "7.0.11"
+eda_version_source = "atx-opto-F_Cu.gtl: %TF.GenerationSoftware,KiCad,Pcbnew,7.0.11+dfsg-1build4*%"
+source_commit = "575cc088026a4ef026e24f1124eed01e5b4097ec"
+source_url = "https://github.com/IMUR/kvm-opto-harness/tree/575cc088026a4ef026e24f1124eed01e5b4097ec/rev1/fab"
+license_url = "https://github.com/IMUR/kvm-opto-harness/blob/575cc088026a4ef026e24f1124eed01e5b4097ec/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "9f8c868c823b663f0ac30be48b9f63b30672e55138ac694f42ad1e61d920bc72"
+zip_sha256 = "cbac9e991e884062389b6786a132df5eedf07b1ddabb95620cc18f8eae1eb2cd"
+
+[[old.files]]
+member = "atx-opto-B_Cu.gbl"
+sha256 = "3141e57d666a09521a2b23444813c982d90fc961d72988a1da62e5b03dacc524"
+upstream_path = "rev1/fab/atx-opto-B_Cu.gbl"
+upstream_sha256 = "3141e57d666a09521a2b23444813c982d90fc961d72988a1da62e5b03dacc524"
+
+[[old.files]]
+member = "atx-opto-B_Mask.gbs"
+sha256 = "110391124128e906847c78f561db2b5332181be46356b584d74d6484b997772d"
+upstream_path = "rev1/fab/atx-opto-B_Mask.gbs"
+upstream_sha256 = "110391124128e906847c78f561db2b5332181be46356b584d74d6484b997772d"
+
+[[old.files]]
+member = "atx-opto-B_Silkscreen.gbo"
+sha256 = "9366226d2d881ea61da3687bc14c9ed465b0b6fb6a6ebf11a8ea5ff31f567012"
+upstream_path = "rev1/fab/atx-opto-B_Silkscreen.gbo"
+upstream_sha256 = "9366226d2d881ea61da3687bc14c9ed465b0b6fb6a6ebf11a8ea5ff31f567012"
+
+[[old.files]]
+member = "atx-opto-Edge_Cuts.gm1"
+sha256 = "6af546c94853edfed0e11da36fdaed337ffd03ea33713fccd98a1fd6fa83def8"
+upstream_path = "rev1/fab/atx-opto-Edge_Cuts.gm1"
+upstream_sha256 = "6af546c94853edfed0e11da36fdaed337ffd03ea33713fccd98a1fd6fa83def8"
+
+[[old.files]]
+member = "atx-opto-F_Cu.gtl"
+sha256 = "369eac573de4a8d8ee436572f013ceb2741dc52591ef0b568b936a64ee1e73e6"
+upstream_path = "rev1/fab/atx-opto-F_Cu.gtl"
+upstream_sha256 = "369eac573de4a8d8ee436572f013ceb2741dc52591ef0b568b936a64ee1e73e6"
+
+[[old.files]]
+member = "atx-opto-F_Mask.gts"
+sha256 = "498a65108d6f488cd383b764ae4e0aeaaa9b950eb00318e3fa075d8d42523bd7"
+upstream_path = "rev1/fab/atx-opto-F_Mask.gts"
+upstream_sha256 = "498a65108d6f488cd383b764ae4e0aeaaa9b950eb00318e3fa075d8d42523bd7"
+
+[[old.files]]
+member = "atx-opto-F_Silkscreen.gto"
+sha256 = "4111b344970d13d632241c11647137aa385c6f2810eefaa4c6b9910880138749"
+upstream_path = "rev1/fab/atx-opto-F_Silkscreen.gto"
+upstream_sha256 = "4111b344970d13d632241c11647137aa385c6f2810eefaa4c6b9910880138749"
+
+[[old.files]]
+member = "atx-opto-NPTH.drl"
+sha256 = "9b7c3a38bac0f9be48f413ef5ece6de8746ce8d693e8e3a2d10b968cfe5cf4f3"
+upstream_path = "rev1/fab/atx-opto-NPTH.drl"
+upstream_sha256 = "9b7c3a38bac0f9be48f413ef5ece6de8746ce8d693e8e3a2d10b968cfe5cf4f3"
+
+[[old.files]]
+member = "atx-opto-PTH.drl"
+sha256 = "f2a9c149be2c83309e9ed137f885dab9a5a28173823975866049037a704406ad"
+upstream_path = "rev1/fab/atx-opto-PTH.drl"
+upstream_sha256 = "f2a9c149be2c83309e9ed137f885dab9a5a28173823975866049037a704406ad"
+
+[[old.files]]
+member = "atx-opto-job.gbrjob"
+sha256 = "4679f7b0117993cdccd2eeb6b28250abe0073b86e0d989cd3304056c39695cfc"
+upstream_path = "rev1/fab/atx-opto-job.gbrjob"
+upstream_sha256 = "4679f7b0117993cdccd2eeb6b28250abe0073b86e0d989cd3304056c39695cfc"
+
+[new]
+eda_version = "7.0.11"
+eda_version_source = "atx-opto-F_Cu.gtl: %TF.GenerationSoftware,KiCad,Pcbnew,7.0.11+dfsg-1build4*%"
+source_commit = "575cc088026a4ef026e24f1124eed01e5b4097ec"
+source_url = "https://github.com/IMUR/kvm-opto-harness/tree/575cc088026a4ef026e24f1124eed01e5b4097ec/rev2/fab"
+license_url = "https://github.com/IMUR/kvm-opto-harness/blob/575cc088026a4ef026e24f1124eed01e5b4097ec/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "201a5efe8ed4f114a7d03a220d6d7a58e088340b4cf940f81867d412f398974d"
+zip_sha256 = "ae129e06936fcd4c3abd4f408a12a068519a5b219448961bb33c8c1281b4d8c1"
+
+[[new.files]]
+member = "atx-opto-B_Cu.gbl"
+sha256 = "9f71ef684c23d8d478933d2e75aff6546d1f55b5c700dbc8d016b600ae131b73"
+upstream_path = "rev2/fab/atx-opto-B_Cu.gbl"
+upstream_sha256 = "9f71ef684c23d8d478933d2e75aff6546d1f55b5c700dbc8d016b600ae131b73"
+
+[[new.files]]
+member = "atx-opto-B_Mask.gbs"
+sha256 = "0b723e6f2643bcc737fbc92dbe27afa1353dcf548ba322d03dec96ad1ff7a727"
+upstream_path = "rev2/fab/atx-opto-B_Mask.gbs"
+upstream_sha256 = "0b723e6f2643bcc737fbc92dbe27afa1353dcf548ba322d03dec96ad1ff7a727"
+
+[[new.files]]
+member = "atx-opto-B_Silkscreen.gbo"
+sha256 = "047204832f412b8e7359145d22969dd8e4238998e4a7cbda09025f62f2d12ead"
+upstream_path = "rev2/fab/atx-opto-B_Silkscreen.gbo"
+upstream_sha256 = "047204832f412b8e7359145d22969dd8e4238998e4a7cbda09025f62f2d12ead"
+
+[[new.files]]
+member = "atx-opto-Edge_Cuts.gm1"
+sha256 = "b67cd96b6584bcbde678f8e52779f2c7b9f653aa088242a29b3d1baea26647dc"
+upstream_path = "rev2/fab/atx-opto-Edge_Cuts.gm1"
+upstream_sha256 = "b67cd96b6584bcbde678f8e52779f2c7b9f653aa088242a29b3d1baea26647dc"
+
+[[new.files]]
+member = "atx-opto-F_Cu.gtl"
+sha256 = "281b7ebbc36626806f71333c1fdd941d7dc02a304e5ae65dbb32a9792babb9da"
+upstream_path = "rev2/fab/atx-opto-F_Cu.gtl"
+upstream_sha256 = "281b7ebbc36626806f71333c1fdd941d7dc02a304e5ae65dbb32a9792babb9da"
+
+[[new.files]]
+member = "atx-opto-F_Mask.gts"
+sha256 = "d87f7c4dab93fe62dbc8e81c314d469d2b911f7c5ce5fad40684f5522c8a48a8"
+upstream_path = "rev2/fab/atx-opto-F_Mask.gts"
+upstream_sha256 = "d87f7c4dab93fe62dbc8e81c314d469d2b911f7c5ce5fad40684f5522c8a48a8"
+
+[[new.files]]
+member = "atx-opto-F_Silkscreen.gto"
+sha256 = "b2d695a28dbc4cd412c4b1f0b644d848c2b89410d592b5ee5af8e1cd3f3fb839"
+upstream_path = "rev2/fab/atx-opto-F_Silkscreen.gto"
+upstream_sha256 = "b2d695a28dbc4cd412c4b1f0b644d848c2b89410d592b5ee5af8e1cd3f3fb839"
+
+[[new.files]]
+member = "atx-opto-NPTH.drl"
+sha256 = "344f94f66ed9edcfd8663ada535c774601ae4d5d68fa4cea3b32345cd8b41549"
+upstream_path = "rev2/fab/atx-opto-NPTH.drl"
+upstream_sha256 = "344f94f66ed9edcfd8663ada535c774601ae4d5d68fa4cea3b32345cd8b41549"
+
+[[new.files]]
+member = "atx-opto-PTH.drl"
+sha256 = "b9cbd1ae11c88e828e6fed9d72aed972ac0331ac4c8defebaa0113c35c33fb3d"
+upstream_path = "rev2/fab/atx-opto-PTH.drl"
+upstream_sha256 = "b9cbd1ae11c88e828e6fed9d72aed972ac0331ac4c8defebaa0113c35c33fb3d"
+
+[[new.files]]
+member = "atx-opto-job.gbrjob"
+sha256 = "2c5299607b8c4a411d93c904b7837e7a233feaa2428b87c771eac74887473b74"
+upstream_path = "rev2/fab/atx-opto-job.gbrjob"
+upstream_sha256 = "2c5299607b8c4a411d93c904b7837e7a233feaa2428b87c771eac74887473b74"

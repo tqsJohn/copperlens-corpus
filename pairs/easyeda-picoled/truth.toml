@@ -1,0 +1,39 @@
+schema_version = 1
+pair = "easyeda-picoled"
+
+[[facts]]
+name = "drill_hits_unchanged"
+expect = 44
+source = "Drill_PTH_Through.DRL, old 77 and new 83 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; the upstream Drill_PTH_Through_Via.DRL repeats 23 (old) / 29 (new) of these hits and is left out"
+
+[[facts]]
+name = "drill_hits_removed"
+expect = 33
+source = "Drill_PTH_Through.DRL, old 77 and new 83 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; the upstream Drill_PTH_Through_Via.DRL repeats 23 (old) / 29 (new) of these hits and is left out"
+
+[[facts]]
+name = "drill_hits_added"
+expect = 39
+source = "Drill_PTH_Through.DRL, old 77 and new 83 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; the upstream Drill_PTH_Through_Via.DRL repeats 23 (old) / 29 (new) of these hits and is left out"
+
+[[facts]]
+name = "copper_xor_area_top"
+expect = 234302178
+rel_tol = 0.0005
+source = "Gerber_TopLayer.GTL old XOR new, exact geometry (removed 94884071 + added 139418107 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.21 %"
+
+[[facts]]
+name = "copper_xor_area_bottom"
+expect = 53545158
+rel_tol = 0.0005
+source = "Gerber_BottomLayer.GBL old XOR new, exact geometry (removed 32104054 + added 21441104 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 2 ppm, gerbv 2.10 raster at 4 um/px within 0.18 %"
+
+[[facts]]
+name = "outline_width_delta"
+expect = 0
+source = "Gerber_BoardOutlineLayer.GKO centerline bbox, old 20.32 mm, new 20.32 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical, same outline geometry in both versions"
+
+[[facts]]
+name = "outline_height_delta"
+expect = 0
+source = "Gerber_BoardOutlineLayer.GKO centerline bbox, old 50.8 mm, new 50.8 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical, same outline geometry in both versions"
