@@ -1,0 +1,103 @@
+schema_version = 1
+id = "allegro-quad-vio"
+title = "Quad-camera visual-inertial module XY_N1_CAM V2.0 (6-layer, two-up panel frame)"
+eda = "allegro"
+eda_version = "17.2-S082"
+eda_version_source = "art01.art: G04 File Origin:  Cadence Allegro 17.2-S082*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/Yu-Robotics/quad-visual-inertial-hardware"
+source_commit = "676fa47ec807a945459dda24b1627d26edb28eac"
+source_url = "https://github.com/Yu-Robotics/quad-visual-inertial-hardware/tree/676fa47ec807a945459dda24b1627d26edb28eac/gerber"
+license = "MIT"
+license_url = "https://github.com/Yu-Robotics/quad-visual-inertial-hardware/blob/676fa47ec807a945459dda24b1627d26edb28eac/LICENSE"
+license_evidence = "LICENSE@676fa47ec807a945459dda24b1627d26edb28eac (repository root) is the MIT license text; README.md carries the MIT badge and no other license terms."
+attribution = "YU Robotics (quad-visual-inertial-hardware)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "69ac3d1a26fd259777ebd2e0a429453e9a3f9507ab8a704e90373f0ff3fe6bf8"
+board_zip_sha256 = "7791876bc1719272fb64893e53d3fdafaa9beba0e7d287c9ae03f3c7bf13da72"
+notes = "Repacked from gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: assembly drawings (adt_center.art, adb_center.art), panel.art and drill-1-6.art (drawings), Allegro parameter lists, logs, the IPC netlist and the fabrication note. The copper and drill files also contain the frame of a two-up panel (rails, break-away holes) while only one board position is populated; outline.art is the outline of the single board. Every artwork layer except outline.art has a film label below the board."
+
+[[files]]
+member = "1167003-XY_N1_CAM_V2_0_172-20250513-1-6.drl"
+sha256 = "6a0fc87945df913f5e5b202bd84268d991589bafcb74aff30804483916d23513"
+upstream_path = "gerber/1167003-XY_N1_CAM_V2_0_172-20250513-1-6.drl"
+upstream_sha256 = "6a0fc87945df913f5e5b202bd84268d991589bafcb74aff30804483916d23513"
+
+[[files]]
+member = "art01.art"
+sha256 = "87aff0bafbea571d46cd2078831197ac020b97596fdee8877dea278e173bfa76"
+upstream_path = "gerber/art01.art"
+upstream_sha256 = "87aff0bafbea571d46cd2078831197ac020b97596fdee8877dea278e173bfa76"
+
+[[files]]
+member = "art03.art"
+sha256 = "1ae7e682b005422ff0afadf27003c92462058da2e3c152ff2c388ae12922111e"
+upstream_path = "gerber/art03.art"
+upstream_sha256 = "1ae7e682b005422ff0afadf27003c92462058da2e3c152ff2c388ae12922111e"
+
+[[files]]
+member = "art06.art"
+sha256 = "19341b16bf6d2464d76bee8d5f31ce516a9da206c37b27001a8e3299cf390d8c"
+upstream_path = "gerber/art06.art"
+upstream_sha256 = "19341b16bf6d2464d76bee8d5f31ce516a9da206c37b27001a8e3299cf390d8c"
+
+[[files]]
+member = "outline.art"
+sha256 = "8eeda297b85b174a4674559228669362ec32f508a2f3c1b2bfde397011f36cd3"
+upstream_path = "gerber/outline.art"
+upstream_sha256 = "8eeda297b85b174a4674559228669362ec32f508a2f3c1b2bfde397011f36cd3"
+
+[[files]]
+member = "pastbotm.art"
+sha256 = "6a030a89c02cc1bcec04462c7eec49890abefd1e3b06eec39ffb9d0193218b5c"
+upstream_path = "gerber/pastbotm.art"
+upstream_sha256 = "6a030a89c02cc1bcec04462c7eec49890abefd1e3b06eec39ffb9d0193218b5c"
+
+[[files]]
+member = "pasttop.art"
+sha256 = "7b3f6a41ab5717eeec5a312593074cd5dbf7a88b0b104fbc6cfee91d8f110b2e"
+upstream_path = "gerber/pasttop.art"
+upstream_sha256 = "7b3f6a41ab5717eeec5a312593074cd5dbf7a88b0b104fbc6cfee91d8f110b2e"
+
+[[files]]
+member = "pgp02.art"
+sha256 = "282b063d522ddd96ffdc294cbe84f724dafab9b90f5d58fb6959f5171bf28859"
+upstream_path = "gerber/pgp02.art"
+upstream_sha256 = "282b063d522ddd96ffdc294cbe84f724dafab9b90f5d58fb6959f5171bf28859"
+
+[[files]]
+member = "pgp04.art"
+sha256 = "dbd29e2795a6d7a7a317304a6b80e56f1a289ad963cdbc8eb6eda3d8b7f86a97"
+upstream_path = "gerber/pgp04.art"
+upstream_sha256 = "dbd29e2795a6d7a7a317304a6b80e56f1a289ad963cdbc8eb6eda3d8b7f86a97"
+
+[[files]]
+member = "pgp05.art"
+sha256 = "6463b537aa214261ebdcb1e6575d5c8ba88d1479a2475b8f18796ef66d347899"
+upstream_path = "gerber/pgp05.art"
+upstream_sha256 = "6463b537aa214261ebdcb1e6575d5c8ba88d1479a2475b8f18796ef66d347899"
+
+[[files]]
+member = "silkbotm.art"
+sha256 = "44e4c5ae417718c1dec7fd6e4494e0d0589dd71cc78f8f031c7eac09397efb7f"
+upstream_path = "gerber/silkbotm.art"
+upstream_sha256 = "44e4c5ae417718c1dec7fd6e4494e0d0589dd71cc78f8f031c7eac09397efb7f"
+
+[[files]]
+member = "silktop.art"
+sha256 = "535f3f4fa7128dc333ba280fbdebec9bc777063ba367743725cec46b40774472"
+upstream_path = "gerber/silktop.art"
+upstream_sha256 = "535f3f4fa7128dc333ba280fbdebec9bc777063ba367743725cec46b40774472"
+
+[[files]]
+member = "soldbotm.art"
+sha256 = "58d33c90ae216646ab23ca200355865771d18754c301fd39c9fda66e0db743fc"
+upstream_path = "gerber/soldbotm.art"
+upstream_sha256 = "58d33c90ae216646ab23ca200355865771d18754c301fd39c9fda66e0db743fc"
+
+[[files]]
+member = "soldtop.art"
+sha256 = "af5154ca3204dcda161845432d0d46c8c6c058c606c13248ede24fdeb0636cbe"
+upstream_path = "gerber/soldtop.art"
+upstream_sha256 = "af5154ca3204dcda161845432d0d46c8c6c058c606c13248ede24fdeb0636cbe"

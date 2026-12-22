@@ -201,6 +201,18 @@ description = "Y extent of the new board outline bounding box minus that of the 
 # [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
+id = "allegro-beagley-ai"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beagley-ai"
+
+[[boards]]
+id = "allegro-quad-vio"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-quad-vio"
+
+[[boards]]
 id = "altium-arduino-simplefoc-powershield"
 eda = "altium"
 category = "altium"
@@ -217,6 +229,18 @@ id = "altium-vision-fpga-som"
 eda = "altium"
 category = "altium"
 path = "boards/altium-vision-fpga-som"
+
+[[boards]]
+id = "designspark-opet"
+eda = "designspark"
+category = "easyeda-legacy"
+path = "boards/designspark-opet"
+
+[[boards]]
+id = "diptrace-sandbox-fxcore"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-sandbox-fxcore"
 
 [[boards]]
 id = "eagle-gyw-555-timer"
@@ -261,6 +285,24 @@ category = "kicad"
 path = "boards/kicad-allpixel-mini"
 
 [[boards]]
+id = "kicad-g4-arena-v10"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-g4-arena-v10"
+
+[[boards]]
+id = "kicad-omodri-ecatexbrd"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-omodri-ecatexbrd"
+
+[[boards]]
+id = "kicad-omodri-udriver3"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-omodri-udriver3"
+
+[[boards]]
 id = "kicad-simplebus2-buzzer"
 eda = "kicad"
 category = "kicad"
@@ -271,6 +313,12 @@ id = "kicad-tv070wxm-hat"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-tv070wxm-hat"
+
+[[boards]]
+id = "kicad-zupsc-carrier"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zupsc-carrier"
 
 # [[pairs]] entries: id, eda, path = "pairs/<id>"
 

@@ -1,0 +1,127 @@
+schema_version = 1
+id = "kicad-omodri-udriver3"
+title = "Open motor driver initiative uDriver3 (8-layer)"
+eda = "kicad"
+eda_version = "8.0.7"
+eda_version_source = "omodri_laas-B_Cu.gbl: %TF.GenerationSoftware,KiCad,Pcbnew,8.0.7-8.0.7-0~ubuntu22.04.1*%"
+category = "kicad"
+source_repo = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative"
+source_commit = "7c935402ec492b8c63faf8e48f80b26c8638fe5e"
+source_url = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/udriver3/Fab/gerber"
+license = "BSD-3-Clause"
+license_url = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/blob/7c935402ec492b8c63faf8e48f80b26c8638fe5e/LICENSE"
+license_evidence = "LICENSE@7c935402ec492b8c63faf8e48f80b26c8638fe5e (repository root) is the BSD 3-Clause license text; README.md states that all the content of the repository is under the BSD-3 licence."
+attribution = "loco-3d (open-motor-driver-initiative)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "0266d43ae4afcb5e515e6efcbc0ece85be6442b74a4adc5702635550a823f74a"
+board_zip_sha256 = "52808c41d07a0d3fbc7f7fc85bfda2acad537891b6cc104a8cb529a0f9f0e4f0"
+notes = "Repacked from hardware/udriver3/Fab/gerber/: all Gerber, Excellon and Gerber job files. Excluded: the placement list and the upstream zip of the same files, which also contains the placement list. 2 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots."
+
+[[files]]
+member = "omodri_laas-B_Cu.gbl"
+sha256 = "883995b211e9977f1350c0bb28a8e54f234d68b45e3584f9fee139154681614d"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-B_Cu.gbl"
+upstream_sha256 = "883995b211e9977f1350c0bb28a8e54f234d68b45e3584f9fee139154681614d"
+
+[[files]]
+member = "omodri_laas-B_Mask.gbs"
+sha256 = "c8b61db13c45979bfe9465298f0337edc2753daff022a62e42e41c262ab0a7f8"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-B_Mask.gbs"
+upstream_sha256 = "c8b61db13c45979bfe9465298f0337edc2753daff022a62e42e41c262ab0a7f8"
+
+[[files]]
+member = "omodri_laas-B_Paste.gbp"
+sha256 = "d85de9ba6c30ed8f9d155e61507f0918b25eb07ecfcec0c2cf0d32b3910d030d"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-B_Paste.gbp"
+upstream_sha256 = "d85de9ba6c30ed8f9d155e61507f0918b25eb07ecfcec0c2cf0d32b3910d030d"
+
+[[files]]
+member = "omodri_laas-B_Silkscreen.gbo"
+sha256 = "cd817ed4f805d1c1c5208660fab469e8222c071f853b47ae55b817af6262f8dc"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-B_Silkscreen.gbo"
+upstream_sha256 = "cd817ed4f805d1c1c5208660fab469e8222c071f853b47ae55b817af6262f8dc"
+
+[[files]]
+member = "omodri_laas-Edge_Cuts.gm1"
+sha256 = "beb8d79900809e34a429e2c66b958a3e87aa47e8436834c7a0641f2e616d162b"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-Edge_Cuts.gm1"
+upstream_sha256 = "beb8d79900809e34a429e2c66b958a3e87aa47e8436834c7a0641f2e616d162b"
+
+[[files]]
+member = "omodri_laas-F_Cu.gtl"
+sha256 = "fe84721da4c70ffc2265aaa6d8cf23a86c68f641c53c264d2e69ad7338b6faab"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-F_Cu.gtl"
+upstream_sha256 = "fe84721da4c70ffc2265aaa6d8cf23a86c68f641c53c264d2e69ad7338b6faab"
+
+[[files]]
+member = "omodri_laas-F_Mask.gts"
+sha256 = "4361d13f84dfa9b3d7d75dab989898f8f82e743abfe50f13620d99675d3472c7"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-F_Mask.gts"
+upstream_sha256 = "4361d13f84dfa9b3d7d75dab989898f8f82e743abfe50f13620d99675d3472c7"
+
+[[files]]
+member = "omodri_laas-F_Paste.gtp"
+sha256 = "210a2661d352693b3f56d79265b0e64ecca4f28fbcbd1bb72671515d56e56bb8"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-F_Paste.gtp"
+upstream_sha256 = "210a2661d352693b3f56d79265b0e64ecca4f28fbcbd1bb72671515d56e56bb8"
+
+[[files]]
+member = "omodri_laas-F_Silkscreen.gto"
+sha256 = "ef2cb78a8608e4c9af44ece9df8e913d367498ba979cff60b80078bed276ab8a"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-F_Silkscreen.gto"
+upstream_sha256 = "ef2cb78a8608e4c9af44ece9df8e913d367498ba979cff60b80078bed276ab8a"
+
+[[files]]
+member = "omodri_laas-In1_GND_Cu.g2"
+sha256 = "f17e8c52dcb2ae9b73bf9b3b745033f08adda73818b26b3d735e8c1cfe8e191f"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In1_GND_Cu.g2"
+upstream_sha256 = "f17e8c52dcb2ae9b73bf9b3b745033f08adda73818b26b3d735e8c1cfe8e191f"
+
+[[files]]
+member = "omodri_laas-In2_sig_Cu.g3"
+sha256 = "2e3328f2459e7c522c500a202aa14092e23736eecbe5c1d2cc00c63e180849b7"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In2_sig_Cu.g3"
+upstream_sha256 = "2e3328f2459e7c522c500a202aa14092e23736eecbe5c1d2cc00c63e180849b7"
+
+[[files]]
+member = "omodri_laas-In3_GND_Cu.g4"
+sha256 = "9269e2c72808d278b4a144a3e8a1a5861014686ec6127f59f60157c303860965"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In3_GND_Cu.g4"
+upstream_sha256 = "9269e2c72808d278b4a144a3e8a1a5861014686ec6127f59f60157c303860965"
+
+[[files]]
+member = "omodri_laas-In4_sigCu.g5"
+sha256 = "e036fa9ab91c21326f28feaf6912c840f95b85b29340a2b62e8a49de854de283"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In4_sigCu.g5"
+upstream_sha256 = "e036fa9ab91c21326f28feaf6912c840f95b85b29340a2b62e8a49de854de283"
+
+[[files]]
+member = "omodri_laas-In5__PWRCu.g6"
+sha256 = "6134a77d28647c6a0a27821af499f3f87ff51acba870b822685f6dc421ede5a3"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In5__PWRCu.g6"
+upstream_sha256 = "6134a77d28647c6a0a27821af499f3f87ff51acba870b822685f6dc421ede5a3"
+
+[[files]]
+member = "omodri_laas-In6_GND_Cu.g7"
+sha256 = "677e800a4835392561178b2fabf35cd93d5380591050aef7211a81e4224a4c93"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-In6_GND_Cu.g7"
+upstream_sha256 = "677e800a4835392561178b2fabf35cd93d5380591050aef7211a81e4224a4c93"
+
+[[files]]
+member = "omodri_laas-NPTH.drl"
+sha256 = "cc06508337a68e06500fd712275ac41616069e5ac08401026d2777126f9193af"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-NPTH.drl"
+upstream_sha256 = "cc06508337a68e06500fd712275ac41616069e5ac08401026d2777126f9193af"
+
+[[files]]
+member = "omodri_laas-PTH.drl"
+sha256 = "c1b10a4baab7d18a0d63fb1b418d39fe61da8c08d0cc9213557c51f3b3349f3d"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-PTH.drl"
+upstream_sha256 = "c1b10a4baab7d18a0d63fb1b418d39fe61da8c08d0cc9213557c51f3b3349f3d"
+
+[[files]]
+member = "omodri_laas-job.gbrjob"
+sha256 = "1841565adf817d2c8727013eeb3ebc54301247c1fd86c9017cfc5017540dfad5"
+upstream_path = "hardware/udriver3/Fab/gerber/omodri_laas-job.gbrjob"
+upstream_sha256 = "1841565adf817d2c8727013eeb3ebc54301247c1fd86c9017cfc5017540dfad5"

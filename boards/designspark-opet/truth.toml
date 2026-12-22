@@ -1,0 +1,34 @@
+schema_version = 2
+board = "designspark-opet"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 4
+source = "X2 TF.FileFunction Copper,L1..L4 in 4 files; drill files declare layers 1-4 (X2 TF.FileFunction)"
+
+[[facts]]
+name = "total_hits"
+expect = 607
+source = "drilled holes: MPPT PCB - PCB design - Drill Data - [Through Hole] (Unplated).drl 1 + MPPT PCB - PCB design - Drill Data - [Through Hole].drl 606; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 13
+source = "13 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 231000046
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in MPPT PCB - PCB design - Board Outline.gbr (Board Outline file), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "outline_height"
+expect = 144999964
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in MPPT PCB - PCB design - Board Outline.gbr (Board Outline file), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"

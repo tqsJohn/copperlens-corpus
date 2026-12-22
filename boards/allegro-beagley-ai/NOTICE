@@ -1,0 +1,10 @@
+BeagleY-AI single board computer, revision A (14-layer)
+
+Upstream: https://github.com/beagleboard/beagley-ai at commit d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e
+Source: https://github.com/beagleboard/beagley-ai/tree/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/design/BeagleY-AI_Rev%20A_Gerber_240426
+Attribution: Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeagleY-AI)
+Upstream copyright notice: Copyright (c) 2024 Seeed Technology Co., Ltd; Copyright (c) 2024 BeagleBoard.org Foundation.
+License: CC-BY-4.0 (https://github.com/beagleboard/beagley-ai/blob/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/LICENSE); the full license text is in LICENSE.
+
+Modifications: Unmodified. Every file in board.zip is byte-identical to the upstream file; only a subset of
+the upstream fabrication files was selected and repackaged (see meta.toml notes and [[files]]).
