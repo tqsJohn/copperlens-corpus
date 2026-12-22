@@ -1,0 +1,85 @@
+schema_version = 1
+id = "allegro-cm4-sata"
+title = "Wiretrustee CM4 SATA carrier board V11 (4-layer)"
+eda = "allegro"
+eda_version = "16.6-2015-S066"
+eda_version_source = "TOP.art: G04 File Origin:  Cadence Allegro 16.6-2015-S066*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/wiretrustee/cm4-sata-board"
+source_commit = "4c9fe39819d4038794676bd679268b621a6decd4"
+source_url = "https://github.com/wiretrustee/cm4-sata-board/tree/4c9fe39819d4038794676bd679268b621a6decd4/design-files/CM4_SATAX4_V11-GERBER"
+license = "CERN-OHL-P-2.0"
+license_url = "https://github.com/wiretrustee/cm4-sata-board/blob/4c9fe39819d4038794676bd679268b621a6decd4/LICENSE"
+license_evidence = "LICENSE@4c9fe39819d4038794676bd679268b621a6decd4 (repository root) is the CERN-OHL-P-2.0 text; README.md calls the repository a collection of open source files for the board and has no other license terms."
+attribution = "Wiretrustee (cm4-sata-board)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "368c29569ee59c9fddc9a3620fe15090469a6f1b6abb6ccfbb992813b02cd2ad"
+board_zip_sha256 = "b1e65263fb61ccdccfb6dacf65d9f554e76eca87616c690635ae005116e39e4b"
+notes = "Repacked from design-files/CM4_SATAX4_V11-GERBER/: only fabrication Gerber/Excellon layers are kept. Excluded: DRILL-1-4.art (drill drawing), the IPC netlist, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board. There is no separate outline file; the board outline is drawn on the artwork layers. The drill file has no tool definitions; the tools are changed with M00."
+
+[[files]]
+member = "BOTTOM.art"
+sha256 = "b98e4347a61395073da26d835184d8fedb7542c5756972d834065bf847b742a7"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/BOTTOM.art"
+upstream_sha256 = "b98e4347a61395073da26d835184d8fedb7542c5756972d834065bf847b742a7"
+
+[[files]]
+member = "CM4_SATAX4_Substrate_V11-20210307-1-4.drl"
+sha256 = "fa91b25182343074066f6ef20688d5aa09bf894b62b8d279328e3a12098ace3f"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/CM4_SATAX4_Substrate_V11-20210307-1-4.drl"
+upstream_sha256 = "fa91b25182343074066f6ef20688d5aa09bf894b62b8d279328e3a12098ace3f"
+
+[[files]]
+member = "L2_GND.art"
+sha256 = "9d8c77f5af8b41170e6c79226e21ba9180e06ac03a0fb3d3a6fb2d8045ddf215"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/L2_GND.art"
+upstream_sha256 = "9d8c77f5af8b41170e6c79226e21ba9180e06ac03a0fb3d3a6fb2d8045ddf215"
+
+[[files]]
+member = "L3_VCC.art"
+sha256 = "77e74d81ca47bfa8e6910e80c9af6aef2d16ef42f834db83db348ad4ffac6e79"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/L3_VCC.art"
+upstream_sha256 = "77e74d81ca47bfa8e6910e80c9af6aef2d16ef42f834db83db348ad4ffac6e79"
+
+[[files]]
+member = "PASTE_BOT.art"
+sha256 = "9a0d018ffef5fea5a18641e0fe8a18e90c2e1ccea084ac0f34dd2f1ba5ff97f5"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/PASTE_BOT.art"
+upstream_sha256 = "9a0d018ffef5fea5a18641e0fe8a18e90c2e1ccea084ac0f34dd2f1ba5ff97f5"
+
+[[files]]
+member = "PASTE_TOP.art"
+sha256 = "e19deb2d2cd35049cf63eef44dc24ef8af5973a5f628708568fd5855332fe436"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/PASTE_TOP.art"
+upstream_sha256 = "e19deb2d2cd35049cf63eef44dc24ef8af5973a5f628708568fd5855332fe436"
+
+[[files]]
+member = "SILK_BOT.art"
+sha256 = "f5e67bfbbb18300bd34b91e708ebe20ed12831c1b3231247861cc4ff859d5554"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/SILK_BOT.art"
+upstream_sha256 = "f5e67bfbbb18300bd34b91e708ebe20ed12831c1b3231247861cc4ff859d5554"
+
+[[files]]
+member = "SILK_TOP.art"
+sha256 = "0b279d0d9eed85b9c2652969c7ddf38175bb053721d2a85fa624378a5e511035"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/SILK_TOP.art"
+upstream_sha256 = "0b279d0d9eed85b9c2652969c7ddf38175bb053721d2a85fa624378a5e511035"
+
+[[files]]
+member = "SOLDER_BOT.art"
+sha256 = "cc686b2ff56ecb19254630b4115dad3014943e6a3056fa04851de90389506625"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/SOLDER_BOT.art"
+upstream_sha256 = "cc686b2ff56ecb19254630b4115dad3014943e6a3056fa04851de90389506625"
+
+[[files]]
+member = "SOLDER_TOP.art"
+sha256 = "40139139e00de779f657ac7845d12b9a6a16e98846d7700c4e03b5b703346b6e"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/SOLDER_TOP.art"
+upstream_sha256 = "40139139e00de779f657ac7845d12b9a6a16e98846d7700c4e03b5b703346b6e"
+
+[[files]]
+member = "TOP.art"
+sha256 = "0f68a5ff8e2942ef954a879af28a1378fd452a7a23d38601076be0ae6b4ded82"
+upstream_path = "design-files/CM4_SATAX4_V11-GERBER/TOP.art"
+upstream_sha256 = "0f68a5ff8e2942ef954a879af28a1378fd452a7a23d38601076be0ae6b4ded82"

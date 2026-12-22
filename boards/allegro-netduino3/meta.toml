@@ -1,0 +1,85 @@
+schema_version = 1
+id = "allegro-netduino3"
+title = "Netduino 3 (4-layer)"
+eda = "allegro"
+eda_version = "16.6-2015-S069"
+eda_version_source = "L1-TOP.art: G04 File Origin:  Cadence Allegro 16.6-2015-S069*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/WildernessLabs/Netduino_Hardware"
+source_commit = "5afbe3b604c1019f8f1997793d1d6a91e7da6a64"
+source_url = "https://github.com/WildernessLabs/Netduino_Hardware/tree/5afbe3b604c1019f8f1997793d1d6a91e7da6a64/N3/Netduino3_16Dec16_0800_FAB"
+license = "Apache-2.0"
+license_url = "https://github.com/WildernessLabs/Netduino_Hardware/blob/5afbe3b604c1019f8f1997793d1d6a91e7da6a64/license.md"
+license_evidence = "license.md@5afbe3b604c1019f8f1997793d1d6a91e7da6a64 (repository root) is the Apache License 2.0 text without its appendix; readme.md: Copyright 2017, Wilderness Labs Inc., Licensed under the Apache License, Version 2.0. There is no upstream NOTICE file."
+attribution = "Wilderness Labs Inc. (Netduino_Hardware)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "94a3b69cb178c3974d458e4daf11a5e0f736b2d56c1c4976610edf58ffa28cf3"
+board_zip_sha256 = "8d8e32f3ac62a90be033171034af2d709a1390ad73e1bee3d786f2ed5342ab41"
+notes = "Repacked from N3/Netduino3_16Dec16_0800_FAB/: only fabrication Gerber/Excellon layers are kept. Excluded: the assembly drawings, NC_DRL_1-4.art (drill drawing), the IPC netlist, the Allegro parameter lists and logs, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board. The drill file has no M48 header and no unit or format line: the coordinates are metric with 2 integer and 5 decimal digits, and the tools are changed with M00."
+
+[[files]]
+member = "BOARD_OUTLINE.art"
+sha256 = "57c4ec957e71e9fe7425a122cc979c0f0f9e2fcfbeee45f5ed4c05960fd2bbee"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/BOARD_OUTLINE.art"
+upstream_sha256 = "57c4ec957e71e9fe7425a122cc979c0f0f9e2fcfbeee45f5ed4c05960fd2bbee"
+
+[[files]]
+member = "L1-TOP.art"
+sha256 = "e157adc047490302fbb31f5a0fb25618b9f09ce303d81958c58074ce4ddb4beb"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/L1-TOP.art"
+upstream_sha256 = "e157adc047490302fbb31f5a0fb25618b9f09ce303d81958c58074ce4ddb4beb"
+
+[[files]]
+member = "L2-GND.art"
+sha256 = "c5d17a568deda9ddfd1c5c2c26b0b85c59e32eb19ea8f0e768efdefdf3ec57b0"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/L2-GND.art"
+upstream_sha256 = "c5d17a568deda9ddfd1c5c2c26b0b85c59e32eb19ea8f0e768efdefdf3ec57b0"
+
+[[files]]
+member = "L3-PWR.art"
+sha256 = "f21eba9ece9c838b1fe746b454e30d278fd88cff60e1a61a3e9cd4621d5548b9"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/L3-PWR.art"
+upstream_sha256 = "f21eba9ece9c838b1fe746b454e30d278fd88cff60e1a61a3e9cd4621d5548b9"
+
+[[files]]
+member = "L4-BOT.art"
+sha256 = "0ac2e24ad58618411315831f832d95db68a142a519ef6249568c0e655acb2cf2"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/L4-BOT.art"
+upstream_sha256 = "0ac2e24ad58618411315831f832d95db68a142a519ef6249568c0e655acb2cf2"
+
+[[files]]
+member = "Netduino3_16Dec16_0800-1-4.drl"
+sha256 = "695975ca28e88396d0bbcaf1d2ab3bd7a3b3f0466badcb3bf151abbe87eae0b9"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/Netduino3_16Dec16_0800-1-4.drl"
+upstream_sha256 = "695975ca28e88396d0bbcaf1d2ab3bd7a3b3f0466badcb3bf151abbe87eae0b9"
+
+[[files]]
+member = "PMASK_TOP.art"
+sha256 = "f20d4b5cd712390462761e12e7d98710d6f9861ecb5b745d3446f88488e655bf"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/PMASK_TOP.art"
+upstream_sha256 = "f20d4b5cd712390462761e12e7d98710d6f9861ecb5b745d3446f88488e655bf"
+
+[[files]]
+member = "SILKS_BOT.art"
+sha256 = "3f4f1858c7e26d9f4d9e5e5af386e3b9c0ae6afd4ba5cf40840817c3a8115295"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/SILKS_BOT.art"
+upstream_sha256 = "3f4f1858c7e26d9f4d9e5e5af386e3b9c0ae6afd4ba5cf40840817c3a8115295"
+
+[[files]]
+member = "SILKS_TOP.art"
+sha256 = "2d20683a53e7520bf4dafeb7e6c4beb28b551b33c6dd9e9c67ecaa6bba832291"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/SILKS_TOP.art"
+upstream_sha256 = "2d20683a53e7520bf4dafeb7e6c4beb28b551b33c6dd9e9c67ecaa6bba832291"
+
+[[files]]
+member = "SMASK_BOT.art"
+sha256 = "1b53d9c7d7174509fe04dd4ecd9d3cf9954aa52fe679bab5c18f4522613a3235"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/SMASK_BOT.art"
+upstream_sha256 = "1b53d9c7d7174509fe04dd4ecd9d3cf9954aa52fe679bab5c18f4522613a3235"
+
+[[files]]
+member = "SMASK_TOP.art"
+sha256 = "fe97735594560ac0b8491ef3359a5bceadd31c547f9d03315e33d1fcbb0e05c1"
+upstream_path = "N3/Netduino3_16Dec16_0800_FAB/SMASK_TOP.art"
+upstream_sha256 = "fe97735594560ac0b8491ef3359a5bceadd31c547f9d03315e33d1fcbb0e05c1"

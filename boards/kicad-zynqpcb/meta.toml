@@ -1,0 +1,127 @@
+schema_version = 1
+id = "kicad-zynqpcb"
+title = "zynqPCB Zynq development board (8-layer)"
+eda = "kicad"
+eda_version = "5.0.1-rc2"
+eda_version_source = "DFTBoard-TOP_GND.gbr: G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,(5.0.1)-rc2*"
+category = "kicad"
+source_repo = "https://github.com/juliancoy/zynqPCB"
+source_commit = "5cb7c703f831d22c567289728a168692498f59f9"
+source_url = "https://github.com/juliancoy/zynqPCB/tree/5cb7c703f831d22c567289728a168692498f59f9/output"
+license = "MIT"
+license_url = "https://github.com/juliancoy/zynqPCB/blob/5cb7c703f831d22c567289728a168692498f59f9/LICENSE"
+license_evidence = "LICENSE@5cb7c703f831d22c567289728a168692498f59f9 (repository root) is the MIT license text; README.md has no other license terms."
+attribution = "zynqPCB project (copyright holder as named in LICENSE)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "ef22b9c8e9cc2bc84fb652fc043b5b16f4e8a3c31622216e8a0925bfdd84bfb0"
+board_zip_sha256 = "3d193efd3891a04cf62719207d9049bd89309fcc15042fe044456c83c9cf7501"
+notes = "Repacked from output/: the KiCad 5.0.1-rc2 export of 2021-03-03 (layer names with dots, all copper files, both drill files and the job file). Excluded: 7 layers of an older KiCad 5.1.5 export of 2019-12-10 in the same directory (layer names with underscores), a text note, a gerbv project file, placement files and archives."
+
+[[files]]
+member = "DFTBoard-B.Mask.gbr"
+sha256 = "b94aa59028f759d67f48732238d593ea0476fcddd12fb7aff8b3971c6687d722"
+upstream_path = "output/DFTBoard-B.Mask.gbr"
+upstream_sha256 = "b94aa59028f759d67f48732238d593ea0476fcddd12fb7aff8b3971c6687d722"
+
+[[files]]
+member = "DFTBoard-B.Paste.gbr"
+sha256 = "65bdc8ae689e8dbbd3962d51b83ded4510c9152344924d2372506e0cb8fd1e10"
+upstream_path = "output/DFTBoard-B.Paste.gbr"
+upstream_sha256 = "65bdc8ae689e8dbbd3962d51b83ded4510c9152344924d2372506e0cb8fd1e10"
+
+[[files]]
+member = "DFTBoard-B.SilkS.gbr"
+sha256 = "25bbdd296e72cc07e4667bfc8d13f5f66388363d05065f37d6393673bdf08416"
+upstream_path = "output/DFTBoard-B.SilkS.gbr"
+upstream_sha256 = "25bbdd296e72cc07e4667bfc8d13f5f66388363d05065f37d6393673bdf08416"
+
+[[files]]
+member = "DFTBoard-BOTTOM.gbr"
+sha256 = "cd53b203796840cd34ab6899b93a602eecf260e61eff35e90ecec39e85c8419b"
+upstream_path = "output/DFTBoard-BOTTOM.gbr"
+upstream_sha256 = "cd53b203796840cd34ab6899b93a602eecf260e61eff35e90ecec39e85c8419b"
+
+[[files]]
+member = "DFTBoard-Edge.Cuts.gbr"
+sha256 = "04565ad124306fa59afa69791542d79154589eb182d8bdaba5606d472bc6f213"
+upstream_path = "output/DFTBoard-Edge.Cuts.gbr"
+upstream_sha256 = "04565ad124306fa59afa69791542d79154589eb182d8bdaba5606d472bc6f213"
+
+[[files]]
+member = "DFTBoard-F.Mask.gbr"
+sha256 = "731fcd12c81f25946a660cd11f3b65c05ce975a0aa52d7b7ba2af0750fa1dadc"
+upstream_path = "output/DFTBoard-F.Mask.gbr"
+upstream_sha256 = "731fcd12c81f25946a660cd11f3b65c05ce975a0aa52d7b7ba2af0750fa1dadc"
+
+[[files]]
+member = "DFTBoard-F.Paste.gbr"
+sha256 = "a0d672423d61f407bc028fb0eefa50816a614bc5b76e0664442ce27c3a28a729"
+upstream_path = "output/DFTBoard-F.Paste.gbr"
+upstream_sha256 = "a0d672423d61f407bc028fb0eefa50816a614bc5b76e0664442ce27c3a28a729"
+
+[[files]]
+member = "DFTBoard-F.SilkS.gbr"
+sha256 = "b3a186e7289477ab96341ceb7a540e55a63ddbaddf68c076219a7a3990605fd1"
+upstream_path = "output/DFTBoard-F.SilkS.gbr"
+upstream_sha256 = "b3a186e7289477ab96341ceb7a540e55a63ddbaddf68c076219a7a3990605fd1"
+
+[[files]]
+member = "DFTBoard-GND0.gbr"
+sha256 = "c278ebfe68299297a98d0a191f13bf05d097e2e47a30910c90a92a857fee3554"
+upstream_path = "output/DFTBoard-GND0.gbr"
+upstream_sha256 = "c278ebfe68299297a98d0a191f13bf05d097e2e47a30910c90a92a857fee3554"
+
+[[files]]
+member = "DFTBoard-GND1.gbr"
+sha256 = "9590415e05056ce68015fb7240407e6f65fa0a7c000164e9748efcc23d0600c1"
+upstream_path = "output/DFTBoard-GND1.gbr"
+upstream_sha256 = "9590415e05056ce68015fb7240407e6f65fa0a7c000164e9748efcc23d0600c1"
+
+[[files]]
+member = "DFTBoard-GND2.gbr"
+sha256 = "638adf50e050b34500ba153a6ca60d4112a3197a2d76638abce2367e087d51ed"
+upstream_path = "output/DFTBoard-GND2.gbr"
+upstream_sha256 = "638adf50e050b34500ba153a6ca60d4112a3197a2d76638abce2367e087d51ed"
+
+[[files]]
+member = "DFTBoard-NPTH.drl"
+sha256 = "b94b4dab09db1566100a56c1b73ea5b53336cb3628e8f6b61e6b22755359938d"
+upstream_path = "output/DFTBoard-NPTH.drl"
+upstream_sha256 = "b94b4dab09db1566100a56c1b73ea5b53336cb3628e8f6b61e6b22755359938d"
+
+[[files]]
+member = "DFTBoard-PTH.drl"
+sha256 = "f65f0b1c8449232394cfc97c5b142c775cdad01bf2ed5acfb54fb253bd98e6af"
+upstream_path = "output/DFTBoard-PTH.drl"
+upstream_sha256 = "f65f0b1c8449232394cfc97c5b142c775cdad01bf2ed5acfb54fb253bd98e6af"
+
+[[files]]
+member = "DFTBoard-SIGNAL1.gbr"
+sha256 = "9ac4609e35796ffbe251df32daf3c7dd818c040754cf51428f09b753da631012"
+upstream_path = "output/DFTBoard-SIGNAL1.gbr"
+upstream_sha256 = "9ac4609e35796ffbe251df32daf3c7dd818c040754cf51428f09b753da631012"
+
+[[files]]
+member = "DFTBoard-SIGNAL2.gbr"
+sha256 = "39b1dd155203fb077fc23ad5933146f8af60729761537d428439b841f75a6d72"
+upstream_path = "output/DFTBoard-SIGNAL2.gbr"
+upstream_sha256 = "39b1dd155203fb077fc23ad5933146f8af60729761537d428439b841f75a6d72"
+
+[[files]]
+member = "DFTBoard-SIGNAL4.gbr"
+sha256 = "77c5ab2bcc7135c108c535660dc3c28928a4df46cd1a21eae1fa171899726f88"
+upstream_path = "output/DFTBoard-SIGNAL4.gbr"
+upstream_sha256 = "77c5ab2bcc7135c108c535660dc3c28928a4df46cd1a21eae1fa171899726f88"
+
+[[files]]
+member = "DFTBoard-TOP_GND.gbr"
+sha256 = "118416bafdc9750a9e7443ef7be1fa26b779b681adbc8c3927c47acfe9e95ca2"
+upstream_path = "output/DFTBoard-TOP_GND.gbr"
+upstream_sha256 = "118416bafdc9750a9e7443ef7be1fa26b779b681adbc8c3927c47acfe9e95ca2"
+
+[[files]]
+member = "DFTBoard-job.gbrjob"
+sha256 = "4e55ba45b4b46de0d933908f0ae856391c6858cd5f47a0919a697e2eb343cb69"
+upstream_path = "output/DFTBoard-job.gbrjob"
+upstream_sha256 = "4e55ba45b4b46de0d933908f0ae856391c6858cd5f47a0919a697e2eb343cb69"

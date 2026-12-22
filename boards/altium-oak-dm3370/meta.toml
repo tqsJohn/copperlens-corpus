@@ -1,0 +1,115 @@
+schema_version = 1
+id = "altium-oak-dm3370"
+title = "rae robot main board DM3370 (6-layer)"
+eda = "altium"
+eda_version = "23.5.1"
+eda_version_source = "DM3370.GTL: G04 #@! TF.GenerationSoftware,Altium Limited,Altium Designer,23.5.1 (21)*"
+category = "altium"
+source_repo = "https://github.com/luxonis/oak-hardware"
+source_commit = "0df22b26389f14305365ea69a5eaf1f9565bb56a"
+source_url = "https://github.com/luxonis/oak-hardware/tree/0df22b26389f14305365ea69a5eaf1f9565bb56a/DM3370_RAE/Docs/Fabrication%20Outputs"
+license = "MIT"
+license_url = "https://github.com/luxonis/oak-hardware/blob/0df22b26389f14305365ea69a5eaf1f9565bb56a/LICENSE"
+license_evidence = "LICENSE@0df22b26389f14305365ea69a5eaf1f9565bb56a (repository root) is the MIT license text; README.md offers the designs under MIT or the KiCad Libraries License, MIT is used here; DM3370_RAE/README.md has no other license terms."
+attribution = "Luxonis (oak-hardware)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "6221b1af6f3ef0ca9f4bb40f206367b421270f673f02bec4b01b29afbcc5431f"
+board_zip_sha256 = "31c3efec3c882ee2a7036f1a8b84b160d1e4c030ab7ea667ad166faaa483d1c6"
+notes = "Repacked from the Gerber/ and NC Drill/ directories of DM3370_RAE/Docs/Fabrication Outputs/: only fabrication Gerber/Excellon layers are kept. Excluded: the other mechanical layers (assembly and component outlines, test points), drill drawing and drill guide, the empty keep-out and numbered layers, pad master plots, the binary drill file and the Altium reports. The outline on GM1 has 8 gaps of 0.007 to 0.054 mm, so it is not a closed contour in the strict sense; GM1 also holds one rectangular cutout. 10 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots."
+
+[[files]]
+member = "DM3370-RoundHoles-NonPlated.TXT"
+sha256 = "a98ba12ffd8bfa1d8e3a26ff706917029541d94a6cdef3dc458ed2194ef403bb"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/NC Drill/DM3370-RoundHoles-NonPlated.TXT"
+upstream_sha256 = "a98ba12ffd8bfa1d8e3a26ff706917029541d94a6cdef3dc458ed2194ef403bb"
+
+[[files]]
+member = "DM3370-RoundHoles-Plated.TXT"
+sha256 = "d0d1f6c9842b1b42993f804140a551dc42d47d9bba2e35289df0c1ec9dc1800f"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/NC Drill/DM3370-RoundHoles-Plated.TXT"
+upstream_sha256 = "d0d1f6c9842b1b42993f804140a551dc42d47d9bba2e35289df0c1ec9dc1800f"
+
+[[files]]
+member = "DM3370-SlotHoles-Plated.TXT"
+sha256 = "2334c224cb0e4dbf19ccf34f0d595eb099f8cc09620eac2c846184a3fb685cdb"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/NC Drill/DM3370-SlotHoles-Plated.TXT"
+upstream_sha256 = "2334c224cb0e4dbf19ccf34f0d595eb099f8cc09620eac2c846184a3fb685cdb"
+
+[[files]]
+member = "DM3370.G1"
+sha256 = "25f2e8935cb8ff45f63175db7e5143a5d8ccd5d5aa487b9271c72517061cb6e9"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.G1"
+upstream_sha256 = "25f2e8935cb8ff45f63175db7e5143a5d8ccd5d5aa487b9271c72517061cb6e9"
+
+[[files]]
+member = "DM3370.G2"
+sha256 = "22ad7e50442b910e895e6e9c5587cfb342dd4f7d1d1318e32256cad19972413e"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.G2"
+upstream_sha256 = "22ad7e50442b910e895e6e9c5587cfb342dd4f7d1d1318e32256cad19972413e"
+
+[[files]]
+member = "DM3370.G3"
+sha256 = "fa626b5281d6a3e6b6285194d847a9cc8038fc20ec9cff25d29bbf698defb32d"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.G3"
+upstream_sha256 = "fa626b5281d6a3e6b6285194d847a9cc8038fc20ec9cff25d29bbf698defb32d"
+
+[[files]]
+member = "DM3370.G4"
+sha256 = "7043fb532cf9d92bfe77d3942d1fa6a387f7e5e1bed63bb16e31148c7bc97d7a"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.G4"
+upstream_sha256 = "7043fb532cf9d92bfe77d3942d1fa6a387f7e5e1bed63bb16e31148c7bc97d7a"
+
+[[files]]
+member = "DM3370.GBL"
+sha256 = "13e9de1fd06ce3a10a63829039474c139fd4b186f579524f6f7feb000799712e"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GBL"
+upstream_sha256 = "13e9de1fd06ce3a10a63829039474c139fd4b186f579524f6f7feb000799712e"
+
+[[files]]
+member = "DM3370.GBO"
+sha256 = "51a9ac5cae0c811ae2f6cad41289dbfc06ee45cef5f0de28507d33b059cc1e4d"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GBO"
+upstream_sha256 = "51a9ac5cae0c811ae2f6cad41289dbfc06ee45cef5f0de28507d33b059cc1e4d"
+
+[[files]]
+member = "DM3370.GBP"
+sha256 = "69f6417a01f169c3d601f4317e10891af7b0de278dac6483fb734bdf92a56a29"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GBP"
+upstream_sha256 = "69f6417a01f169c3d601f4317e10891af7b0de278dac6483fb734bdf92a56a29"
+
+[[files]]
+member = "DM3370.GBS"
+sha256 = "4fb5813173c8d1bde63fdb170e405c62496f84dcff596c76c555559577b4e0e1"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GBS"
+upstream_sha256 = "4fb5813173c8d1bde63fdb170e405c62496f84dcff596c76c555559577b4e0e1"
+
+[[files]]
+member = "DM3370.GM1"
+sha256 = "7fd39541d7b3041dc78b9b69b8f6765fafff888f78f0bc0315fdb2d71487f393"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GM1"
+upstream_sha256 = "7fd39541d7b3041dc78b9b69b8f6765fafff888f78f0bc0315fdb2d71487f393"
+
+[[files]]
+member = "DM3370.GTL"
+sha256 = "042dcad4a40814e9edef8ee2c6bd2ca4cc31646360085b2d11ef76d57c4771e7"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GTL"
+upstream_sha256 = "042dcad4a40814e9edef8ee2c6bd2ca4cc31646360085b2d11ef76d57c4771e7"
+
+[[files]]
+member = "DM3370.GTO"
+sha256 = "d176c4e9964f8d31983bcda5e0e50f4725195d83971a743c352ab7bc3c2907f1"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GTO"
+upstream_sha256 = "d176c4e9964f8d31983bcda5e0e50f4725195d83971a743c352ab7bc3c2907f1"
+
+[[files]]
+member = "DM3370.GTP"
+sha256 = "d9e7c5208140da415b7df35578054db98a1e53629e40ce0afb1c9e709409940a"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GTP"
+upstream_sha256 = "d9e7c5208140da415b7df35578054db98a1e53629e40ce0afb1c9e709409940a"
+
+[[files]]
+member = "DM3370.GTS"
+sha256 = "dae8cfddafa675c1f07e1fced5eb9ab1d58460a58c10689583ae849c7d0603c7"
+upstream_path = "DM3370_RAE/Docs/Fabrication Outputs/Gerber/DM3370.GTS"
+upstream_sha256 = "dae8cfddafa675c1f07e1fced5eb9ab1d58460a58c10689583ae849c7d0603c7"

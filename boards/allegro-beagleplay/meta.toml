@@ -1,0 +1,115 @@
+schema_version = 1
+id = "allegro-beagleplay"
+title = "BeaglePlay single board computer (8-layer)"
+eda = "allegro"
+eda_version = "17.4-S032"
+eda_version_source = "L1_top.art: G04 File Origin:  Cadence Allegro 17.4-S032*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/beagleboard/beagleplay"
+source_commit = "7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea"
+source_url = "https://github.com/beagleboard/beagleplay/tree/7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea/MFG/gerber_beagleplayv022_230215"
+license = "CC-BY-4.0"
+license_url = "https://github.com/beagleboard/beagleplay/blob/7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea/LICENSE"
+license_evidence = "LICENSE@7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea (repository root) is the CC BY 4.0 text with the copyright lines of both companies; README.md has no other license terms."
+attribution = "Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeaglePlay)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "9f8ecabb3023a9643434d003aa49b2529a3798ad816a52d88c0707ba942f4e8b"
+board_zip_sha256 = "2f92487b3eaa9e580a1f1ad0b0727593920139722cd40cc715e5ffa9646c687e"
+notes = "Repacked from MFG/gerber_beagleplayv022_230215/: only fabrication Gerber/Excellon layers are kept. Excluded: drill.art (drill drawing), the Allegro parameter and tool lists, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board."
+
+[[files]]
+member = "L1_top.art"
+sha256 = "b1bd8870c8a17930f49761499db375b21a182f193219fbbfcd48b0639612df1b"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L1_top.art"
+upstream_sha256 = "b1bd8870c8a17930f49761499db375b21a182f193219fbbfcd48b0639612df1b"
+
+[[files]]
+member = "L2_GND.art"
+sha256 = "ca95f96b50d9944bac0c0b741d75d31b1e8edb7221e5c332d1facd1b40edeceb"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L2_GND.art"
+upstream_sha256 = "ca95f96b50d9944bac0c0b741d75d31b1e8edb7221e5c332d1facd1b40edeceb"
+
+[[files]]
+member = "L3.art"
+sha256 = "300fe0bcaee07ce9c5891ab17bf757f7de47c745f21cd2c8c0aabd15f7a2aa7c"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L3.art"
+upstream_sha256 = "300fe0bcaee07ce9c5891ab17bf757f7de47c745f21cd2c8c0aabd15f7a2aa7c"
+
+[[files]]
+member = "L4_PWR.art"
+sha256 = "259eb9f5553b250ded2ac2e03014f2ad1cf7c18487b07e71529a8643f396c6a0"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L4_PWR.art"
+upstream_sha256 = "259eb9f5553b250ded2ac2e03014f2ad1cf7c18487b07e71529a8643f396c6a0"
+
+[[files]]
+member = "L5_PWR.art"
+sha256 = "300a8528bf78926a07c5f1d48464835173b6a06d543d60c175d8f4fc223840e9"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L5_PWR.art"
+upstream_sha256 = "300a8528bf78926a07c5f1d48464835173b6a06d543d60c175d8f4fc223840e9"
+
+[[files]]
+member = "L6.art"
+sha256 = "5eae6763b986215acfe7c171c572bf2b69f371a0fdd7cf81b5cb2737db182123"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L6.art"
+upstream_sha256 = "5eae6763b986215acfe7c171c572bf2b69f371a0fdd7cf81b5cb2737db182123"
+
+[[files]]
+member = "L7_GND.art"
+sha256 = "6045e296558ef8e3854ccb7fe8f75e3a9f522216a16a82158b036da6e118aaf8"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L7_GND.art"
+upstream_sha256 = "6045e296558ef8e3854ccb7fe8f75e3a9f522216a16a82158b036da6e118aaf8"
+
+[[files]]
+member = "L8_bottom.art"
+sha256 = "5dd86776c7be0760e8e02fd0cd5ae335226682d3ba2851731e9f6505e77a9b08"
+upstream_path = "MFG/gerber_beagleplayv022_230215/L8_bottom.art"
+upstream_sha256 = "5dd86776c7be0760e8e02fd0cd5ae335226682d3ba2851731e9f6505e77a9b08"
+
+[[files]]
+member = "beagleplayv022_10-1-8.drl"
+sha256 = "c7bf067ca6b0801d8227ef0997444873673cdba3206dd36ffc455551752aeb41"
+upstream_path = "MFG/gerber_beagleplayv022_230215/beagleplayv022_10-1-8.drl"
+upstream_sha256 = "c7bf067ca6b0801d8227ef0997444873673cdba3206dd36ffc455551752aeb41"
+
+[[files]]
+member = "outline.art"
+sha256 = "2f1094e377e6a448fb463b692d7c7cf56e266639b30245bf801dcb0f61097351"
+upstream_path = "MFG/gerber_beagleplayv022_230215/outline.art"
+upstream_sha256 = "2f1094e377e6a448fb463b692d7c7cf56e266639b30245bf801dcb0f61097351"
+
+[[files]]
+member = "paste_bottom.art"
+sha256 = "3500f3f4fcb855a8f6f134b4ddf22c3dee1ef991e5388f241cb6ab66b238c79e"
+upstream_path = "MFG/gerber_beagleplayv022_230215/paste_bottom.art"
+upstream_sha256 = "3500f3f4fcb855a8f6f134b4ddf22c3dee1ef991e5388f241cb6ab66b238c79e"
+
+[[files]]
+member = "paste_top.art"
+sha256 = "86a96778baae27c56ffb28e3a70551f887353c8823f4c08855f0df2c8e170acf"
+upstream_path = "MFG/gerber_beagleplayv022_230215/paste_top.art"
+upstream_sha256 = "86a96778baae27c56ffb28e3a70551f887353c8823f4c08855f0df2c8e170acf"
+
+[[files]]
+member = "silk_bottom.art"
+sha256 = "705faf08967f314d5ca0b62b610883ddfee5dc9899041059a5b9e9321cc556a8"
+upstream_path = "MFG/gerber_beagleplayv022_230215/silk_bottom.art"
+upstream_sha256 = "705faf08967f314d5ca0b62b610883ddfee5dc9899041059a5b9e9321cc556a8"
+
+[[files]]
+member = "silk_top.art"
+sha256 = "cbc65e9e08505f49606b8803f84ec56301564b8730a451bb242ae1b8b0eda12c"
+upstream_path = "MFG/gerber_beagleplayv022_230215/silk_top.art"
+upstream_sha256 = "cbc65e9e08505f49606b8803f84ec56301564b8730a451bb242ae1b8b0eda12c"
+
+[[files]]
+member = "sold_bottom.art"
+sha256 = "03db1e79ed4d6c12f8ff619966407322c773e181f7f8a69a4e02fc67b567ce8e"
+upstream_path = "MFG/gerber_beagleplayv022_230215/sold_bottom.art"
+upstream_sha256 = "03db1e79ed4d6c12f8ff619966407322c773e181f7f8a69a4e02fc67b567ce8e"
+
+[[files]]
+member = "sold_top.art"
+sha256 = "012ecbe1c2e639f8952f3b8c908fb9a656d9e4d6f2d15b76c135d84022561c83"
+upstream_path = "MFG/gerber_beagleplayv022_230215/sold_top.art"
+upstream_sha256 = "012ecbe1c2e639f8952f3b8c908fb9a656d9e4d6f2d15b76c135d84022561c83"

@@ -1,0 +1,73 @@
+schema_version = 1
+id = "diptrace-famicom-dumper2"
+title = "Famicom Dumper/Writer board 2 (2-layer)"
+eda = "diptrace"
+eda_version = "3.1.0.1"
+eda_version_source = "Top.gbr: G04 DipTrace 3.1.0.1*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/ClusterM/famicom-dumper"
+source_commit = "28308c4024d2534e5a32590b199f22c2effbc12e"
+source_url = "https://github.com/ClusterM/famicom-dumper/tree/28308c4024d2534e5a32590b199f22c2effbc12e/board2"
+license = "MIT"
+license_url = "https://github.com/ClusterM/famicom-dumper/blob/28308c4024d2534e5a32590b199f22c2effbc12e/LICENSE"
+license_evidence = "LICENSE@28308c4024d2534e5a32590b199f22c2effbc12e (repository root) is the MIT license text; README.md has no other license terms and names the board2 folder as the files to order the printed circuit board."
+attribution = "ClusterM (famicom-dumper)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "a2a47a45392d406e27e25e641daf4780912f825c3e3fb93044be515e93b8a7c6"
+board_zip_sha256 = "c5dcf3990ad153ce17964bbdade2374193ed8de12242a28f7b6047bc89d1048b"
+notes = "Repacked from board2/: only fabrication Gerber/Excellon layers are kept. Excluded: the DipTrace design file."
+
+[[files]]
+member = "BoardOutline.gbr"
+sha256 = "cf4fff0b06edf2d4d2c72bf9ea3e750be34a49ab53eaadef79a50753283a31f3"
+upstream_path = "board2/BoardOutline.gbr"
+upstream_sha256 = "cf4fff0b06edf2d4d2c72bf9ea3e750be34a49ab53eaadef79a50753283a31f3"
+
+[[files]]
+member = "Bottom.gbr"
+sha256 = "10e29693d365ece2c41505c2cf2e5c0baf2a14dd9e48ed0edddd76df8c86f0b7"
+upstream_path = "board2/Bottom.gbr"
+upstream_sha256 = "10e29693d365ece2c41505c2cf2e5c0baf2a14dd9e48ed0edddd76df8c86f0b7"
+
+[[files]]
+member = "BottomMask.gbr"
+sha256 = "0442fbd73c601d231b1f4d8e76be6c9933a7145be3df74f5e0f6da2324ce9316"
+upstream_path = "board2/BottomMask.gbr"
+upstream_sha256 = "0442fbd73c601d231b1f4d8e76be6c9933a7145be3df74f5e0f6da2324ce9316"
+
+[[files]]
+member = "BottomSilk.gbr"
+sha256 = "815dc75b0a3eb89ff5e1a7596da9e81cef03ea2e0a70c045240987d4a2f4777b"
+upstream_path = "board2/BottomSilk.gbr"
+upstream_sha256 = "815dc75b0a3eb89ff5e1a7596da9e81cef03ea2e0a70c045240987d4a2f4777b"
+
+[[files]]
+member = "Through.drl"
+sha256 = "e36687b8c6775b479cd13620a3845fcb1bd14e548637d8cdc84be268bf08c141"
+upstream_path = "board2/Through.drl"
+upstream_sha256 = "e36687b8c6775b479cd13620a3845fcb1bd14e548637d8cdc84be268bf08c141"
+
+[[files]]
+member = "Top.gbr"
+sha256 = "2c429fb068a93060d38f1731dbae16c784ea8cab822248903f5c8671f06ce5e5"
+upstream_path = "board2/Top.gbr"
+upstream_sha256 = "2c429fb068a93060d38f1731dbae16c784ea8cab822248903f5c8671f06ce5e5"
+
+[[files]]
+member = "TopMask.gbr"
+sha256 = "f437dd119f4ccea7a90f94d19b39b9c65c82ff56737072af2cb93400a440534c"
+upstream_path = "board2/TopMask.gbr"
+upstream_sha256 = "f437dd119f4ccea7a90f94d19b39b9c65c82ff56737072af2cb93400a440534c"
+
+[[files]]
+member = "TopPaste.gbr"
+sha256 = "cc7af0c635a51a6fcc25ceba2e697b026d65fddfdff6ed67e388b5bcd7168b65"
+upstream_path = "board2/TopPaste.gbr"
+upstream_sha256 = "cc7af0c635a51a6fcc25ceba2e697b026d65fddfdff6ed67e388b5bcd7168b65"
+
+[[files]]
+member = "TopSilk.gbr"
+sha256 = "83602cf560102aea75d0e2bfe077d321f99688dfc0903f20cf9bd83ba679c8bb"
+upstream_path = "board2/TopSilk.gbr"
+upstream_sha256 = "83602cf560102aea75d0e2bfe077d321f99688dfc0903f20cf9bd83ba679c8bb"

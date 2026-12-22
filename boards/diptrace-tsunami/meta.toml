@@ -1,0 +1,91 @@
+schema_version = 1
+id = "diptrace-tsunami"
+title = "Tsunami signal generator and frequency analyzer (4-layer)"
+eda = "diptrace"
+eda_version = "2.4.0.2"
+eda_version_source = "tsunami.front.gtl: G04 DipTrace 2.4.0.2*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/arachnidlabs/tsunami"
+source_commit = "88cf20724853c5085beef4f416d4a22318738df3"
+source_url = "https://github.com/arachnidlabs/tsunami/tree/88cf20724853c5085beef4f416d4a22318738df3/schematics"
+license = "BSD-3-Clause"
+license_url = "https://github.com/arachnidlabs/tsunami/blob/88cf20724853c5085beef4f416d4a22318738df3/LICENSE"
+license_evidence = "LICENSE@88cf20724853c5085beef4f416d4a22318738df3 (repository root) is the BSD 3-Clause license text; README.md has no other license terms."
+attribution = "Arachnid Labs (Tsunami)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "5fd37798af1f984fb1c5a7b9ef7ca91d5f6d683e266f2a819f47194b9b3133bd"
+board_zip_sha256 = "ad2ff6e60709c157e5e879d0520dbe8c8ff05ee2acf820bbd2bd7d9a0266e0d8"
+notes = "Repacked from schematics/, where the fabrication files lie next to the design files: only the Gerber and Excellon files are kept. The outline file also holds two small cutouts."
+
+[[files]]
+member = "tsunami.back.gbl"
+sha256 = "14ad8c6279feed3f9d915453dcad2b21684d5dc97a7713e6e5490348e7a7fcf0"
+upstream_path = "schematics/tsunami.back.gbl"
+upstream_sha256 = "14ad8c6279feed3f9d915453dcad2b21684d5dc97a7713e6e5490348e7a7fcf0"
+
+[[files]]
+member = "tsunami.backmask.gbs"
+sha256 = "b19405b6ba40c44eaac5b20f03d75b2ac46b1887ac5c16e459e066d2690c97fd"
+upstream_path = "schematics/tsunami.backmask.gbs"
+upstream_sha256 = "b19405b6ba40c44eaac5b20f03d75b2ac46b1887ac5c16e459e066d2690c97fd"
+
+[[files]]
+member = "tsunami.backpaste.gbp"
+sha256 = "a767c6578dd2529efacf0c4e12cbac6a1d3ef31ee4c8ab28d5970409c1673258"
+upstream_path = "schematics/tsunami.backpaste.gbp"
+upstream_sha256 = "a767c6578dd2529efacf0c4e12cbac6a1d3ef31ee4c8ab28d5970409c1673258"
+
+[[files]]
+member = "tsunami.backsilk.gbo"
+sha256 = "fc89c8f1832478ada836f8781202df28d01e1f9f35676315bd26415a6b7742a4"
+upstream_path = "schematics/tsunami.backsilk.gbo"
+upstream_sha256 = "fc89c8f1832478ada836f8781202df28d01e1f9f35676315bd26415a6b7742a4"
+
+[[files]]
+member = "tsunami.drill.txt"
+sha256 = "e8468c4119496af088a7dcb4e2206b64e487f4ffe872f92c3ee5c38a02fce1d9"
+upstream_path = "schematics/tsunami.drill.txt"
+upstream_sha256 = "e8468c4119496af088a7dcb4e2206b64e487f4ffe872f92c3ee5c38a02fce1d9"
+
+[[files]]
+member = "tsunami.front.gtl"
+sha256 = "9ed8c27b1d79346def8ea76265b9ce433f360e35f427bf281d9b96ff34db19f3"
+upstream_path = "schematics/tsunami.front.gtl"
+upstream_sha256 = "9ed8c27b1d79346def8ea76265b9ce433f360e35f427bf281d9b96ff34db19f3"
+
+[[files]]
+member = "tsunami.frontmask.gts"
+sha256 = "50187fbf3ca62f202ded9fa927ce76d19e3083e974d2ff03175fe70b85893388"
+upstream_path = "schematics/tsunami.frontmask.gts"
+upstream_sha256 = "50187fbf3ca62f202ded9fa927ce76d19e3083e974d2ff03175fe70b85893388"
+
+[[files]]
+member = "tsunami.frontpaste.gtp"
+sha256 = "58a0e686228a893e3bb45047a417386cae055ee5a74ae6a69c751f8a14fc29cf"
+upstream_path = "schematics/tsunami.frontpaste.gtp"
+upstream_sha256 = "58a0e686228a893e3bb45047a417386cae055ee5a74ae6a69c751f8a14fc29cf"
+
+[[files]]
+member = "tsunami.frontsilk.gto"
+sha256 = "f3bd4ed42c26bb7e0f481ae36cf75bbc0d8baa335ebc38d4c17f932624dec7c5"
+upstream_path = "schematics/tsunami.frontsilk.gto"
+upstream_sha256 = "f3bd4ed42c26bb7e0f481ae36cf75bbc0d8baa335ebc38d4c17f932624dec7c5"
+
+[[files]]
+member = "tsunami.inner1.g2"
+sha256 = "906909d32661cd48d234633a56541843625f0c3ddda274a083cf0a61c2662996"
+upstream_path = "schematics/tsunami.inner1.g2"
+upstream_sha256 = "906909d32661cd48d234633a56541843625f0c3ddda274a083cf0a61c2662996"
+
+[[files]]
+member = "tsunami.inner2.g3"
+sha256 = "cf7a28673ef0a94653c8beb3d5e2e3d40116a4c5ada351312f2399441d4acc05"
+upstream_path = "schematics/tsunami.inner2.g3"
+upstream_sha256 = "cf7a28673ef0a94653c8beb3d5e2e3d40116a4c5ada351312f2399441d4acc05"
+
+[[files]]
+member = "tsunami.outline.gm1"
+sha256 = "4b7325e51afc1e790bb00f97be04d8d676e66d7f86624abc56d9c74f88e3a7d8"
+upstream_path = "schematics/tsunami.outline.gm1"
+upstream_sha256 = "4b7325e51afc1e790bb00f97be04d8d676e66d7f86624abc56d9c74f88e3a7d8"

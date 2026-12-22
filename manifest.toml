@@ -201,6 +201,12 @@ description = "Y extent of the new board outline bounding box minus that of the 
 # [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
+id = "allegro-beagleplay"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beagleplay"
+
+[[boards]]
 id = "allegro-beaglev-ahead"
 eda = "allegro"
 category = "easyeda-legacy"
@@ -217,6 +223,18 @@ id = "allegro-beagley-ai"
 eda = "allegro"
 category = "easyeda-legacy"
 path = "boards/allegro-beagley-ai"
+
+[[boards]]
+id = "allegro-cm4-sata"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-cm4-sata"
+
+[[boards]]
+id = "allegro-netduino3"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-netduino3"
 
 [[boards]]
 id = "allegro-quad-vio"
@@ -237,10 +255,22 @@ category = "altium"
 path = "boards/altium-fpd-linkiii-raspberry-hw"
 
 [[boards]]
+id = "altium-oak-dm3370"
+eda = "altium"
+category = "altium"
+path = "boards/altium-oak-dm3370"
+
+[[boards]]
 id = "altium-vision-fpga-som"
 eda = "altium"
 category = "altium"
 path = "boards/altium-vision-fpga-som"
+
+[[boards]]
+id = "circuitmaker-helium-h2st"
+eda = "circuitmaker"
+category = "altium"
+path = "boards/circuitmaker-helium-h2st"
 
 [[boards]]
 id = "designspark-opet"
@@ -255,10 +285,22 @@ category = "easyeda-legacy"
 path = "boards/designspark-that-base"
 
 [[boards]]
+id = "diptrace-famicom-dumper2"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-famicom-dumper2"
+
+[[boards]]
 id = "diptrace-sandbox-fxcore"
 eda = "diptrace"
 category = "easyeda-legacy"
 path = "boards/diptrace-sandbox-fxcore"
+
+[[boards]]
+id = "diptrace-tsunami"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-tsunami"
 
 [[boards]]
 id = "eagle-gyw-555-timer"
@@ -301,6 +343,18 @@ id = "kicad-allpixel-mini"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-allpixel-mini"
+
+[[boards]]
+id = "kicad-aura-fpga"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-aura-fpga"
+
+[[boards]]
+id = "kicad-esp32-poe-l1"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-esp32-poe-l1"
 
 [[boards]]
 id = "kicad-exace"
@@ -373,6 +427,18 @@ id = "kicad-zynq-som"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-zynq-som"
+
+[[boards]]
+id = "kicad-zynqpcb"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zynqpcb"
+
+[[boards]]
+id = "siemens-esp-moonlight"
+eda = "siemens"
+category = "easyeda-legacy"
+path = "boards/siemens-esp-moonlight"
 
 # [[pairs]] entries: id, eda, path = "pairs/<id>"
 
