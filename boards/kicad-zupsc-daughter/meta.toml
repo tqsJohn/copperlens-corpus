@@ -16,7 +16,7 @@ retrieved = "2026-12-22"
 packaging = "repacked"
 upstream_sha256 = "6673a54ec59671e1d908c09c12967d509dde6b0be68f71152a0d349b874e315a"
 board_zip_sha256 = "54c210bf23fa251067946d2ffff034c4781a430e21f0c0b159220e131687ea34"
-notes = "Repacked from daughter/rev2/fab/: all files except psc_daughter_brd-User_Drawings.gbr (documentation layer). The Gerber job file still lists that file."
+notes = "Repacked from daughter/rev2/fab/: all files except psc_daughter_brd-User_Drawings.gbr (documentation layer). The Gerber job file still lists that file. The same directory also has psc_daughter_brd-rev2-fab.zip, an upstream package of the same files; it is not included."
 
 [[files]]
 member = "psc_daughter_brd-B_Cu - L10-sig.gbr"

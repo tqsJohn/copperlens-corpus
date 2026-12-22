@@ -16,7 +16,7 @@ retrieved = "2026-12-22"
 packaging = "repacked"
 upstream_sha256 = "e84720541a289c45c7318543fbdf6d4d928a1c1efc9ddbdab4d75d4ec56006bd"
 board_zip_sha256 = "66d4f9c9749523694b402ba1ae697f8de990ba1bb618e499387eaeddd5b65257"
-notes = "Repacked from Outputs/Fabrication/01-Gerber/Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: fabrication (assembly) layers, user comments and user drawings. The Gerber job file still lists these files."
+notes = "Repacked from Outputs/Fabrication/01-Gerber/Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: fabrication (assembly) layers, user comments and user drawings. The Gerber job file still lists these files. Outputs/Fabrication/04_Gerber/ holds an older export dated 2025-05-16; the newer export of 2025-06-03 is used here."
 
 [[files]]
 member = "Expansion_Card_Retrofit-B_Cu.gbl"
