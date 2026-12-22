@@ -3,7 +3,8 @@
 
 Single file, Python 3.11+ standard library only.
 
-  verify  static compliance gate (layout, licenses, provenance, zip safety, PII)
+  verify  static compliance gate for boards and version pairs
+          (layout, licenses, provenance, zip safety, PII)
   pack    deterministic zip of a directory (sorted, 1980-01-01, deflate 9, 0644)
 
 Exit codes: 0 = ok, 1 = problems / failures, 2 = usage or environment error.
@@ -23,14 +24,16 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-RUNNER_VERSION = "2.0.0"
+RUNNER_VERSION = "2.1.0"
 
 BOARD_ID_RE = re.compile(
     r"^(kicad|eagle|altium|easyeda|diptrace|allegro|orcad|siemens|protel|circuitmaker|designspark)"
     r"-[a-z0-9][a-z0-9-]{1,40}$"
 )
 ALLOWED_FILES = frozenset({"board.zip", "meta.toml", "truth.toml", "LICENSE", "NOTICE"})
-REQUIRED_FILES = ALLOWED_FILES - {"NOTICE"}
+PAIR_ALLOWED_FILES = frozenset({"old.zip", "new.zip", "meta.toml", "truth.toml", "LICENSE", "NOTICE"})
+OPTIONAL_FILES = frozenset({"NOTICE"})
+SIDES = ("old", "new")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -73,7 +76,8 @@ POLICY_INT_KEYS = (
     "max_members",
     "max_compression_ratio",
 )
-BOARD_ENTRY_KEYS = frozenset({"id", "eda", "category", "path"})
+BOARD_ENTRY_KEYS = ("id", "eda", "category", "path")
+PAIR_ENTRY_KEYS = ("id", "eda", "path")
 
 META_STR_KEYS = (
     "id",
@@ -96,12 +100,36 @@ META_STR_KEYS = (
 )
 META_REQUIRED = frozenset(META_STR_KEYS) | {"schema_version", "files"}
 META_OPTIONAL = frozenset({"modifications", "notes"})
+PAIR_META_STR_KEYS = (
+    "id",
+    "title",
+    "eda",
+    "source_repo",
+    "license",
+    "license_evidence",
+    "attribution",
+    "retrieved",
+)
+PAIR_META_REQUIRED = frozenset(PAIR_META_STR_KEYS) | {"schema_version", *SIDES}
+PAIR_META_OPTIONAL = frozenset({"notes"})
+SIDE_STR_KEYS = (
+    "eda_version",
+    "eda_version_source",
+    "source_commit",
+    "source_url",
+    "license_url",
+    "packaging",
+    "upstream_sha256",
+    "zip_sha256",
+)
+SIDE_REQUIRED = frozenset(SIDE_STR_KEYS) | {"files"}
+SIDE_OPTIONAL = frozenset({"modifications"})
 FILE_KEYS = frozenset({"member", "sha256", "upstream_path", "upstream_sha256"})
 MOD_KEYS = frozenset({"member", "kind", "description", "upstream_sha256", "sha256"})
-TRUTH_KEYS = frozenset({"schema_version", "board", "facts"})
+TRUTH_SCHEMA = {"board": 2, "pair": 1}
 FACT_KEYS = frozenset({"name", "expect", "source", "abs_tol", "rel_tol"})
 FACT_VOCAB_KEYS = frozenset({"unit", "description"})
-FACT_UNITS = frozenset({"count", "nm"})
+FACT_UNITS = frozenset({"count", "nm", "um2"})
 
 
 @dataclass(frozen=True)
@@ -168,6 +196,24 @@ def _is_finite_number(value: object) -> bool:
     return _is_number(value) and math.isfinite(value)
 
 
+def _check_vocab(facts: object, table: str) -> list[Problem]:
+    p = "manifest"
+    if not isinstance(facts, dict):
+        return [Problem(p, "manifest_type", f"[{table}] must be a table of fact tables")]
+    out = []
+    for name, entry in sorted(facts.items()):
+        if not FACT_NAME_RE.fullmatch(name):
+            out.append(Problem(p, "manifest_facts", f"{table}.{name}: name must match [a-z0-9_]+"))
+        if (not isinstance(entry, dict) or set(entry) != FACT_VOCAB_KEYS
+                or not all(isinstance(v, str) and v.strip() for v in entry.values())):
+            out.append(Problem(p, "manifest_facts",
+                               f"{table}.{name}: must have exactly non-empty string keys unit, description"))
+        elif entry["unit"] not in FACT_UNITS:
+            out.append(Problem(p, "manifest_facts",
+                               f"{table}.{name}: unit must be one of {', '.join(sorted(FACT_UNITS))}"))
+    return out
+
+
 def check_policy(manifest: dict) -> list[Problem]:
     """Problems that make the policy unusable (verification stops on any)."""
     out: list[Problem] = []
@@ -190,22 +236,11 @@ def check_policy(manifest: dict) -> list[Problem]:
     ce = policy.get("category_eda")
     if not isinstance(ce, dict) or not all(_is_str_list(v) for v in ce.values()):
         out.append(Problem(p, "manifest_type", "policy.category_eda must map category -> list of eda"))
-    facts = manifest.get("facts")
-    if facts is None:
+    if "facts" not in manifest:
         out.append(Problem(p, "manifest_missing_key", "[facts]"))
-    elif not isinstance(facts, dict):
-        out.append(Problem(p, "manifest_type", "[facts] must be a table of fact tables"))
-    else:
-        for name, entry in sorted(facts.items()):
-            if not FACT_NAME_RE.fullmatch(name):
-                out.append(Problem(p, "manifest_facts", f"facts.{name}: name must match [a-z0-9_]+"))
-            if (not isinstance(entry, dict) or set(entry) != FACT_VOCAB_KEYS
-                    or not all(isinstance(v, str) and v.strip() for v in entry.values())):
-                out.append(Problem(p, "manifest_facts",
-                                   f"facts.{name}: must have exactly non-empty string keys unit, description"))
-            elif entry["unit"] not in FACT_UNITS:
-                out.append(Problem(p, "manifest_facts",
-                                   f"facts.{name}: unit must be one of {', '.join(sorted(FACT_UNITS))}"))
+    for table in ("facts", "pair_facts"):
+        if table in manifest:
+            out += _check_vocab(manifest[table], table)
     if out:
         return out
     wl, nr, sa = set(policy["license_whitelist"]), set(policy["notice_required"]), set(policy["share_alike"])
@@ -218,45 +253,64 @@ def check_policy(manifest: dict) -> list[Problem]:
     return out
 
 
-def check_manifest(manifest: dict) -> list[Problem]:
-    out = check_policy(manifest)
-    if out:
-        return out
+def _check_entries(manifest: dict, kind: str, keys: tuple[str, ...], seen: set[str]) -> list[Problem]:
+    """Problems of the [[boards]] or [[pairs]] entries; adds their ids to seen."""
     policy = manifest["policy"]
     p = "manifest"
-    boards = manifest.get("boards", [])
-    if not isinstance(boards, list) or not all(isinstance(b, dict) for b in boards):
-        return [Problem(p, "manifest_type", "[[boards]] must be an array of tables")]
-    seen: set[str] = set()
-    for i, b in enumerate(boards):
-        label = f"boards[{i}]"
-        missing = sorted(BOARD_ENTRY_KEYS - set(b))
-        unknown = sorted(set(b) - BOARD_ENTRY_KEYS)
+    entries = manifest.get(f"{kind}s", [])
+    if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+        return [Problem(p, "manifest_type", f"[[{kind}s]] must be an array of tables")]
+    out = []
+    for i, e in enumerate(entries):
+        label = f"{kind}s[{i}]"
+        missing = sorted(set(keys) - set(e))
         for key in missing:
-            out.append(Problem(p, "manifest_board_missing_key", f"{label}: {key}"))
-        for key in unknown:
-            out.append(Problem(p, "manifest_board_unknown_key", f"{label}: {key}"))
+            out.append(Problem(p, f"manifest_{kind}_missing_key", f"{label}: {key}"))
+        for key in sorted(set(e) - set(keys)):
+            out.append(Problem(p, f"manifest_{kind}_unknown_key", f"{label}: {key}"))
         if missing:
             continue
-        bid, eda, cat, path = b["id"], b["eda"], b["category"], b["path"]
-        if not all(isinstance(x, str) for x in (bid, eda, cat, path)):
-            out.append(Problem(p, "manifest_type", f"{label}: id/eda/category/path must be strings"))
+        if not all(isinstance(e[key], str) for key in keys):
+            out.append(Problem(p, "manifest_type", f"{label}: {'/'.join(keys)} must be strings"))
             continue
-        label = f"{label} ({bid})"
-        if not BOARD_ID_RE.match(bid):
-            out.append(Problem(p, "manifest_board_id", f"{label}: id does not match the board id pattern"))
-        if bid in seen:
-            out.append(Problem(p, "manifest_board_id", f"{label}: duplicate id"))
-        seen.add(bid)
-        if bid.split("-")[0] != eda:
-            out.append(Problem(p, "manifest_board_id_prefix", f"{label}: id prefix must equal eda {eda!r}"))
-        if path != f"boards/{bid}":
-            out.append(Problem(p, "manifest_board_path", f"{label}: path must be 'boards/{bid}'"))
+        eid, eda, path = e["id"], e["eda"], e["path"]
+        label = f"{label} ({eid})"
+        if not BOARD_ID_RE.match(eid):
+            out.append(Problem(p, f"manifest_{kind}_id", f"{label}: id does not match the board id pattern"))
+        if eid in seen:
+            out.append(Problem(p, f"manifest_{kind}_id", f"{label}: duplicate id"))
+        seen.add(eid)
+        if eid.split("-")[0] != eda:
+            out.append(Problem(p, f"manifest_{kind}_id_prefix", f"{label}: id prefix must equal eda {eda!r}"))
+        if path != f"{kind}s/{eid}":
+            out.append(Problem(p, f"manifest_{kind}_path", f"{label}: path must be '{kind}s/{eid}'"))
+        if "category" not in keys:
+            continue
+        cat = e["category"]
         if cat not in policy["categories"]:
             out.append(Problem(p, "manifest_board_category", f"{label}: unknown category {cat!r}"))
         elif eda not in policy["category_eda"][cat]:
             out.append(Problem(p, "manifest_board_eda", f"{label}: eda {eda!r} not allowed in category {cat!r}"))
     return out
+
+
+def _check_all_entries(manifest: dict) -> list[Problem]:
+    """Problems of [[boards]] and [[pairs]]; needs a policy without problems."""
+    seen: set[str] = set()
+    out = _check_entries(manifest, "board", BOARD_ENTRY_KEYS, seen)
+    out += _check_entries(manifest, "pair", PAIR_ENTRY_KEYS, seen)
+    return out
+
+
+def check_manifest(manifest: dict) -> list[Problem]:
+    return check_policy(manifest) or _check_all_entries(manifest)
+
+
+def _entries_by_id(manifest: dict, key: str) -> dict[str, dict]:
+    entries = manifest.get(key, [])
+    if not isinstance(entries, list):
+        return {}
+    return {e["id"]: e for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str)}
 
 
 # ---------------------------------------------------------------- scanners
@@ -284,25 +338,52 @@ def scan_keywords(data: bytes, where: str, keywords: list[str], scope: str) -> l
 # ---------------------------------------------------------------- board dir / zip
 
 
-def check_board_dir(board_dir: Path, policy: dict) -> list[Problem]:
-    scope = board_dir.name
-    if board_dir.is_symlink() or not board_dir.is_dir():
-        return [Problem(scope, "board_symlink" if board_dir.is_symlink() else "board_missing", "not a directory")]
+def _is_real_dir(path: Path) -> bool:
+    return path.is_dir() and not path.is_symlink()
+
+
+def _regular(entry_dir: Path, name: str) -> Path | None:
+    p = entry_dir / name
+    return p if p.is_file() and not p.is_symlink() else None
+
+
+def check_entry_dir(entry_dir: Path, kind: str, allowed: frozenset[str]) -> list[Problem]:
+    scope = entry_dir.name
+    if not _is_real_dir(entry_dir):
+        return [Problem(scope, f"{kind}_symlink" if entry_dir.is_symlink() else f"{kind}_missing", "not a directory")]
     out = []
     names = set()
-    with os.scandir(board_dir) as it:
+    with os.scandir(entry_dir) as it:
         for entry in it:
             names.add(entry.name)
             if entry.is_symlink():
-                out.append(Problem(scope, "board_symlink", entry.name))
-            elif entry.is_dir() or entry.name not in ALLOWED_FILES:
-                out.append(Problem(scope, "board_unexpected_file", entry.name))
-    for name in sorted(REQUIRED_FILES - names):
-        out.append(Problem(scope, "board_missing_file", name))
-    lic = board_dir / "LICENSE"
-    if "LICENSE" in names and lic.is_file() and not lic.is_symlink() and lic.stat().st_size == 0:
+                out.append(Problem(scope, f"{kind}_symlink", entry.name))
+            elif entry.is_dir() or entry.name not in allowed:
+                out.append(Problem(scope, f"{kind}_unexpected_file", entry.name))
+    for name in sorted(allowed - OPTIONAL_FILES - names):
+        out.append(Problem(scope, f"{kind}_missing_file", name))
+    lic = _regular(entry_dir, "LICENSE")
+    if lic is not None and lic.stat().st_size == 0:
         out.append(Problem(scope, "license_empty", "LICENSE is empty"))
     return out
+
+
+def list_entry_dirs(root: Path, kind: str, entries: dict[str, dict]) -> tuple[list[str], list[Problem]]:
+    """Directory names below boards/ or pairs/ and the problems of their 1:1 match with the manifest."""
+    dirs: list[str] = []
+    out: list[Problem] = []
+    if root.is_dir():
+        for e in sorted(os.scandir(root), key=lambda e: e.name):
+            if e.is_dir(follow_symlinks=False):
+                dirs.append(e.name)
+            else:
+                out.append(Problem(f"{kind}s", f"{kind}_unexpected_file", e.name))
+    for eid in dirs:
+        if eid not in entries:
+            out.append(Problem(eid, f"{kind}_not_in_manifest", f"directory has no [[{kind}s]] entry"))
+    for eid in sorted(set(entries) - set(dirs)):
+        out.append(Problem(eid, f"{kind}_missing", f"[[{kind}s]] entry without {kind}s/{eid}/"))
+    return dirs, out
 
 
 def _unsafe_member_name(name: str) -> bool:
@@ -391,60 +472,100 @@ def check_zip(path: Path, policy: dict, scope: str) -> tuple[list[Problem], dict
 # ---------------------------------------------------------------- meta / provenance
 
 
-def check_meta(meta: dict, board_id: str, policy: dict, zip_sha256: str | None) -> list[Problem]:
-    s = board_id
+def _check_table(table: dict, str_keys: tuple[str, ...], required: frozenset[str], optional: frozenset[str],
+                 scope: str) -> list[Problem]:
+    """Unknown keys, missing keys and value types of a meta table."""
     out = []
-    for key in sorted(set(meta) - META_REQUIRED - META_OPTIONAL):
-        out.append(Problem(s, "meta_unknown_key", key))
-    for key in sorted(META_REQUIRED - set(meta)):
-        out.append(Problem(s, "meta_missing_key", key))
-    for key in META_STR_KEYS:
-        if key in meta and not isinstance(meta[key], str):
-            out.append(Problem(s, "meta_type", f"{key} must be a string"))
-    if "files" in meta and not (isinstance(meta["files"], list) and all(isinstance(f, dict) for f in meta["files"])):
-        out.append(Problem(s, "meta_type", "files must be an array of tables"))
-    if "modifications" in meta and not (
-        isinstance(meta["modifications"], list) and all(isinstance(m, dict) for m in meta["modifications"])
-    ):
-        out.append(Problem(s, "meta_type", "modifications must be an array of tables"))
-    if "notes" in meta and not isinstance(meta["notes"], str):
-        out.append(Problem(s, "meta_type", "notes must be a string"))
-    if out:
-        return out
+    for key in sorted(set(table) - required - optional):
+        out.append(Problem(scope, "meta_unknown_key", key))
+    for key in sorted(required - set(table)):
+        out.append(Problem(scope, "meta_missing_key", key))
+    for key in str_keys:
+        if key in table and not isinstance(table[key], str):
+            out.append(Problem(scope, "meta_type", f"{key} must be a string"))
+    for key in ("files", "modifications"):
+        if key in table and not (isinstance(table[key], list) and all(isinstance(x, dict) for x in table[key])):
+            out.append(Problem(scope, "meta_type", f"{key} must be an array of tables"))
+    if "notes" in table and not isinstance(table["notes"], str):
+        out.append(Problem(scope, "meta_type", "notes must be a string"))
+    return out
+
+
+def _check_common_meta(meta: dict, entry_id: str, policy: dict) -> list[Problem]:
+    """Checks of the top-level keys that boards and pairs share."""
+    s = entry_id
+    out = []
     if meta["schema_version"] != 1:
         out.append(Problem(s, "meta_schema", "schema_version must be 1"))
-    mid, eda, cat = meta["id"], meta["eda"], meta["category"]
-    if mid != board_id or not BOARD_ID_RE.match(mid):
+    mid, eda = meta["id"], meta["eda"]
+    if mid != entry_id or not BOARD_ID_RE.match(mid):
         out.append(Problem(s, "meta_id", f"id {mid!r} must equal the directory name and match the id pattern"))
     if mid.split("-")[0] != eda:
         out.append(Problem(s, "meta_id_prefix", f"id prefix must equal eda {eda!r}"))
+    if meta["license"] not in policy["license_whitelist"]:
+        out.append(Problem(s, "license_not_allowed", meta["license"]))
+    if not meta["source_repo"].startswith("https://"):
+        out.append(Problem(s, "meta_url", "source_repo must start with https://"))
+    if not DATE_RE.match(meta["retrieved"]):
+        out.append(Problem(s, "meta_date", "retrieved must be YYYY-MM-DD"))
+    for key in ("attribution", "license_evidence", "title"):
+        if not meta[key].strip():
+            out.append(Problem(s, "meta_empty", f"{key} must not be empty"))
+    return out
+
+
+def _check_source(source: dict, repo: str, zip_key: str, scope: str) -> list[Problem]:
+    """Checks of the keys that pin one zip to its upstream commit."""
+    out = []
+    commit = source["source_commit"]
+    if not COMMIT_RE.match(commit):
+        out.append(Problem(scope, "meta_commit", "source_commit must be 40 lowercase hex"))
+    for key in ("source_url", "license_url"):
+        url = source[key]
+        if not (url.startswith(repo.rstrip("/") + "/") and commit in url):
+            out.append(Problem(scope, "meta_url", f"{key} must start with source_repo and contain source_commit"))
+    if source["packaging"] not in PACKAGING:
+        out.append(Problem(scope, "meta_packaging", f"packaging must be one of {', '.join(PACKAGING)}"))
+    for key in ("upstream_sha256", zip_key):
+        if not SHA256_RE.match(source[key]):
+            out.append(Problem(scope, "meta_sha", f"{key} must be 64 lowercase hex"))
+    if not source["eda_version_source"].strip():
+        out.append(Problem(scope, "meta_empty", "eda_version_source must not be empty"))
+    return out
+
+
+def check_meta(meta: dict, board_id: str, policy: dict, zip_sha256: str | None) -> list[Problem]:
+    s = board_id
+    out = _check_table(meta, META_STR_KEYS, META_REQUIRED, META_OPTIONAL, s)
+    if out:
+        return out
+    out += _check_common_meta(meta, s, policy)
+    out += _check_source(meta, meta["source_repo"], "board_zip_sha256", s)
+    eda, cat = meta["eda"], meta["category"]
     if cat not in policy["categories"]:
         out.append(Problem(s, "meta_category", f"unknown category {cat!r}"))
     elif eda not in policy["category_eda"][cat]:
         out.append(Problem(s, "meta_eda", f"eda {eda!r} not allowed in category {cat!r}"))
-    if meta["license"] not in policy["license_whitelist"]:
-        out.append(Problem(s, "license_not_allowed", meta["license"]))
-    repo, commit = meta["source_repo"], meta["source_commit"]
-    if not COMMIT_RE.match(commit):
-        out.append(Problem(s, "meta_commit", "source_commit must be 40 lowercase hex"))
-    if not repo.startswith("https://"):
-        out.append(Problem(s, "meta_url", "source_repo must start with https://"))
-    for key in ("source_url", "license_url"):
-        url = meta[key]
-        if not (url.startswith(repo.rstrip("/") + "/") and commit in url):
-            out.append(Problem(s, "meta_url", f"{key} must start with source_repo and contain source_commit"))
-    if not DATE_RE.match(meta["retrieved"]):
-        out.append(Problem(s, "meta_date", "retrieved must be YYYY-MM-DD"))
-    if meta["packaging"] not in PACKAGING:
-        out.append(Problem(s, "meta_packaging", f"packaging must be one of {', '.join(PACKAGING)}"))
-    for key in ("upstream_sha256", "board_zip_sha256"):
-        if not SHA256_RE.match(meta[key]):
-            out.append(Problem(s, "meta_sha", f"{key} must be 64 lowercase hex"))
     if zip_sha256 is not None and meta["board_zip_sha256"] != zip_sha256:
         out.append(Problem(s, "board_zip_sha_mismatch", "board_zip_sha256 != sha256(board.zip)"))
-    for key in ("attribution", "license_evidence", "eda_version_source", "title"):
-        if not meta[key].strip():
-            out.append(Problem(s, "meta_empty", f"{key} must not be empty"))
+    return out
+
+
+def check_pair_meta(meta: dict, pair_id: str, policy: dict) -> list[Problem]:
+    s = pair_id
+    out = _check_table(meta, PAIR_META_STR_KEYS, PAIR_META_REQUIRED, PAIR_META_OPTIONAL, s)
+    for side in SIDES:
+        if side not in meta:
+            continue
+        if isinstance(meta[side], dict):
+            out += _check_table(meta[side], SIDE_STR_KEYS, SIDE_REQUIRED, SIDE_OPTIONAL, f"{s}/{side}")
+        else:
+            out.append(Problem(s, "meta_type", f"{side} must be a table"))
+    if out:
+        return out
+    out += _check_common_meta(meta, s, policy)
+    for side in SIDES:
+        out += _check_source(meta[side], meta["source_repo"], "zip_sha256", f"{s}/{side}")
     return out
 
 
@@ -488,7 +609,7 @@ def upstream_listing_sha256(files: list[dict]) -> str:
     return sha256_bytes(lines.encode("utf-8"))
 
 
-def check_provenance(meta: dict, scope: str) -> list[Problem]:
+def check_provenance(meta: dict, scope: str, zip_key: str = "board_zip_sha256") -> list[Problem]:
     out = []
     files = [f for f in meta.get("files", []) if set(f) == FILE_KEYS]
     mods = meta.get("modifications", [])
@@ -496,8 +617,8 @@ def check_provenance(meta: dict, scope: str) -> list[Problem]:
     if meta.get("packaging") == "upstream-zip":
         if mods:
             out.append(Problem(scope, "provenance_modified_upstream_zip", "upstream-zip boards must not have modifications"))
-        if meta.get("upstream_sha256") != meta.get("board_zip_sha256"):
-            out.append(Problem(scope, "provenance_upstream_sha", "upstream-zip: upstream_sha256 must equal board_zip_sha256"))
+        if meta.get("upstream_sha256") != meta.get(zip_key):
+            out.append(Problem(scope, "provenance_upstream_sha", f"upstream-zip: upstream_sha256 must equal {zip_key}"))
         for f in files:
             if f["sha256"] != f["upstream_sha256"]:
                 out.append(Problem(scope, "provenance_file_sha", f"{f['member']}: sha256 != upstream_sha256"))
@@ -536,20 +657,21 @@ def check_provenance(meta: dict, scope: str) -> list[Problem]:
 # ---------------------------------------------------------------- truth
 
 
-def check_truth(truth: dict, board_id: str, policy: dict, vocab: dict) -> list[Problem]:
-    s = board_id
+def check_truth(truth: dict, entry_id: str, policy: dict, vocab: dict, kind: str = "board") -> list[Problem]:
+    s = entry_id
     out = []
-    for key in sorted(set(truth) - TRUTH_KEYS):
+    for key in sorted(set(truth) - {"schema_version", kind, "facts"}):
         out.append(Problem(s, "truth_unknown_key", key))
-    if truth.get("schema_version") != 2:
-        out.append(Problem(s, "truth_schema", "schema_version must be 2"))
-    if truth.get("board") != board_id:
-        out.append(Problem(s, "truth_board", "board must equal the board id"))
+    if truth.get("schema_version") != TRUTH_SCHEMA[kind]:
+        out.append(Problem(s, "truth_schema", f"schema_version must be {TRUTH_SCHEMA[kind]}"))
+    if truth.get(kind) != entry_id:
+        out.append(Problem(s, f"truth_{kind}", f"{kind} must equal the {kind} id"))
     facts = truth.get("facts", [])
     if not isinstance(facts, list) or not all(isinstance(f, dict) for f in facts):
         return out + [Problem(s, "truth_type", "facts must be an array of tables")]
     if len(facts) < policy["min_truth_facts"]:
         out.append(Problem(s, "truth_too_few_facts", f"{len(facts)} < {policy['min_truth_facts']}"))
+    table = "facts" if kind == "board" else "pair_facts"
     names: set[str] = set()
     for i, f in enumerate(facts):
         label = f"facts[{i}]"
@@ -565,7 +687,7 @@ def check_truth(truth: dict, board_id: str, policy: dict, vocab: dict) -> list[P
         else:
             names.add(name)
             if name not in vocab:
-                out.append(Problem(s, "truth_unknown_fact", f"{label}: {name!r} is not defined in manifest [facts]"))
+                out.append(Problem(s, "truth_unknown_fact", f"{label}: {name!r} is not defined in manifest [{table}]"))
             else:
                 unit = vocab[name]["unit"]
         for key in ("abs_tol", "rel_tol"):
@@ -591,57 +713,109 @@ def check_truth(truth: dict, board_id: str, policy: dict, vocab: dict) -> list[P
 # ---------------------------------------------------------------- verify
 
 
+def _scan_texts(entry_dir: Path, policy: dict) -> list[Problem]:
+    """PII and keyword scan of the text files next to the zips."""
+    scope = entry_dir.name
+    out = []
+    for name in ("meta.toml", "truth.toml", "LICENSE", "NOTICE"):
+        p = _regular(entry_dir, name)
+        if p is None:
+            continue
+        data = p.read_bytes()
+        out += scan_pii(data, name, scope)
+        if name.endswith(".toml"):
+            out += scan_keywords(data, name, policy["forbidden_keywords"], scope)
+    return out
+
+
+def _load_entry_toml(entry_dir: Path, stem: str) -> tuple[dict | None, list[Problem]]:
+    path = _regular(entry_dir, f"{stem}.toml")
+    if path is None:
+        return None, []
+    try:
+        return load_toml(path), []
+    except tomllib.TOMLDecodeError as exc:
+        return None, [Problem(entry_dir.name, f"{stem}_invalid", str(exc))]
+
+
+def _read_notice(entry_dir: Path) -> bytes | None:
+    notice = _regular(entry_dir, "NOTICE")
+    return notice.read_bytes() if notice else None
+
+
+def _has_bad_shape(problems: list[Problem]) -> bool:
+    return any(p.code in ("meta_missing_key", "meta_type") for p in problems)
+
+
 def check_board(board_dir: Path, policy: dict, vocab: dict) -> tuple[list[Problem], dict | None]:
     """All checks for one board directory. Returns problems and the parsed meta (or None)."""
     scope = board_dir.name
-    out = check_board_dir(board_dir, policy)
-    if board_dir.is_symlink() or not board_dir.is_dir():
+    out = check_entry_dir(board_dir, "board", ALLOWED_FILES)
+    if not _is_real_dir(board_dir):
         return out, None
-
-    def regular(name: str) -> Path | None:
-        p = board_dir / name
-        return p if p.is_file() and not p.is_symlink() else None
-
-    zip_path = regular("board.zip")
+    zip_path = _regular(board_dir, "board.zip")
     zip_sha = None
     members: dict[str, str | None] = {}
     if zip_path is not None:
         zip_sha = sha256_file(zip_path)
         zprobs, members = check_zip(zip_path, policy, scope)
         out += zprobs
-    keywords = policy["forbidden_keywords"]
-    meta = None
-    for name in ("meta.toml", "truth.toml", "LICENSE", "NOTICE"):
-        p = regular(name)
-        if p is None:
-            continue
-        data = p.read_bytes()
-        out += scan_pii(data, name, scope)
-        if name.endswith(".toml"):
-            out += scan_keywords(data, name, keywords, scope)
-    meta_path = regular("meta.toml")
-    if meta_path is not None:
-        try:
-            meta = load_toml(meta_path)
-        except tomllib.TOMLDecodeError as exc:
-            out.append(Problem(scope, "meta_invalid", str(exc)))
+    out += _scan_texts(board_dir, policy)
+    meta, probs = _load_entry_toml(board_dir, "meta")
+    out += probs
     if meta is not None:
         mprobs = check_meta(meta, scope, policy, zip_sha)
         out += mprobs
-        if not any(p.code in ("meta_missing_key", "meta_type") for p in mprobs):
-            notice = regular("NOTICE")
-            out += check_notice(meta, notice.read_bytes() if notice else None, policy, scope)
+        if _has_bad_shape(mprobs):
+            meta = None
+        else:
+            out += check_notice(meta, _read_notice(board_dir), policy, scope)
             if zip_path is not None:
                 out += check_files_table(meta, members, scope)
             out += check_provenance(meta, scope)
-        else:
+    truth, probs = _load_entry_toml(board_dir, "truth")
+    out += probs
+    if truth is not None:
+        out += check_truth(truth, scope, policy, vocab)
+    return out, meta
+
+
+def check_pair(pair_dir: Path, policy: dict, vocab: dict) -> tuple[list[Problem], dict | None]:
+    """All checks for one version pair directory. Returns problems and the parsed meta (or None)."""
+    scope = pair_dir.name
+    out = check_entry_dir(pair_dir, "pair", PAIR_ALLOWED_FILES)
+    zips: dict[str, tuple[str, dict[str, str | None]]] = {}
+    for side in SIDES:
+        zip_path = _regular(pair_dir, f"{side}.zip")
+        if zip_path is not None:
+            zprobs, members = check_zip(zip_path, policy, f"{scope}/{side}")
+            out += zprobs
+            zips[side] = (sha256_file(zip_path), members)
+    if len(zips) == 2 and zips["old"][0] == zips["new"][0]:
+        out.append(Problem(scope, "pair_identical_zips", "old.zip and new.zip have the same sha256"))
+    out += _scan_texts(pair_dir, policy)
+    meta, probs = _load_entry_toml(pair_dir, "meta")
+    out += probs
+    if meta is not None:
+        mprobs = check_pair_meta(meta, scope, policy)
+        out += mprobs
+        if _has_bad_shape(mprobs):
             meta = None
-    truth_path = regular("truth.toml")
-    if truth_path is not None:
-        try:
-            out += check_truth(load_toml(truth_path), scope, policy, vocab)
-        except tomllib.TOMLDecodeError as exc:
-            out.append(Problem(scope, "truth_invalid", str(exc)))
+        else:
+            notice = _read_notice(pair_dir)
+            for side in SIDES:
+                s = f"{scope}/{side}"
+                out += check_notice({**meta[side], "license": meta["license"]}, notice, policy, s)
+                if side in zips:
+                    zip_sha, members = zips[side]
+                    if meta[side]["zip_sha256"] != zip_sha:
+                        out.append(Problem(s, "zip_sha_mismatch", f"zip_sha256 != sha256({side}.zip)"))
+                    out += check_files_table(meta[side], members, s)
+                out += check_provenance(meta[side], s, "zip_sha256")
+    truth, probs = _load_entry_toml(pair_dir, "truth")
+    out += probs
+    if truth is not None:
+        out += check_truth(truth, scope, policy, vocab, "pair")
     return out, meta
 
 
@@ -656,36 +830,24 @@ def check_coverage(metas: dict[str, dict], policy: dict) -> list[Problem]:
     return out
 
 
-def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
-    manifest = load_manifest(corpus)
-    problems = check_policy(manifest)
-    if problems:
-        return 0, problems
-    problems = check_manifest(manifest)
+def _verify_boards(corpus: Path, manifest: dict, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
+    """Check the manifest entries and the boards; needs a policy without problems."""
+    problems = _check_all_entries(manifest)
     policy = manifest["policy"]
     vocab = manifest["facts"]
     problems += scan_pii((corpus / "manifest.toml").read_bytes(), "manifest.toml", "manifest")
-    descriptions = "\n".join(e["description"] for e in vocab.values()).encode()
-    problems += scan_keywords(descriptions, "manifest.toml [facts]", policy["forbidden_keywords"], "manifest")
+    for table in ("facts", "pair_facts"):
+        descriptions = "\n".join(e["description"] for e in manifest.get(table, {}).values()).encode()
+        problems += scan_keywords(descriptions, f"manifest.toml [{table}]", policy["forbidden_keywords"], "manifest")
     boards_dir = corpus / "boards"
-    entries = {b["id"]: b for b in manifest.get("boards", []) if isinstance(b, dict) and isinstance(b.get("id"), str)}
+    entries = _entries_by_id(manifest, "boards")
     if board_ids is None:
-        dirs = []
-        if boards_dir.is_dir():
-            for e in sorted(os.scandir(boards_dir), key=lambda e: e.name):
-                if e.is_dir(follow_symlinks=False):
-                    dirs.append(e.name)
-                else:
-                    problems.append(Problem("boards", "board_unexpected_file", e.name))
-        for bid in dirs:
-            if bid not in entries:
-                problems.append(Problem(bid, "board_not_in_manifest", "directory has no [[boards]] entry"))
-        for bid in sorted(set(entries) - set(dirs)):
-            problems.append(Problem(bid, "board_missing", f"[[boards]] entry without boards/{bid}/"))
+        dirs, dprobs = list_entry_dirs(boards_dir, "board", entries)
+        problems += dprobs
     else:
         dirs = []
         for bid in board_ids:
-            if (boards_dir / bid).is_dir() and not (boards_dir / bid).is_symlink():
+            if _is_real_dir(boards_dir / bid):
                 dirs.append(bid)
             else:
                 problems.append(Problem(bid, "board_missing", f"boards/{bid}/ not found"))
@@ -707,25 +869,64 @@ def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[
     return len(dirs), problems
 
 
+def _verify_pairs(corpus: Path, manifest: dict) -> tuple[int, list[Problem]]:
+    """Check pairs/ against [[pairs]] and every pair in it; needs a policy without problems."""
+    pairs_dir = corpus / "pairs"
+    if os.path.lexists(pairs_dir) and not _is_real_dir(pairs_dir):
+        return 0, [Problem("pairs", "pairs_not_a_directory", "pairs/ must be a directory, not a symlink or a file")]
+    entries = _entries_by_id(manifest, "pairs")
+    dirs, problems = list_entry_dirs(pairs_dir, "pair", entries)
+    for pid in dirs:
+        pprobs, meta = check_pair(pairs_dir / pid, manifest["policy"], manifest.get("pair_facts", {}))
+        problems += pprobs
+        if meta is not None and pid in entries and entries[pid].get("eda") != meta["eda"]:
+            problems.append(Problem(pid, "manifest_eda_mismatch", "manifest eda != meta.eda"))
+    return len(dirs), problems
+
+
+def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
+    """Check the manifest and the boards (all, or only board_ids)."""
+    manifest = load_manifest(corpus)
+    problems = check_policy(manifest)
+    return (0, problems) if problems else _verify_boards(corpus, manifest, board_ids)
+
+
+def verify_pairs(corpus: Path) -> tuple[int, list[Problem]]:
+    """Check the manifest policy and all version pairs."""
+    manifest = load_manifest(corpus)
+    problems = check_policy(manifest)
+    return (0, problems) if problems else _verify_pairs(corpus, manifest)
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     corpus = args.corpus.resolve()
     ids = [x for x in args.boards.split(",") if x] if args.boards else None
     try:
-        n, problems = verify_corpus(corpus, ids)
+        manifest = load_manifest(corpus)
     except UsageError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    n = pairs = 0
+    problems = check_policy(manifest)
+    if not problems:
+        n, problems = _verify_boards(corpus, manifest, ids)
+        if ids is None:
+            pairs, pprobs = _verify_pairs(corpus, manifest)
+            problems += pprobs
     problems = sorted(problems, key=lambda p: (p.scope, p.code, p.detail))
     if args.json:
         doc = {
             "ok": not problems,
             "boards": n,
+            "pairs": pairs,
             "problems": [{"scope": p.scope, "code": p.code, "detail": p.detail} for p in problems],
         }
         print(json.dumps(doc))
     else:
         for p in problems:
             print(f"FAIL {p.scope} {p.code}: {p.detail}")
+        if pairs:
+            print(f"pairs: {pairs} checked")
         print(f"verify: {n} boards, {len(problems)} problems")
     return 1 if problems else 0
 
@@ -810,7 +1011,7 @@ def build_parser() -> argparse.ArgumentParser:
     common = common_parent()
 
     p = sub.add_parser("verify", parents=[common], help="static compliance checks (no copperlens needed)")
-    p.add_argument("--boards", help="comma-separated board ids (skips manifest 1:1 and coverage checks)")
+    p.add_argument("--boards", help="comma-separated board ids (skips pairs, manifest 1:1 and coverage checks)")
     p.add_argument("--json", action="store_true", help="print one JSON document")
     p.set_defaults(func=cmd_verify)
 

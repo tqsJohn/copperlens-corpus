@@ -1,0 +1,138 @@
+schema_version = 1
+id = "easyeda-picoled"
+title = "PicoLED, v0.1 vs v0.2"
+eda = "easyeda"
+source_repo = "https://github.com/kaydensigh/PicoLED"
+license = "Apache-2.0"
+license_evidence = "LICENSE@f68812e349e09f700bb77cbee93b3032a7a2d54a and LICENSE@d9a1b98ec9c513afb24e9f2f907cc29b3e359794 are byte-identical and are the Apache License 2.0 text; README.md at both commits gives no separate hardware license; no upstream NOTICE file."
+attribution = "kaydensigh (PicoLED project)"
+retrieved = "2026-12-22"
+notes = "Repacked from the upstream fabrication directory at two commits: only fabrication Gerber/Excellon layers are kept. Excluded: Drill_PTH_Through_Via.DRL, a strict subset of Drill_PTH_Through.DRL (all 23 old / 29 new hits are repeated there); Gerber_DocumentLayer.GDL and Gerber_DrillDrawingLayer.GDD (documentation); FlyingProbeTesting.json and How-to-order-PCB.txt."
+
+[old]
+eda_version = "Pro 2.2.38.8"
+eda_version_source = "Gerber_TopLayer.GTL: G04 EasyEDA Pro v2.2.38.8, 2025-04-26 19:17:01*"
+source_commit = "f68812e349e09f700bb77cbee93b3032a7a2d54a"
+source_url = "https://github.com/kaydensigh/PicoLED/tree/f68812e349e09f700bb77cbee93b3032a7a2d54a/export/Gerber"
+license_url = "https://github.com/kaydensigh/PicoLED/blob/f68812e349e09f700bb77cbee93b3032a7a2d54a/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "d01faf89723d6fd1e6b75657a9be8679c832e313501ba4499dea53b5b0cf3e8b"
+zip_sha256 = "7a79c4ac5a6c2a0da369639b9c2ac48f5a75a4e925b0987e6e3c017cdd955189"
+
+[[old.files]]
+member = "Drill_PTH_Through.DRL"
+sha256 = "5ee120ce8a7bfe3f77bf8536b1e4e0361fd8e9e3f9c7647d521142c0d44b833b"
+upstream_path = "export/Gerber/Drill_PTH_Through.DRL"
+upstream_sha256 = "5ee120ce8a7bfe3f77bf8536b1e4e0361fd8e9e3f9c7647d521142c0d44b833b"
+
+[[old.files]]
+member = "Gerber_BoardOutlineLayer.GKO"
+sha256 = "95f99458b016318d6e7a2dc96cdb889479bb0a261f5887400d0c43caf3a857c7"
+upstream_path = "export/Gerber/Gerber_BoardOutlineLayer.GKO"
+upstream_sha256 = "95f99458b016318d6e7a2dc96cdb889479bb0a261f5887400d0c43caf3a857c7"
+
+[[old.files]]
+member = "Gerber_BottomLayer.GBL"
+sha256 = "244c28e1813f97cb87ac6f497773edb08d6c9d2195f9ef74c796dbe33c7f90d1"
+upstream_path = "export/Gerber/Gerber_BottomLayer.GBL"
+upstream_sha256 = "244c28e1813f97cb87ac6f497773edb08d6c9d2195f9ef74c796dbe33c7f90d1"
+
+[[old.files]]
+member = "Gerber_BottomSilkscreenLayer.GBO"
+sha256 = "821af4905fcdafebaf605ae0c658b302eff609b09c7c5c760e2825c2a0398208"
+upstream_path = "export/Gerber/Gerber_BottomSilkscreenLayer.GBO"
+upstream_sha256 = "821af4905fcdafebaf605ae0c658b302eff609b09c7c5c760e2825c2a0398208"
+
+[[old.files]]
+member = "Gerber_BottomSolderMaskLayer.GBS"
+sha256 = "ddd020ea034586f460d7d0bb25e618ec739a112c2523246bf5262ae81aa5c45e"
+upstream_path = "export/Gerber/Gerber_BottomSolderMaskLayer.GBS"
+upstream_sha256 = "ddd020ea034586f460d7d0bb25e618ec739a112c2523246bf5262ae81aa5c45e"
+
+[[old.files]]
+member = "Gerber_TopLayer.GTL"
+sha256 = "c5c825b10c0aa21ee6da1c08e89d13c390cb4ad7803fadb5999aa788a8746896"
+upstream_path = "export/Gerber/Gerber_TopLayer.GTL"
+upstream_sha256 = "c5c825b10c0aa21ee6da1c08e89d13c390cb4ad7803fadb5999aa788a8746896"
+
+[[old.files]]
+member = "Gerber_TopPasteMaskLayer.GTP"
+sha256 = "9879aa7e37edc7e1fe300c043ff766a87265ba8d8ff35ebdc595f3c7548430ad"
+upstream_path = "export/Gerber/Gerber_TopPasteMaskLayer.GTP"
+upstream_sha256 = "9879aa7e37edc7e1fe300c043ff766a87265ba8d8ff35ebdc595f3c7548430ad"
+
+[[old.files]]
+member = "Gerber_TopSilkscreenLayer.GTO"
+sha256 = "b10e55952b3fe733056536d5c2a3cecc0556a375a15f604462fecaf255a5a718"
+upstream_path = "export/Gerber/Gerber_TopSilkscreenLayer.GTO"
+upstream_sha256 = "b10e55952b3fe733056536d5c2a3cecc0556a375a15f604462fecaf255a5a718"
+
+[[old.files]]
+member = "Gerber_TopSolderMaskLayer.GTS"
+sha256 = "987c1706b0d2d0a4388f437285db7c65f47bedbcb808b11a0efc0a4599561f8b"
+upstream_path = "export/Gerber/Gerber_TopSolderMaskLayer.GTS"
+upstream_sha256 = "987c1706b0d2d0a4388f437285db7c65f47bedbcb808b11a0efc0a4599561f8b"
+
+[new]
+eda_version = "Pro 2.2.39.2"
+eda_version_source = "Gerber_TopLayer.GTL: G04 EasyEDA Pro v2.2.39.2, 2025-05-20 15:29:26*"
+source_commit = "d9a1b98ec9c513afb24e9f2f907cc29b3e359794"
+source_url = "https://github.com/kaydensigh/PicoLED/tree/d9a1b98ec9c513afb24e9f2f907cc29b3e359794/export/Gerber"
+license_url = "https://github.com/kaydensigh/PicoLED/blob/d9a1b98ec9c513afb24e9f2f907cc29b3e359794/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "0fcc898d5fa929992aa3f5ad7e01c56608128d4c5d865a1016dc523407ab4837"
+zip_sha256 = "5eaac2181e3a48034d82b2c13fddbd9099f6e451776cd80244fc48636376ce2a"
+
+[[new.files]]
+member = "Drill_PTH_Through.DRL"
+sha256 = "866a11a3bb06db83b7a9d480409e0a64debba67ba62c426937d95b5239f755a0"
+upstream_path = "export/Gerber/Drill_PTH_Through.DRL"
+upstream_sha256 = "866a11a3bb06db83b7a9d480409e0a64debba67ba62c426937d95b5239f755a0"
+
+[[new.files]]
+member = "Gerber_BoardOutlineLayer.GKO"
+sha256 = "eb61f80b09cb077b7a817589b6b94b22fdf7e2d939d62e1c242ba44973cf81d7"
+upstream_path = "export/Gerber/Gerber_BoardOutlineLayer.GKO"
+upstream_sha256 = "eb61f80b09cb077b7a817589b6b94b22fdf7e2d939d62e1c242ba44973cf81d7"
+
+[[new.files]]
+member = "Gerber_BottomLayer.GBL"
+sha256 = "83187a0248c5c3ae3d3f676113a4ccfc2e2bde2dfa181f5bf04028449dbe8599"
+upstream_path = "export/Gerber/Gerber_BottomLayer.GBL"
+upstream_sha256 = "83187a0248c5c3ae3d3f676113a4ccfc2e2bde2dfa181f5bf04028449dbe8599"
+
+[[new.files]]
+member = "Gerber_BottomSilkscreenLayer.GBO"
+sha256 = "0843f1b25c74b1b4bbefffa1a57d657e4741c4850f796aced9f011bcfff99ce0"
+upstream_path = "export/Gerber/Gerber_BottomSilkscreenLayer.GBO"
+upstream_sha256 = "0843f1b25c74b1b4bbefffa1a57d657e4741c4850f796aced9f011bcfff99ce0"
+
+[[new.files]]
+member = "Gerber_BottomSolderMaskLayer.GBS"
+sha256 = "9e529cff5ca23c75684faaf9f7716bfd57e452f1b6556895c2c3c1889790e049"
+upstream_path = "export/Gerber/Gerber_BottomSolderMaskLayer.GBS"
+upstream_sha256 = "9e529cff5ca23c75684faaf9f7716bfd57e452f1b6556895c2c3c1889790e049"
+
+[[new.files]]
+member = "Gerber_TopLayer.GTL"
+sha256 = "6e44b462fa1eec9f32757b6bb065e3048c2a458d088eef1509c51920695d87dd"
+upstream_path = "export/Gerber/Gerber_TopLayer.GTL"
+upstream_sha256 = "6e44b462fa1eec9f32757b6bb065e3048c2a458d088eef1509c51920695d87dd"
+
+[[new.files]]
+member = "Gerber_TopPasteMaskLayer.GTP"
+sha256 = "f4de6d0d308cbd568f32b0079e2526741a42302a19ab8f543c58235500cb1516"
+upstream_path = "export/Gerber/Gerber_TopPasteMaskLayer.GTP"
+upstream_sha256 = "f4de6d0d308cbd568f32b0079e2526741a42302a19ab8f543c58235500cb1516"
+
+[[new.files]]
+member = "Gerber_TopSilkscreenLayer.GTO"
+sha256 = "6de128c639fa5a134eecbfe4ba8c38ea411a469b4e61f06933062f4516825804"
+upstream_path = "export/Gerber/Gerber_TopSilkscreenLayer.GTO"
+upstream_sha256 = "6de128c639fa5a134eecbfe4ba8c38ea411a469b4e61f06933062f4516825804"
+
+[[new.files]]
+member = "Gerber_TopSolderMaskLayer.GTS"
+sha256 = "36698801097ca1bea95475519e2c6a997794a2edf57f7607259cbe17261ba249"
+upstream_path = "export/Gerber/Gerber_TopSolderMaskLayer.GTS"
+upstream_sha256 = "36698801097ca1bea95475519e2c6a997794a2edf57f7607259cbe17261ba249"

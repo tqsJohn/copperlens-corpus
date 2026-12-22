@@ -1,0 +1,41 @@
+schema_version = 1
+pair = "kicad-kvm-opto-harness"
+
+[[facts]]
+name = "drill_hits_unchanged"
+expect = 0
+source = "atx-opto-PTH.drl + atx-opto-NPTH.drl, old 36 and new 48 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; one position is shared but its diameter differs"
+
+[[facts]]
+name = "drill_hits_removed"
+expect = 36
+source = "atx-opto-PTH.drl + atx-opto-NPTH.drl, old 36 and new 48 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; one position is shared but its diameter differs"
+
+[[facts]]
+name = "drill_hits_added"
+expect = 48
+source = "atx-opto-PTH.drl + atx-opto-NPTH.drl, old 36 and new 48 hits: one-to-one match on (x, y, diameter), one-off Excellon script and gerbonara 1.6.3 agree; one position is shared but its diameter differs"
+
+[[facts]]
+name = "copper_xor_area_top"
+expect = 273358610
+rel_tol = 0.0005
+source = "atx-opto-F_Cu.gtl old XOR new, exact geometry (removed 114533871 + added 158824738 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 5 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "copper_xor_area_bottom"
+expect = 510008662
+rel_tol = 0.0005
+source = "atx-opto-B_Cu.gbl old XOR new, exact geometry (removed 472760282 + added 37248380 um2): one-off RS-274X script and gerbonara 1.6.3 agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "outline_width_delta"
+expect = -12150000
+abs_tol = 2000
+source = "atx-opto-Edge_Cuts.gm1 centerline bbox, old 57.15 mm, new 45 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical"
+
+[[facts]]
+name = "outline_height_delta"
+expect = -10640000
+abs_tol = 2000
+source = "atx-opto-Edge_Cuts.gm1 centerline bbox, old 40.64 mm, new 30 mm: one-off RS-274X script and gerbonara 1.6.3 coordinates identical"

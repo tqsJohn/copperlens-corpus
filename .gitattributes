@@ -1,4 +1,5 @@
 * text=auto eol=lf
 boards/** -text
+pairs/** -text
 *.zip binary
 *.png binary

@@ -1,0 +1,126 @@
+schema_version = 1
+id = "altium-as5600-sensor"
+title = "AMS AS5600/AS5601 magnetic sensor board, initial release vs rev1.1"
+eda = "altium"
+source_repo = "https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board"
+license = "MIT"
+license_evidence = "LICENSE@f77d72c10956438d6455e2f65d074b35bf0df9d0 and LICENSE@3ec4d504d92eeb0f5a8a1ebe03cfb73d125a1454 are byte-identical and are the MIT license text; README.MD at both commits gives no separate hardware license and LICENSE is the only license file in the tree."
+attribution = "S-LABc (AMS-AS5600-AS5601-Sensors-Board project)"
+retrieved = "2026-12-22"
+notes = "Repacked from the upstream Altium output directory at two commits: only fabrication Gerber/Excellon layers are kept. The board outline is AS5600_AS5601.GM2 (mechanical layer 2, a circle) and carries no FileFunction attribute. Excluded: Altium reports, aperture lists and the drill drawing (.DRR, .EXTREP, .GD1, .LDP, .REP, .apr, -macro.APR_LIB, Status Report.Txt)."
+
+[old]
+eda_version = "20.1.12"
+eda_version_source = "AS5600_AS5601.GTL: TF.GenerationSoftware,Altium Limited,Altium Designer,20.1.12 (249)"
+source_commit = "f77d72c10956438d6455e2f65d074b35bf0df9d0"
+source_url = "https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/tree/f77d72c10956438d6455e2f65d074b35bf0df9d0/AS5600_AS5601/Project%20Outputs%20for%20AS5600_AS5601"
+license_url = "https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/blob/f77d72c10956438d6455e2f65d074b35bf0df9d0/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "4cd5700b684e4b05e1554243c8b4e9d00a99b30c8a164fc8ec384e5c064c351d"
+zip_sha256 = "3ae6e71f5bff15ee1541c55ff9d429487fcc711c32e01054c47826bdddd59a67"
+
+[[old.files]]
+member = "AS5600_AS5601.GBL"
+sha256 = "0eaa1afb2170894ab73011d38d885d1b4f32b07f9c47acf09644ad3bbe49ef7b"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBL"
+upstream_sha256 = "0eaa1afb2170894ab73011d38d885d1b4f32b07f9c47acf09644ad3bbe49ef7b"
+
+[[old.files]]
+member = "AS5600_AS5601.GBO"
+sha256 = "4b753490321b95a24b13d012dabb5c7f70336a23813e3b3144f455cf83b9457f"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBO"
+upstream_sha256 = "4b753490321b95a24b13d012dabb5c7f70336a23813e3b3144f455cf83b9457f"
+
+[[old.files]]
+member = "AS5600_AS5601.GBS"
+sha256 = "a18676948f1b523c5ab93264041e224e2b3f6651d24d67f3570fcd81eb2edb30"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBS"
+upstream_sha256 = "a18676948f1b523c5ab93264041e224e2b3f6651d24d67f3570fcd81eb2edb30"
+
+[[old.files]]
+member = "AS5600_AS5601.GM2"
+sha256 = "2ac3a0e44e4b5cc2ce970e44abb97275a3d57e52224748475b28552df9d26cf4"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GM2"
+upstream_sha256 = "2ac3a0e44e4b5cc2ce970e44abb97275a3d57e52224748475b28552df9d26cf4"
+
+[[old.files]]
+member = "AS5600_AS5601.GTL"
+sha256 = "dbcb448df904c22a70ba6fa0dbfea0c28ace6bd524dc3dbb9360ae34ec2f0187"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTL"
+upstream_sha256 = "dbcb448df904c22a70ba6fa0dbfea0c28ace6bd524dc3dbb9360ae34ec2f0187"
+
+[[old.files]]
+member = "AS5600_AS5601.GTO"
+sha256 = "8dfc6829569dccd1a1aab654abf46ac406d7be40962c1d6cc5f773aaf4581905"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTO"
+upstream_sha256 = "8dfc6829569dccd1a1aab654abf46ac406d7be40962c1d6cc5f773aaf4581905"
+
+[[old.files]]
+member = "AS5600_AS5601.GTS"
+sha256 = "f41ccf09129553140f692e85aeaa8d43f592a23b961d5ec435fcba2f80b28106"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTS"
+upstream_sha256 = "f41ccf09129553140f692e85aeaa8d43f592a23b961d5ec435fcba2f80b28106"
+
+[[old.files]]
+member = "AS5600_AS5601.TXT"
+sha256 = "391cfbfc652daefa449817dc25ede2f450a2a9f2f01616bfc56c666d836cb933"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.TXT"
+upstream_sha256 = "391cfbfc652daefa449817dc25ede2f450a2a9f2f01616bfc56c666d836cb933"
+
+[new]
+eda_version = "22.11.1"
+eda_version_source = "AS5600_AS5601.GTL: TF.GenerationSoftware,Altium Limited,Altium Designer,22.11.1 (43)"
+source_commit = "3ec4d504d92eeb0f5a8a1ebe03cfb73d125a1454"
+source_url = "https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/tree/3ec4d504d92eeb0f5a8a1ebe03cfb73d125a1454/AS5600_AS5601/Project%20Outputs%20for%20AS5600_AS5601"
+license_url = "https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/blob/3ec4d504d92eeb0f5a8a1ebe03cfb73d125a1454/LICENSE"
+packaging = "repacked"
+upstream_sha256 = "f5151ebcc6b4b82f1bd078b711af8d83c627244b313ed80cca424c40c5edd0ea"
+zip_sha256 = "f5f90326932669b1d2a83875777afb08026d3ad63a795b8e53ad956cb7e63351"
+
+[[new.files]]
+member = "AS5600_AS5601.GBL"
+sha256 = "f66d3b327af8b43a6ab17459ad2029f6e1defe52182e8fee3c38d2b2afde41f5"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBL"
+upstream_sha256 = "f66d3b327af8b43a6ab17459ad2029f6e1defe52182e8fee3c38d2b2afde41f5"
+
+[[new.files]]
+member = "AS5600_AS5601.GBO"
+sha256 = "cfee3b14a844e644e6d7dc0b87b956b4c3f593d2ed412d73eb382bddf6d6a517"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBO"
+upstream_sha256 = "cfee3b14a844e644e6d7dc0b87b956b4c3f593d2ed412d73eb382bddf6d6a517"
+
+[[new.files]]
+member = "AS5600_AS5601.GBS"
+sha256 = "81c57cfbfc557c34256f4008c23b3ccddc9f60f7d05c94bfea9254661ef64e10"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GBS"
+upstream_sha256 = "81c57cfbfc557c34256f4008c23b3ccddc9f60f7d05c94bfea9254661ef64e10"
+
+[[new.files]]
+member = "AS5600_AS5601.GM2"
+sha256 = "2753f7dc6be4eaaa63842daee1e05966d2d618bd75794d8ea6a3a016512732fe"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GM2"
+upstream_sha256 = "2753f7dc6be4eaaa63842daee1e05966d2d618bd75794d8ea6a3a016512732fe"
+
+[[new.files]]
+member = "AS5600_AS5601.GTL"
+sha256 = "4741946c9c081307744f5b42adefe3bb7f26efdaf9293cc646625c7479e0468e"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTL"
+upstream_sha256 = "4741946c9c081307744f5b42adefe3bb7f26efdaf9293cc646625c7479e0468e"
+
+[[new.files]]
+member = "AS5600_AS5601.GTO"
+sha256 = "a7b730b0a4d42e754a1005a32af0af1bfe171f525d2c44663503b299a3859dff"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTO"
+upstream_sha256 = "a7b730b0a4d42e754a1005a32af0af1bfe171f525d2c44663503b299a3859dff"
+
+[[new.files]]
+member = "AS5600_AS5601.GTS"
+sha256 = "ce29f26b2fb9114949cecf89e2c15a67dfd0874d2a61a907b44c7cdfd0eb42f8"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.GTS"
+upstream_sha256 = "ce29f26b2fb9114949cecf89e2c15a67dfd0874d2a61a907b44c7cdfd0eb42f8"
+
+[[new.files]]
+member = "AS5600_AS5601.TXT"
+sha256 = "14b7dfe4b9b26d3fef79f962d2c5a89770e03613e4750e6f532d6af296c08ee6"
+upstream_path = "AS5600_AS5601/Project Outputs for AS5600_AS5601/AS5600_AS5601.TXT"
+upstream_sha256 = "14b7dfe4b9b26d3fef79f962d2c5a89770e03613e4750e6f532d6af296c08ee6"

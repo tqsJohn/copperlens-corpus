@@ -27,3 +27,77 @@ source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner-arc e
 name = "file_count"
 expect = 12
 source = "number of members in board.zip (11 Gerber + 1 Excellon)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 928413768
+rel_tol = 0.0001
+source = "Gerber_TopLayer.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 1660305411
+rel_tol = 0.0001
+source = "Gerber_InnerLayer1.G1: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 3 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1575871743
+rel_tol = 0.0001
+source = "Gerber_InnerLayer2.G2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 3 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 892218315
+rel_tol = 0.0001
+source = "Gerber_BottomLayer.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 3 ppm, gerbv 2.10 raster at 4 um/px within 0.14 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 152400
+abs_tol = 100
+source = "Gerber_TopLayer.GTL: closest pair of disconnected copper islands at (-20.574, 1.8288) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 25400
+abs_tol = 100
+source = "Gerber_InnerLayer1.G1: closest pair of disconnected copper islands (two 0.6096 mm round pads 0.635 mm apart, 0.635 - 0.6096) at (-0.3302, 19.558) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 122170
+abs_tol = 100
+source = "Gerber_InnerLayer2.G2: closest pair of disconnected copper islands at (-13.4079, -12.2545) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 30 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 25400
+abs_tol = 100
+source = "Gerber_BottomLayer.GBL: closest pair of disconnected copper islands (two 0.6096 mm round pads 0.635 mm apart, 0.635 - 0.6096) at (-0.3302, 19.558) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 254000
+source = "Gerber_TopLayer.GTL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 250 of 318 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner1"
+expect = 254000
+source = "Gerber_InnerLayer1.G1: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 12 of 14 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 254000
+source = "Gerber_InnerLayer2.G2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 33 of 35 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 254000
+source = "Gerber_BottomLayer.GBL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 222 of 242 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 151376
+abs_tol = 100
+source = "minimum over all copper layers at the 0.306 mm hole at (-14.179, -21.231) mm on Gerber_TopLayer.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

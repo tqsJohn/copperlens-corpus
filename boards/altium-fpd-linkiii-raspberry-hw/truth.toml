@@ -22,3 +22,72 @@ source = "centerline bbox of fpdlink2raspi_Profile.gbr, mm %FSLAX45Y45% (one-off
 name = "file_count"
 expect = 11
 source = "number of members in board.zip (11 Gerber X2 files)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 636848021
+rel_tol = 0.0001
+source = "fpdlink2raspi_Copper_Signal_Top.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 4 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 1930978038
+rel_tol = 0.0001
+source = "fpdlink2raspi_Copper_Signal_1.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1875421916
+rel_tol = 0.0001
+source = "fpdlink2raspi_Copper_Signal_2.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 301400818
+rel_tol = 0.0001
+source = "fpdlink2raspi_Copper_Signal_Bot.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 8 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 124993
+abs_tol = 100
+source = "fpdlink2raspi_Copper_Signal_Top.gbr: closest pair of disconnected copper islands at (17.1471, 13.7347) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 78 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 100000
+abs_tol = 100
+source = "fpdlink2raspi_Copper_Signal_1.gbr: closest pair of disconnected copper islands at (9.4, 53.2) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 149990
+abs_tol = 100
+source = "fpdlink2raspi_Copper_Signal_2.gbr: closest pair of disconnected copper islands at (15.0268, 8.5944) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 10 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 7110
+abs_tol = 100
+source = "fpdlink2raspi_Copper_Signal_Bot.gbr: closest pair of disconnected copper islands (two copper outlines drawn with a 0.15 mm round aperture) at (36.3167, 44.7354) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 10 nm, gerbv 2.10 zoom at 0.1 um/px within 90 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 130140
+source = "fpdlink2raspi_Copper_Signal_Top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 84 of 117 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner1"
+expect = 200000
+source = "fpdlink2raspi_Copper_Signal_1.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 13 of 13 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 130140
+source = "fpdlink2raspi_Copper_Signal_Bot.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 20 of 25 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 175000
+abs_tol = 100
+source = "minimum over all copper layers at the 0.15 mm hole at (37.85, 33.45) mm on fpdlink2raspi_Copper_Signal_Top.gbr: hole centre to pad edge minus hole radius; holes are the D03 flashes of fpdlink2raspi_PTH_Drill.gbr (X2 Plated, no Excellon file in the zip); one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

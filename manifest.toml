@@ -1,5 +1,5 @@
 # Corpus manifest: policy enforced by `python3 runner/corpus_runner.py verify`,
-# the fact vocabulary used by truth.toml, and the list of boards.
+# the fact vocabularies used by truth.toml, and the lists of boards and version pairs.
 schema_version = 1
 
 [policy]
@@ -18,7 +18,7 @@ license_whitelist = [
   "CERN-OHL-S-2.0",
   "CERN-OHL-W-2.0",
 ]
-# Licenses that require boards/<id>/NOTICE (attribution / change notes).
+# Licenses that require a NOTICE file in the board or pair directory (attribution / change notes).
 notice_required = [
   "CC-BY-3.0",
   "CC-BY-4.0",
@@ -93,6 +93,111 @@ description = "X extent of the board outline bounding box, measured on draw cent
 unit = "nm"
 description = "Y extent of the board outline bounding box, measured on draw centerlines including arc extrema."
 
+[facts.copper_area_top]
+unit = "um2"
+description = "Area of the final copper image of the top copper layer: all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_bottom]
+unit = "um2"
+description = "Area of the final copper image of the bottom copper layer: all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner1]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 1 (copper layer 2 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner2]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 2 (copper layer 3 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner3]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 3 (copper layer 4 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner4]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.min_spacing_top]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the top copper layer. Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_bottom]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the bottom copper layer. Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner1]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 1 (copper layer 2 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner2]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 2 (copper layer 3 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner3]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 3 (copper layer 4 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner4]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_line_width_top]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the top copper layer, copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_bottom]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the bottom copper layer, copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner1]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 1 (copper layer 2 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner2]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 2 (copper layer 3 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner3]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 3 (copper layer 4 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner4]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_annular_ring]
+unit = "nm"
+description = "Smallest annular ring of the board, over every copper layer and every round drill hit (Excellon or Gerber drill file) not declared non-plated; undeclared plating counts as plated. Ring = shortest distance from the hole centre to the edge of the union of all dark flashed (D03) pads on that layer that contain the hole centre, minus half the drill diameter; pads that share a hole are merged first, not rated one by one. Pads made of draws or regions and copper joined to a pad do not count; a hole without a flashed pad on a layer is skipped on that layer. G85 and routed slots are excluded. Pads are not clipped to the board outline, so half-holes on the board edge count."
+
+# Difference vocabulary: every pairs/<id>/truth.toml fact name must be defined here.
+[pair_facts.drill_hits_unchanged]
+unit = "count"
+description = "Hits present in both versions with the same X, Y and drill diameter (within 1 um, zero offset, file coordinates), matched one to one; plating is not compared. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+
+[pair_facts.drill_hits_removed]
+unit = "count"
+description = "Hits of the old version without an unchanged partner in the new version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+
+[pair_facts.drill_hits_added]
+unit = "count"
+description = "Hits of the new version without an unchanged partner in the old version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+
+[pair_facts.copper_xor_area_top]
+unit = "um2"
+description = "Area covered by exactly one of the old and new final copper images of the top copper layer, compared at zero offset in file coordinates. Each image composes all dark (LPD) and clear (LPC) objects in file order; drill holes and slots are not subtracted; images are not clipped to the board outline."
+
+[pair_facts.copper_xor_area_bottom]
+unit = "um2"
+description = "Area covered by exactly one of the old and new final copper images of the bottom copper layer, compared at zero offset in file coordinates. Each image composes all dark (LPD) and clear (LPC) objects in file order; drill holes and slots are not subtracted; images are not clipped to the board outline."
+
+[pair_facts.outline_width_delta]
+unit = "nm"
+description = "X extent of the new board outline bounding box minus that of the old one, both measured on draw centerlines including arc extrema; negative when the board shrinks."
+
+[pair_facts.outline_height_delta]
+unit = "nm"
+description = "Y extent of the new board outline bounding box minus that of the old one, both measured on draw centerlines including arc extrema; negative when the board shrinks."
+
 # [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
@@ -166,3 +271,20 @@ id = "kicad-tv070wxm-hat"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-tv070wxm-hat"
+
+# [[pairs]] entries: id, eda, path = "pairs/<id>"
+
+[[pairs]]
+id = "altium-as5600-sensor"
+eda = "altium"
+path = "pairs/altium-as5600-sensor"
+
+[[pairs]]
+id = "easyeda-picoled"
+eda = "easyeda"
+path = "pairs/easyeda-picoled"
+
+[[pairs]]
+id = "kicad-kvm-opto-harness"
+eda = "kicad"
+path = "pairs/kicad-kvm-opto-harness"

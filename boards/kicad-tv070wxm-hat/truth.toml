@@ -32,3 +32,77 @@ name = "outline_height"
 expect = 65000000
 abs_tol = 500000
 source = "bbox of tv070hat-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 56.55 x 65.05 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 2759909449
+rel_tol = 0.0001
+source = "tv070hat-F_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 3117221434
+rel_tol = 0.0001
+source = "tv070hat-In1_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 3061954593
+rel_tol = 0.0001
+source = "tv070hat-In2_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 2929413293
+rel_tol = 0.0001
+source = "tv070hat-B_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 150000
+abs_tol = 100
+source = "tv070hat-F_Cu.gbr: closest pair of disconnected copper islands at (148.16, -98.86) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 8844
+abs_tol = 100
+source = "tv070hat-In1_Cu.gbr: closest pair of disconnected copper islands (two fragments of filled zones) at (123.219, -80.8336) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 97 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 140313
+abs_tol = 100
+source = "tv070hat-In2_Cu.gbr: closest pair of disconnected copper islands at (124.4562, -81.2548) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 11 nm, gerbv 2.10 zoom at 0.1 um/px within 8 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 83096
+abs_tol = 100
+source = "tv070hat-B_Cu.gbr: closest pair of disconnected copper islands (two 0.5 mm round pads 0.583095 mm apart, 0.583095 - 0.5) at (129.2855, -118.3716) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 15 nm, gerbv 2.10 zoom at 0.1 um/px within 129 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 177800
+source = "tv070hat-F_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 75 of 87 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner1"
+expect = 200000
+source = "tv070hat-In1_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 6 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 200000
+source = "tv070hat-In2_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 1 of 1 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 177800
+source = "tv070hat-B_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 615 of 690 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 99459
+abs_tol = 100
+source = "minimum over all copper layers at the 0.3 mm hole at (134.843, -79.44) mm on tv070hat-F_Cu.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

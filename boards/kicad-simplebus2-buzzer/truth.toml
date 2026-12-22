@@ -32,3 +32,33 @@ name = "outline_height"
 expect = 39000000
 abs_tol = 500000
 source = "bbox of buzzer-Edge_Cuts.gbr draw geometry incl. arc extrema (one-off script outline_extents.py); gbrjob Size 45.1 x 39.1 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 616889118
+rel_tol = 0.0001
+source = "buzzer-F_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 66652951
+rel_tol = 0.0001
+source = "buzzer-B_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 10 ppm, gerbv 2.10 raster at 4 um/px within 0.10 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 508499
+abs_tol = 100
+source = "buzzer-F_Cu.gbr: closest pair of disconnected copper islands at (61.3288, -36.4141) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 177 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 840000
+abs_tol = 100
+source = "buzzer-B_Cu.gbr: closest pair of disconnected copper islands at (69.2068, -47.38) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 348884
+abs_tol = 100
+source = "minimum over all copper layers at the 1.0008 mm hole at (69.2074, -38.0695) mm on buzzer-F_Cu.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"
