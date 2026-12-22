@@ -69,6 +69,9 @@ performance measurement live in the copperlens repository.
   comparison. Facts are derived without copperlens (Gerber job files, X2
   attributes, README dimensions, one-off parsing scripts); `source` says how
   and must not cite copperlens.
+- `total_hits` is the number of drilled holes: Excellon repeat codes (`R<n>`)
+  are expanded, so it can be larger than the number of coordinate lines. G85
+  slots and routed segments do not count.
 - Copper area, minimum spacing and minimum line width are recorded per copper
   layer (`_top`, `_bottom`, `_inner1`, `_inner2`, ...), the minimum annular ring
   once per board. The exact definitions are the descriptions in `manifest.toml`.
@@ -127,13 +130,19 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
   `REDACTED`, geometry is never changed. A redacted board is `repacked`, lists
   each change in `meta.toml` `[[modifications]]` (with upstream and new
   sha256) and in `NOTICE`. Boards that need no redaction are preferred.
-- Silkscreen text is geometry and cannot be scanned: every board's legend is
-  rendered and reviewed by a person before it is added. Personal data in
-  geometry means the board is rejected. The same holds for both versions of a
-  pair.
+- Text drawn in geometry cannot be scanned: every graphic layer of a board
+  (legend, copper including the inner layers, solder mask, paste, outline) is
+  rendered and reviewed by a person before it is added. Small letters in
+  copper do not show in an overview of the whole board, so copper is reviewed
+  at about 40 px/mm. Personal data in geometry means the board is rejected.
+  The same holds for both versions of a pair.
 - Exception: copyright holders named in an upstream license text and the
   `attribution` field are license obligations and are kept as published.
   Upstream licenses that contain an email address are not accepted.
+- Known exception: the legend of `boards/eagle-tiny-tdr` shows the author's
+  surname and a year, which match the copyright holder in its MIT license. It is
+  kept because it is already in the corpus; a new board with such a legend is
+  rejected.
 
 ## Usage
 
@@ -179,14 +188,17 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    names are defined in `manifest.toml` `[facts]` (add a `[facts.<name>]`
    entry with `unit` `count`, `nm` or `um2` and `description` for a new kind of
    fact).
-6. Render the legend layers and review them for personal data.
+6. Render all graphic layers (legend, copper including the inner layers,
+   solder mask, paste, outline) and review them for personal data.
 7. Add the `[[boards]]` entry and run
    `python3 runner/corpus_runner.py verify --boards <id>`, then once more
    without `--boards` (only the complete run notices a missing `[[boards]]`
    entry); both must report 0 problems.
 8. Never add KiCad demos, Ucamco samples, tracespace boards, customer files or
-   EDA installer examples, and take at most one entry per upstream repository:
-   one board or one version pair.
+   EDA installer examples, and take at most three entries per upstream
+   repository, only when they differ clearly (for example in layer count, size,
+   density or EDA version). One board is one entry; one version pair is also one
+   entry, although it holds two zips.
 
 ## Adding a version pair
 
@@ -211,13 +223,35 @@ category also accepts CircuitMaker and Protel output; `easyeda-legacy` accepts
 EasyEDA and other tools (DipTrace, Allegro, OrCAD, Siemens, DesignSpark).
 Version pairs do not count towards coverage.
 
+The 40 boards include 11 with 8 or more copper layers (up to 14:
+`allegro-beagley-ai`), sizes up to 241.3 x 255 mm (`kicad-zupsc-carrier`) and
+up to 7830 holes on 96.5 x 60.7 mm (`allegro-beaglev-ahead`). KiCad 5, 7 and 8
+(`kicad-esp32-poe-l1`, `kicad-pslab`, `kicad-tef668x`), Allegro
+(`allegro-beagleplay`) and DipTrace (`diptrace-tsunami`) are covered. No
+suitable board has been found yet for OrCAD, Protel and the older Eagle X1
+output (`.gpi` and `.dri` files).
+
 ## Boards
 
 | id | category | eda | eda_version | license | source |
 |---|---|---|---|---|---|
+| allegro-beagleplay | easyeda-legacy | allegro | 17.4-S032 | CC-BY-4.0 | https://github.com/beagleboard/beagleplay/tree/7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea/MFG/gerber_beagleplayv022_230215 |
+| allegro-beaglev-ahead | easyeda-legacy | allegro | 17.4-S035 | CC-BY-4.0 | https://github.com/beagleboard/beaglev-ahead/tree/6b56e2d69485c375c5912eaa2791f79f1d089c07/design/gerber |
+| allegro-beaglev-fire | easyeda-legacy | allegro | 17.4-S031 | CC-BY-4.0 | https://github.com/beagleboard/beaglev-fire/tree/cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c/design/gerbers |
+| allegro-beagley-ai | easyeda-legacy | allegro | 17.4-S035 | CC-BY-4.0 | https://github.com/beagleboard/beagley-ai/tree/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/design/BeagleY-AI_Rev%20A_Gerber_240426 |
+| allegro-cm4-sata | easyeda-legacy | allegro | 16.6-2015-S066 | CERN-OHL-P-2.0 | https://github.com/wiretrustee/cm4-sata-board/tree/4c9fe39819d4038794676bd679268b621a6decd4/design-files/CM4_SATAX4_V11-GERBER |
+| allegro-netduino3 | easyeda-legacy | allegro | 16.6-2015-S069 | Apache-2.0 | https://github.com/WildernessLabs/Netduino_Hardware/tree/5afbe3b604c1019f8f1997793d1d6a91e7da6a64/N3/Netduino3_16Dec16_0800_FAB |
+| allegro-quad-vio | easyeda-legacy | allegro | 17.2-S082 | MIT | https://github.com/Yu-Robotics/quad-visual-inertial-hardware/tree/676fa47ec807a945459dda24b1627d26edb28eac/gerber |
 | altium-arduino-simplefoc-powershield | altium | altium | 18.0.7 | MIT | https://github.com/simplefoc/Arduino-SimpleFOC-PowerShield/tree/54bfe5be802040bc11d9c4d433e4b78ea358059a/Gerber |
 | altium-fpd-linkiii-raspberry-hw | altium | altium | 20.1.12 | MIT | https://github.com/InES-HPMM/FPD-LinkIII_Raspberry_HW/tree/ad1290789d75610de8e16953e364a523a6244d1a/fpdlink2raspi/GerberX2 |
+| altium-oak-dm3370 | altium | altium | 23.5.1 | MIT | https://github.com/luxonis/oak-hardware/tree/0df22b26389f14305365ea69a5eaf1f9565bb56a/DM3370_RAE/Docs/Fabrication%20Outputs |
 | altium-vision-fpga-som | altium | altium | 20.1.11 | MIT | https://github.com/tinyvision-ai-inc/Vision-FPGA-SoM/tree/ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a/SoM/Boards/som/v3/Output%20Files |
+| circuitmaker-helium-h2st | altium | circuitmaker | 2.2.1 | MIT | https://github.com/hobbyiot/HELIUM-SENSORS/tree/46dcef6fa05b7084d3ff5228e6ab8f56357030d6/H2ST-Dev%20V1.0/HW/GERBER |
+| designspark-opet | easyeda-legacy | designspark | 11.0 Build 5877 | CERN-OHL-P-2.0 | https://github.com/NatLabRockies/opet-hardware/tree/7523b2b96a57109c2c694d3a35bebe4ede9908fb/OPET_Manufacture_Files/OPET%20-%20Gerber |
+| designspark-that-base | easyeda-legacy | designspark | 9.0 Build 5138 | BSD-3-Clause | https://github.com/anabrid/the-analog-thing/tree/5f59803830f023a0f1f42d80f2eb7c2572c519ff/ANATHING_OSH/ANATHING-BASE_OSH_V12_production |
+| diptrace-famicom-dumper2 | easyeda-legacy | diptrace | 3.1.0.1 | MIT | https://github.com/ClusterM/famicom-dumper/tree/28308c4024d2534e5a32590b199f22c2effbc12e/board2 |
+| diptrace-sandbox-fxcore | easyeda-legacy | diptrace | 5.2.0.4 | MIT | https://github.com/DisasterAreaDesigns/Sandbox-FXCore/tree/60e6b85eeaf2e7b0592dd1a918918d66ded39ab0/SandboxFX_dev/GERBERs/Main |
+| diptrace-tsunami | easyeda-legacy | diptrace | 2.4.0.2 | BSD-3-Clause | https://github.com/arachnidlabs/tsunami/tree/88cf20724853c5085beef4f416d4a22318738df3/schematics |
 | eagle-gyw-555-timer | eagle | eagle | 9.0.0 | MIT | https://github.com/GanzYouthWorkshop/GYW-Electro-Curriculum/tree/bf388911916acfbd988aefcdc4d9a512d7956835/modules/02.%20Id%C5%91z%C3%ADt%C5%91%20modul/outputs |
 | eagle-tiny-tdr | eagle | eagle | 9.2.2 | MIT | https://github.com/tedyapo/tiny-tdr/tree/bc82f027367c27662082f04307507c1eb50562c1/gerbers |
 | eagle-usb64-breakout | eagle | eagle | 9.6.2 | MIT | https://github.com/Ryzee119/usb64/tree/02b63b4833374e6e246771bf3f91b3cf1b35871b/.kitspace |
@@ -225,8 +259,22 @@ Version pairs do not count towards coverage.
 | easyeda-hystepper | easyeda-legacy | easyeda | Pro 2.1.35 | Apache-2.0 | https://github.com/m24h/hyStepper/tree/ff2fd66444f30e20eb8bf87c3be3e7807825f22e/circuit/Gerber |
 | easyeda-picow-copter | easyeda-legacy | easyeda | 6.5.23 | MIT | https://github.com/anish-natekar/PicoW_Copter/tree/61f158cb834de13f8db9d29ea3db3497b5c901f3/Hardware/PCB_Gerber_PicoW_Copter |
 | kicad-allpixel-mini | kicad | kicad | 4.0.4 | MIT | https://github.com/ManiacalLabs/AllPixel/tree/20bef16a42ae6cde7445153fe22a3c419e95f3a8/PCB/AllPixelMini/PCB/gerber |
+| kicad-aura-fpga | kicad | kicad | 10.0.1 | MIT | https://github.com/alexander-armitage/AURA-FPGA/tree/e04116702dcba45793ce8cb1eac29ebdd6aa4b24/FPGA_AURA/Production/FPGA_AURA_Gerber |
+| kicad-esp32-poe-l1 | kicad | kicad | 5.1.6 | Apache-2.0 | https://github.com/OLIMEX/ESP32-POE/tree/a48aefca610ede3c000a1c92d3aa2effb6c1650e/HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers |
+| kicad-exace | kicad | kicad | 9.0.1 | CC-BY-4.0 | https://github.com/cdg66/ExAce/tree/694921502d0de9ea7316f1224f8f6d523915ce15/Outputs/Fabrication/01-Gerber/Gerber |
+| kicad-g4-arena-v10 | kicad | kicad | 8.0.6 | CC-BY-4.0 | https://github.com/floesche/LED-Display_G4_Hardware_Arena/tree/9196385da2cc87389614be75cd3fce7fc34666b1/arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber |
+| kicad-omodri-ecatexbrd | kicad | kicad | 5.1.6 | BSD-3-Clause | https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/EcatExBrd/Gerber |
+| kicad-omodri-udriver3 | kicad | kicad | 8.0.7 | BSD-3-Clause | https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/udriver3/Fab/gerber |
+| kicad-pslab | kicad | kicad | 7.0.6 | Apache-2.0 | https://github.com/fossasia/pslab-hardware/tree/c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc/output/Gerber |
 | kicad-simplebus2-buzzer | kicad | kicad | 6.0.2 | CC0-1.0 | https://github.com/plusvic/simplebus2-intercom/tree/d3a0fd15acb94dc279f4a11ddfe211b590f1c61a/buzzer/pcb |
+| kicad-ssl-control | kicad | kicad | 8.0.7 | MIT | https://github.com/SSL-A-Team/electrical/tree/f366dbff76ff4fb5cfbae923f4c18fe846e4f497/robot/control/v3.0/control/jlcpcb/gerber |
+| kicad-tef668x | kicad | kicad | 8.0.4 | CERN-OHL-W-2.0 | https://github.com/FMDX-org/tef668x-headless-usb-tuner/tree/d2341573968ae8b2638f9ec46c055f3c74108e0e/Gerbers |
 | kicad-tv070wxm-hat | kicad | kicad | 9.0.9 | CC0-1.0 | https://github.com/ScandentLLC/tv070wxm-hat/tree/2299914500a9d1bdfc43bdbb44e0e76727f3ea3b/gerbers |
+| kicad-zupsc-carrier | kicad | kicad | 9.0.4 | BSD-3-Clause | https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/carrier/revA/fab |
+| kicad-zupsc-daughter | kicad | kicad | 9.0.9 | BSD-3-Clause | https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/daughter/rev2/fab |
+| kicad-zynq-som | kicad | kicad | 9.0.0 | CERN-OHL-S-2.0 | https://github.com/pinguz97/Zynq-SoM/tree/ad96951a225fbf9f263b555ef070a536b09ff710/manufacturing/fabrication/Gerbers |
+| kicad-zynqpcb | kicad | kicad | 5.0.1-rc2 | MIT | https://github.com/juliancoy/zynqPCB/tree/5cb7c703f831d22c567289728a168692498f59f9/output |
+| siemens-esp-moonlight | easyeda-legacy | siemens | PADS 9.5 | Apache-2.0 | https://github.com/espressif/esp-moonlight/tree/4359aa91b0053ab56cfa7ff80237491985b15b09/hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main%20Board |
 
 ## Version pairs
 

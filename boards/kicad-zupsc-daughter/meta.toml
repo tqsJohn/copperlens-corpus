@@ -1,0 +1,139 @@
+schema_version = 1
+id = "kicad-zupsc-daughter"
+title = "ZuPSC power supply controller daughter board, revision 2 (10-layer)"
+eda = "kicad"
+eda_version = "9.0.9"
+eda_version_source = "psc_daughter_brd-F_Cu - L1-sig.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,9.0.9-9.0.9~ubuntu22.04.1*%"
+category = "kicad"
+source_repo = "https://github.com/NSLS2/zupsc-hw"
+source_commit = "eda9cfab67a27a20f0156d58db4af569fee7d7d5"
+source_url = "https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/daughter/rev2/fab"
+license = "BSD-3-Clause"
+license_url = "https://github.com/NSLS2/zupsc-hw/blob/eda9cfab67a27a20f0156d58db4af569fee7d7d5/LICENSE"
+license_evidence = "LICENSE@eda9cfab67a27a20f0156d58db4af569fee7d7d5 (repository root) is the BSD 3-Clause license text; README.md has no other license terms and there is no other LICENSE file."
+attribution = "National Synchrotron Light Source II (zupsc-hw)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "6673a54ec59671e1d908c09c12967d509dde6b0be68f71152a0d349b874e315a"
+board_zip_sha256 = "54c210bf23fa251067946d2ffff034c4781a430e21f0c0b159220e131687ea34"
+notes = "Repacked from daughter/rev2/fab/: all files except psc_daughter_brd-User_Drawings.gbr (documentation layer). The Gerber job file still lists that file. The same directory also has psc_daughter_brd-rev2-fab.zip, an upstream package of the same files; it is not included."
+
+[[files]]
+member = "psc_daughter_brd-B_Cu - L10-sig.gbr"
+sha256 = "1c6a087b8cc2238ec6c813ea8c85c17a19b6d11ea6163634a7f0d5223cf8c982"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-B_Cu - L10-sig.gbr"
+upstream_sha256 = "1c6a087b8cc2238ec6c813ea8c85c17a19b6d11ea6163634a7f0d5223cf8c982"
+
+[[files]]
+member = "psc_daughter_brd-B_Mask.gbr"
+sha256 = "26f9962447232d5e17542ea6f7a70a9bfebf112d8fc138655926857c9dc1c3c1"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-B_Mask.gbr"
+upstream_sha256 = "26f9962447232d5e17542ea6f7a70a9bfebf112d8fc138655926857c9dc1c3c1"
+
+[[files]]
+member = "psc_daughter_brd-B_Paste.gbr"
+sha256 = "08ef9b28c96f9b0956448f1afda055f5ffaa266a1649a3b12aaf1e187bf50a5e"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-B_Paste.gbr"
+upstream_sha256 = "08ef9b28c96f9b0956448f1afda055f5ffaa266a1649a3b12aaf1e187bf50a5e"
+
+[[files]]
+member = "psc_daughter_brd-B_Silkscreen.gbr"
+sha256 = "d9fb27acd09a05fece5dbcb10d8046caa0a19cdbd6d833eea595bbebc29f5481"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-B_Silkscreen.gbr"
+upstream_sha256 = "d9fb27acd09a05fece5dbcb10d8046caa0a19cdbd6d833eea595bbebc29f5481"
+
+[[files]]
+member = "psc_daughter_brd-Edge_Cuts.gbr"
+sha256 = "971452951651075d7ae0621999a7d4aab21f7621f5bdfa9da6f0d14445d45abf"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-Edge_Cuts.gbr"
+upstream_sha256 = "971452951651075d7ae0621999a7d4aab21f7621f5bdfa9da6f0d14445d45abf"
+
+[[files]]
+member = "psc_daughter_brd-F_Cu - L1-sig.gbr"
+sha256 = "d6ab93cfa7a3a81817c2d94362f845c23022d0bd56920eb6bd55b50bb6176a81"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-F_Cu - L1-sig.gbr"
+upstream_sha256 = "d6ab93cfa7a3a81817c2d94362f845c23022d0bd56920eb6bd55b50bb6176a81"
+
+[[files]]
+member = "psc_daughter_brd-F_Mask.gbr"
+sha256 = "4d332bc463d66d3bf40784ce2a8c6fb0ffecb6991b5cfc2f95f8774862a0d5e4"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-F_Mask.gbr"
+upstream_sha256 = "4d332bc463d66d3bf40784ce2a8c6fb0ffecb6991b5cfc2f95f8774862a0d5e4"
+
+[[files]]
+member = "psc_daughter_brd-F_Paste.gbr"
+sha256 = "7ba4e2a60db5cf936f3c0aafc2f9da4e8bb2d56b953eeea8ec88fc85b0b7be35"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-F_Paste.gbr"
+upstream_sha256 = "7ba4e2a60db5cf936f3c0aafc2f9da4e8bb2d56b953eeea8ec88fc85b0b7be35"
+
+[[files]]
+member = "psc_daughter_brd-F_Silkscreen.gbr"
+sha256 = "066f5fd62e9c29c0f83772a1dba31b0eea79d217607d07f9137219bc94c0015c"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-F_Silkscreen.gbr"
+upstream_sha256 = "066f5fd62e9c29c0f83772a1dba31b0eea79d217607d07f9137219bc94c0015c"
+
+[[files]]
+member = "psc_daughter_brd-In1_Cu - L2-gnd.gbr"
+sha256 = "ee10c0aa6dd0061eb6126b606a45cf3e810db16bfda55c51f1a3a807e9d3e7c6"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In1_Cu - L2-gnd.gbr"
+upstream_sha256 = "ee10c0aa6dd0061eb6126b606a45cf3e810db16bfda55c51f1a3a807e9d3e7c6"
+
+[[files]]
+member = "psc_daughter_brd-In2_Cu - L3-sig.gbr"
+sha256 = "cc89f04a5b85b0c04c5aadca8ee7716788b2c3c0ac290eb0c4627d61abeb4c16"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In2_Cu - L3-sig.gbr"
+upstream_sha256 = "cc89f04a5b85b0c04c5aadca8ee7716788b2c3c0ac290eb0c4627d61abeb4c16"
+
+[[files]]
+member = "psc_daughter_brd-In3_Cu - L4-gnd.gbr"
+sha256 = "b64ce62f718d1948ebd6970185999b466059f7c3b76ee6bc4cbbc5d0d15c4999"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In3_Cu - L4-gnd.gbr"
+upstream_sha256 = "b64ce62f718d1948ebd6970185999b466059f7c3b76ee6bc4cbbc5d0d15c4999"
+
+[[files]]
+member = "psc_daughter_brd-In4_Cu - L5-pwr.gbr"
+sha256 = "fc2adf72b560fb32e7ee9e3894ba319276d8e0b88dab5842ee019a9eed1836ea"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In4_Cu - L5-pwr.gbr"
+upstream_sha256 = "fc2adf72b560fb32e7ee9e3894ba319276d8e0b88dab5842ee019a9eed1836ea"
+
+[[files]]
+member = "psc_daughter_brd-In5_Cu - L6-pwr.gbr"
+sha256 = "803fbacc09085ba586e76611e3c5cb24696fc71a027525b838bf9889673b6037"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In5_Cu - L6-pwr.gbr"
+upstream_sha256 = "803fbacc09085ba586e76611e3c5cb24696fc71a027525b838bf9889673b6037"
+
+[[files]]
+member = "psc_daughter_brd-In6_Cu - L7-gnd.gbr"
+sha256 = "ffda65db7fdc8eb81bd4950811fbb879f12d5ac527b254af5176e659210da728"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In6_Cu - L7-gnd.gbr"
+upstream_sha256 = "ffda65db7fdc8eb81bd4950811fbb879f12d5ac527b254af5176e659210da728"
+
+[[files]]
+member = "psc_daughter_brd-In7_Cu - L8-sig.gbr"
+sha256 = "16d4f806f142fe07549d0b21f02e113b58063f193b008a71684ce3a0ec789f80"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In7_Cu - L8-sig.gbr"
+upstream_sha256 = "16d4f806f142fe07549d0b21f02e113b58063f193b008a71684ce3a0ec789f80"
+
+[[files]]
+member = "psc_daughter_brd-In8_Cu - L9-gnd.gbr"
+sha256 = "eb0e0e5aab17b4222e4e34a4f9d4b4f28f408ad3c1366d13a3ad1eb9b990ef37"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-In8_Cu - L9-gnd.gbr"
+upstream_sha256 = "eb0e0e5aab17b4222e4e34a4f9d4b4f28f408ad3c1366d13a3ad1eb9b990ef37"
+
+[[files]]
+member = "psc_daughter_brd-NPTH.drl"
+sha256 = "b485a876437251530706e4b7d2fa610af2641b3710a9a4a28f7b46a0d5fe9855"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-NPTH.drl"
+upstream_sha256 = "b485a876437251530706e4b7d2fa610af2641b3710a9a4a28f7b46a0d5fe9855"
+
+[[files]]
+member = "psc_daughter_brd-PTH.drl"
+sha256 = "073e3c2101711dc46e3248d906dd31c93be34366f015fee37dc999c8a5274a00"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-PTH.drl"
+upstream_sha256 = "073e3c2101711dc46e3248d906dd31c93be34366f015fee37dc999c8a5274a00"
+
+[[files]]
+member = "psc_daughter_brd-job.gbrjob"
+sha256 = "705e8e9923067b8faf277abc4ec0a050640c1ea22f56403bc70d312e79101ea4"
+upstream_path = "daughter/rev2/fab/psc_daughter_brd-job.gbrjob"
+upstream_sha256 = "705e8e9923067b8faf277abc4ec0a050640c1ea22f56403bc70d312e79101ea4"

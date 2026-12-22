@@ -1,0 +1,175 @@
+schema_version = 1
+id = "allegro-beagley-ai"
+title = "BeagleY-AI single board computer, revision A (14-layer)"
+eda = "allegro"
+eda_version = "17.4-S035"
+eda_version_source = "01_L01_COMP.art: G04 File Origin:  Cadence Allegro 17.4-S035*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/beagleboard/beagley-ai"
+source_commit = "d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e"
+source_url = "https://github.com/beagleboard/beagley-ai/tree/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/design/BeagleY-AI_Rev%20A_Gerber_240426"
+license = "CC-BY-4.0"
+license_url = "https://github.com/beagleboard/beagley-ai/blob/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/LICENSE"
+license_evidence = "LICENSE@d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e (repository root) is the CC BY 4.0 text with the copyright lines of both companies; GitHub reports CC-BY-4.0; README.md has no other license terms."
+attribution = "Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeagleY-AI)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "b180f3c945e7ea74b447115181224af702134ecdcf602100c0a43985fbf90e1d"
+board_zip_sha256 = "142e45d5d3218427e4d4c4effb4e76ec417fc0efd4cfee0c90ee61bb3d8eb4de"
+notes = "Repacked from design/BeagleY-AI_Rev A_Gerber_240426/: only fabrication Gerber/Excellon layers are kept. Excluded: FAB.art (fabrication drawing), the Allegro parameter and tool lists, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board. There is no separate outline file; the board outline is drawn on every artwork layer."
+
+[[files]]
+member = "01_L01_COMP.art"
+sha256 = "71f0ed6da48340d3789b0d4454339ea0f7cd34fb6d681ad76b2ec4d0187b85e8"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/01_L01_COMP.art"
+upstream_sha256 = "71f0ed6da48340d3789b0d4454339ea0f7cd34fb6d681ad76b2ec4d0187b85e8"
+
+[[files]]
+member = "02_L02_GND1.art"
+sha256 = "201865f16994423d5bbd8b8d4e54541cb106f84632606419778cb291c37952e5"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/02_L02_GND1.art"
+upstream_sha256 = "201865f16994423d5bbd8b8d4e54541cb106f84632606419778cb291c37952e5"
+
+[[files]]
+member = "03_L03_SIG1.art"
+sha256 = "6bf5c63b4c5c9476d5e337ea8377f65bfbd8c8523065ee5a3473718c6a26b92a"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/03_L03_SIG1.art"
+upstream_sha256 = "6bf5c63b4c5c9476d5e337ea8377f65bfbd8c8523065ee5a3473718c6a26b92a"
+
+[[files]]
+member = "04_L04_GND2.art"
+sha256 = "62dcb209a618c2b2ab61e79fc3f2c99f4a74f6bfa232e768b934c9147c1078ec"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/04_L04_GND2.art"
+upstream_sha256 = "62dcb209a618c2b2ab61e79fc3f2c99f4a74f6bfa232e768b934c9147c1078ec"
+
+[[files]]
+member = "05_L05_SIG2.art"
+sha256 = "0fb618234d4b48bbb3e703abe405dfdaf8fe92cd304c5fd1ce963465baa6f25b"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/05_L05_SIG2.art"
+upstream_sha256 = "0fb618234d4b48bbb3e703abe405dfdaf8fe92cd304c5fd1ce963465baa6f25b"
+
+[[files]]
+member = "06_L06_PWR1.art"
+sha256 = "224745c6eff9e7d40fd33145a14bbcdd0d37951d0f438b7d629a747982787b09"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/06_L06_PWR1.art"
+upstream_sha256 = "224745c6eff9e7d40fd33145a14bbcdd0d37951d0f438b7d629a747982787b09"
+
+[[files]]
+member = "07_L07_PWR2.art"
+sha256 = "c81893eb126a1131ebaf32cf83596b53a3ff0c58de7377e0f5525cfeae3cf6a3"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/07_L07_PWR2.art"
+upstream_sha256 = "c81893eb126a1131ebaf32cf83596b53a3ff0c58de7377e0f5525cfeae3cf6a3"
+
+[[files]]
+member = "08_L08_PWR3.art"
+sha256 = "046ea9531f9a2857d9ee6389b98da10c528c08b67133074251545c22001bd448"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/08_L08_PWR3.art"
+upstream_sha256 = "046ea9531f9a2857d9ee6389b98da10c528c08b67133074251545c22001bd448"
+
+[[files]]
+member = "09_L09_GND.art"
+sha256 = "cd4522c6f057fdb1ab28013968053fd936efc692b8804f9dbad2bb01b1e30fd3"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/09_L09_GND.art"
+upstream_sha256 = "cd4522c6f057fdb1ab28013968053fd936efc692b8804f9dbad2bb01b1e30fd3"
+
+[[files]]
+member = "10_L10_SIG3.art"
+sha256 = "725765b466f73c20fa9be49c3e83c0c2286989169cd6ac65915d9a7451eac6e7"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/10_L10_SIG3.art"
+upstream_sha256 = "725765b466f73c20fa9be49c3e83c0c2286989169cd6ac65915d9a7451eac6e7"
+
+[[files]]
+member = "11_L11_GND3.art"
+sha256 = "994fc6fd0523b70d2c29bf43b37f60df81158fde474657a8fde5c5590670c9c4"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/11_L11_GND3.art"
+upstream_sha256 = "994fc6fd0523b70d2c29bf43b37f60df81158fde474657a8fde5c5590670c9c4"
+
+[[files]]
+member = "12_L12_SIG4.art"
+sha256 = "8682d8ce22c0293ee19bb3dff44ff41329551f7130c46b6f2e9e54f7d20dd86e"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/12_L12_SIG4.art"
+upstream_sha256 = "8682d8ce22c0293ee19bb3dff44ff41329551f7130c46b6f2e9e54f7d20dd86e"
+
+[[files]]
+member = "13_L13_GND4.art"
+sha256 = "8d93e4585844a51e252b064af052fe59342f5aa3baee238cdf5b539fdc6e465a"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/13_L13_GND4.art"
+upstream_sha256 = "8d93e4585844a51e252b064af052fe59342f5aa3baee238cdf5b539fdc6e465a"
+
+[[files]]
+member = "14_L14_SOLD.art"
+sha256 = "cf2b68e5b6b526118eb230bc75f540a89a747b2c1fd74b5371464de31158d019"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/14_L14_SOLD.art"
+upstream_sha256 = "cf2b68e5b6b526118eb230bc75f540a89a747b2c1fd74b5371464de31158d019"
+
+[[files]]
+member = "BMSK.art"
+sha256 = "3e8a95d3c8934082e59a2fdac158e0ce3af652612e073cb1cb9608293a9f33d4"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BMSK.art"
+upstream_sha256 = "3e8a95d3c8934082e59a2fdac158e0ce3af652612e073cb1cb9608293a9f33d4"
+
+[[files]]
+member = "BPST.art"
+sha256 = "803bebcc4993602c2333f921675304a3a059113b426b8be0ac671805c466333b"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BPST.art"
+upstream_sha256 = "803bebcc4993602c2333f921675304a3a059113b426b8be0ac671805c466333b"
+
+[[files]]
+member = "BSLK.art"
+sha256 = "06ce49a60e0bb4ef900be98f99b49a523f598d06689f5bb72ee899bb3e39949b"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BSLK.art"
+upstream_sha256 = "06ce49a60e0bb4ef900be98f99b49a523f598d06689f5bb72ee899bb3e39949b"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-1-14.drl"
+sha256 = "9ae3235d3fe38cdfcb5bc6bf6a7f55b1f409556d97e93c2548c70b94b8a3f502"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-1-14.drl"
+upstream_sha256 = "9ae3235d3fe38cdfcb5bc6bf6a7f55b1f409556d97e93c2548c70b94b8a3f502"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-1-2.drl"
+sha256 = "6ed9b8892e65cfe388aadf9e410c93603b47acc6fe2058e5057cd5264f5db42b"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-1-2.drl"
+upstream_sha256 = "6ed9b8892e65cfe388aadf9e410c93603b47acc6fe2058e5057cd5264f5db42b"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-1-3.drl"
+sha256 = "29835998dec5d63e79d3dcb5d3e75689501ebc314f99bf3c50e2bc950ecc75ed"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-1-3.drl"
+upstream_sha256 = "29835998dec5d63e79d3dcb5d3e75689501ebc314f99bf3c50e2bc950ecc75ed"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-12-14.drl"
+sha256 = "a36de811d3342d83a1b35bf81472905b5ada12c8386aedc14188d29e310fe9e7"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-12-14.drl"
+upstream_sha256 = "a36de811d3342d83a1b35bf81472905b5ada12c8386aedc14188d29e310fe9e7"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-13-14.drl"
+sha256 = "1b822092d62c446554966b7b98bdd68e1a4fa625e4b395ba4fb6b505e8c0a245"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-13-14.drl"
+upstream_sha256 = "1b822092d62c446554966b7b98bdd68e1a4fa625e4b395ba4fb6b505e8c0a245"
+
+[[files]]
+member = "BeagleY-AI_PCB_Rev A_240426-3-12.drl"
+sha256 = "f533fd21afd041e2f6298791bf541a76ec8c9732c2016cb31e385e1babf2f360"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/BeagleY-AI_PCB_Rev A_240426-3-12.drl"
+upstream_sha256 = "f533fd21afd041e2f6298791bf541a76ec8c9732c2016cb31e385e1babf2f360"
+
+[[files]]
+member = "TMSK.art"
+sha256 = "5ca961b7c05a055a850b85ebe6a98a5731a4c9cf617ed87700fd659b19bc8023"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/TMSK.art"
+upstream_sha256 = "5ca961b7c05a055a850b85ebe6a98a5731a4c9cf617ed87700fd659b19bc8023"
+
+[[files]]
+member = "TPST.art"
+sha256 = "b1536be6d1aceab87e55e80b93ececf2bfee7c1e4e5cd334124dccefec462126"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/TPST.art"
+upstream_sha256 = "b1536be6d1aceab87e55e80b93ececf2bfee7c1e4e5cd334124dccefec462126"
+
+[[files]]
+member = "TSLK.art"
+sha256 = "1dc7a718391cb5d2cf6a9450eb931ef8d750919a20ce34d93b3c2c63b854622a"
+upstream_path = "design/BeagleY-AI_Rev A_Gerber_240426/TSLK.art"
+upstream_sha256 = "1dc7a718391cb5d2cf6a9450eb931ef8d750919a20ce34d93b3c2c63b854622a"

@@ -1,0 +1,121 @@
+schema_version = 1
+id = "kicad-exace"
+title = "ExAce FPGA expansion card for the Framework laptop (8-layer)"
+eda = "kicad"
+eda_version = "9.0.1"
+eda_version_source = "Expansion_Card_Retrofit-F_Cu.gtl: %TF.GenerationSoftware,KiCad,Pcbnew,9.0.1*%"
+category = "kicad"
+source_repo = "https://github.com/cdg66/ExAce"
+source_commit = "694921502d0de9ea7316f1224f8f6d523915ce15"
+source_url = "https://github.com/cdg66/ExAce/tree/694921502d0de9ea7316f1224f8f6d523915ce15/Outputs/Fabrication/01-Gerber/Gerber"
+license = "CC-BY-4.0"
+license_url = "https://github.com/cdg66/ExAce/blob/694921502d0de9ea7316f1224f8f6d523915ce15/LICENSE"
+license_evidence = "LICENSE@694921502d0de9ea7316f1224f8f6d523915ce15 (repository root) is the CC BY 4.0 text; README.md states CC BY 4.0 for the work and names FrameworkComputer/ExpansionCards (CC BY 4.0) as the source it builds upon."
+attribution = "cdg66 (ExAce)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "e84720541a289c45c7318543fbdf6d4d928a1c1efc9ddbdab4d75d4ec56006bd"
+board_zip_sha256 = "66d4f9c9749523694b402ba1ae697f8de990ba1bb618e499387eaeddd5b65257"
+notes = "Repacked from Outputs/Fabrication/01-Gerber/Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: fabrication (assembly) layers, user comments and user drawings. The Gerber job file still lists these files. Outputs/Fabrication/04_Gerber/ holds an older export dated 2025-05-16; the newer export of 2025-06-03 is used here."
+
+[[files]]
+member = "Expansion_Card_Retrofit-B_Cu.gbl"
+sha256 = "05bacf08786f0e378501c9ec73d84bc131e66d36845ac76da5c37dda00a6b08c"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-B_Cu.gbl"
+upstream_sha256 = "05bacf08786f0e378501c9ec73d84bc131e66d36845ac76da5c37dda00a6b08c"
+
+[[files]]
+member = "Expansion_Card_Retrofit-B_Mask.gbs"
+sha256 = "4e8c70992ab0e3f71dc3a2252549022764bec2e1c4e053a404a934bd6d34ea2c"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-B_Mask.gbs"
+upstream_sha256 = "4e8c70992ab0e3f71dc3a2252549022764bec2e1c4e053a404a934bd6d34ea2c"
+
+[[files]]
+member = "Expansion_Card_Retrofit-B_Paste.gbp"
+sha256 = "b10e5254679e0c5b59d8db09826a9f3ff5da2e1a2471ee4120468255842702e9"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-B_Paste.gbp"
+upstream_sha256 = "b10e5254679e0c5b59d8db09826a9f3ff5da2e1a2471ee4120468255842702e9"
+
+[[files]]
+member = "Expansion_Card_Retrofit-B_Silkscreen.gbo"
+sha256 = "6c09a807363147467a41713ef30405510c5e3698c7505a58a8de09a524cd3cf8"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-B_Silkscreen.gbo"
+upstream_sha256 = "6c09a807363147467a41713ef30405510c5e3698c7505a58a8de09a524cd3cf8"
+
+[[files]]
+member = "Expansion_Card_Retrofit-Edge_Cuts.gm1"
+sha256 = "735560bae1eb0a448f98ceb8d73eeb16fe97eb8d3a9db3f737df56ddbcf14dff"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-Edge_Cuts.gm1"
+upstream_sha256 = "735560bae1eb0a448f98ceb8d73eeb16fe97eb8d3a9db3f737df56ddbcf14dff"
+
+[[files]]
+member = "Expansion_Card_Retrofit-F_Cu.gtl"
+sha256 = "14b3a919cc5a9437656d71f555c72a15359a26bfac8db0e6a4a80b3286103c13"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-F_Cu.gtl"
+upstream_sha256 = "14b3a919cc5a9437656d71f555c72a15359a26bfac8db0e6a4a80b3286103c13"
+
+[[files]]
+member = "Expansion_Card_Retrofit-F_Mask.gts"
+sha256 = "297c24c1fb155f593e2b5284abc93508e6bbfc2a9ace23a6ae3073f4abe84fa4"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-F_Mask.gts"
+upstream_sha256 = "297c24c1fb155f593e2b5284abc93508e6bbfc2a9ace23a6ae3073f4abe84fa4"
+
+[[files]]
+member = "Expansion_Card_Retrofit-F_Paste.gtp"
+sha256 = "b379ce81169c60b38942feecfaaf9563d7e7f198b596a6262af3e27db00a8a8a"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-F_Paste.gtp"
+upstream_sha256 = "b379ce81169c60b38942feecfaaf9563d7e7f198b596a6262af3e27db00a8a8a"
+
+[[files]]
+member = "Expansion_Card_Retrofit-F_Silkscreen.gto"
+sha256 = "d997be38a5cfb14e201ea444d32e794858b0e5cc723f8259ddfca0f86eea6483"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-F_Silkscreen.gto"
+upstream_sha256 = "d997be38a5cfb14e201ea444d32e794858b0e5cc723f8259ddfca0f86eea6483"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In1_Cu(GND).g1"
+sha256 = "4a29657c7e8113e0206ce68217bdf9bea32bd984da5642e32511880cab46cd47"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In1_Cu(GND).g1"
+upstream_sha256 = "4a29657c7e8113e0206ce68217bdf9bea32bd984da5642e32511880cab46cd47"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In2_Cu.g2"
+sha256 = "9c2b1386d45db387323b03c7cbbc146c63ff2976f2d6c2792b200cba5834dad6"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In2_Cu.g2"
+upstream_sha256 = "9c2b1386d45db387323b03c7cbbc146c63ff2976f2d6c2792b200cba5834dad6"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In3_Cu(GND).g3"
+sha256 = "5ce1e1db9bc14bace8241b62ace1134e18598e663137fbb7e1aa32d93584adab"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In3_Cu(GND).g3"
+upstream_sha256 = "5ce1e1db9bc14bace8241b62ace1134e18598e663137fbb7e1aa32d93584adab"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In4_Cu(1V1).g4"
+sha256 = "5e85c0074260340cf38640918ee18cb8af0d53ff76742e19cd12790f9ecfbb6c"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In4_Cu(1V1).g4"
+upstream_sha256 = "5e85c0074260340cf38640918ee18cb8af0d53ff76742e19cd12790f9ecfbb6c"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In5_Cu(2V5).g5"
+sha256 = "2d6cbe87d197c0f489bad9be1a9082fae3639b0ea572b39ed1bf7bacfd0b98e4"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In5_Cu(2V5).g5"
+upstream_sha256 = "2d6cbe87d197c0f489bad9be1a9082fae3639b0ea572b39ed1bf7bacfd0b98e4"
+
+[[files]]
+member = "Expansion_Card_Retrofit-In6_Cu(GND).g6"
+sha256 = "e6a2e2e6698f32c4a9194f8ad1a5c9886f7347432171667b35e58b12ae5ab69f"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-In6_Cu(GND).g6"
+upstream_sha256 = "e6a2e2e6698f32c4a9194f8ad1a5c9886f7347432171667b35e58b12ae5ab69f"
+
+[[files]]
+member = "Expansion_Card_Retrofit-job.gbrjob"
+sha256 = "96d337770a3e84442ad640b8c8c36d62d3b7634dc7065f1becc33fe1093f1a6a"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit-job.gbrjob"
+upstream_sha256 = "96d337770a3e84442ad640b8c8c36d62d3b7634dc7065f1becc33fe1093f1a6a"
+
+[[files]]
+member = "Expansion_Card_Retrofit.drl"
+sha256 = "7853d1bd70a97c9365b0cb4ec1be98537d896589bada742ad89424668f3d0fb5"
+upstream_path = "Outputs/Fabrication/01-Gerber/Gerber/Expansion_Card_Retrofit.drl"
+upstream_sha256 = "7853d1bd70a97c9365b0cb4ec1be98537d896589bada742ad89424668f3d0fb5"

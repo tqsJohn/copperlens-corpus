@@ -1,0 +1,34 @@
+schema_version = 2
+board = "allegro-beaglev-fire"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 12
+source = "12 artwork files with a `G04 Layer: ETCH/...` header (BOTTOM.art .. TOP.art, sorted by name); the through-hole drill file spans layers 1-12, header `layers TOP and BOTTOM`"
+
+[[facts]]
+name = "total_hits"
+expect = 1960
+source = "drilled holes: BeagleV-FIRE_REV-A_230911-1-12.drl; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree; equal to the header Quantity sum 1960; 1765 coordinate lines plus 195 holes from repeat codes (R<n>)"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 20
+source = "20 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 86360000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in OUTLINE.art (BOARD GEOMETRY/OUTLINE film; it also holds two dimensions), one-off RS-274X script; gerbonara 1.5.0 on MASK_TOP.art agrees within 1 um; the dimensions drawn on OUTLINE.art read 86.36MM and 54.61MM"
+
+[[facts]]
+name = "outline_height"
+expect = 54610000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in OUTLINE.art (BOARD GEOMETRY/OUTLINE film; it also holds two dimensions), one-off RS-274X script; gerbonara 1.5.0 on MASK_TOP.art agrees within 1 um; the dimensions drawn on OUTLINE.art read 86.36MM and 54.61MM"

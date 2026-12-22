@@ -1,0 +1,8 @@
+Modular LED Display G4 arena board 12-12 v10 for Teensy (6-layer)
+
+Upstream: https://github.com/floesche/LED-Display_G4_Hardware_Arena at commit 9196385da2cc87389614be75cd3fce7fc34666b1
+Source: https://github.com/floesche/LED-Display_G4_Hardware_Arena/tree/9196385da2cc87389614be75cd3fce7fc34666b1/arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber
+Attribution: Modular LED Display G4 Arena project (floesche/LED-Display_G4_Hardware_Arena)
+License: CC-BY-4.0 (https://github.com/floesche/LED-Display_G4_Hardware_Arena/blob/9196385da2cc87389614be75cd3fce7fc34666b1/LICENSE); the full license text is in LICENSE.
+
+Modifications: Unmodified. board.zip is the unmodified upstream archive.

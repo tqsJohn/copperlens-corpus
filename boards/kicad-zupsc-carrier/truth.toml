@@ -1,0 +1,39 @@
+schema_version = 2
+board = "kicad-zupsc-carrier"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 10
+source = "X2 TF.FileFunction Copper,L1..L10 in 10 files; psc_carrier_brd-job.gbrjob GeneralSpecs.LayerNumber = 10"
+
+[[facts]]
+name = "total_hits"
+expect = 1444
+source = "drilled holes: psc_carrier_brd-NPTH.drl 19 + psc_carrier_brd-PTH.drl 1425; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 20
+source = "20 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "job_layer_number"
+expect = 10
+source = "psc_carrier_brd-job.gbrjob GeneralSpecs.LayerNumber; equals the number of X2 copper files"
+
+[[facts]]
+name = "outline_width"
+expect = 241300000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in psc_carrier_brd-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 241.35 x 255.05 incl. line width"
+
+[[facts]]
+name = "outline_height"
+expect = 255000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in psc_carrier_brd-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 241.35 x 255.05 incl. line width"

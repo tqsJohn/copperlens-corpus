@@ -1,0 +1,34 @@
+schema_version = 2
+board = "allegro-beaglev-ahead"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 10
+source = "10 artwork files with a `G04 Layer: ETCH/...` header (art01.art .. art10.art, sorted by name); the through-hole drill file spans layers 1-10, header `layers TOP and BOTTOM`"
+
+[[facts]]
+name = "total_hits"
+expect = 7830
+source = "drilled holes: BEAGLEV-AHEAD V11_no_logo-1-10.drl 445 + BEAGLEV-AHEAD V11_no_logo-1-2.drl 475 + BEAGLEV-AHEAD V11_no_logo-1-3.drl 536 + BEAGLEV-AHEAD V11_no_logo-1-4.drl 46 + BEAGLEV-AHEAD V11_no_logo-1-5.drl 2218 + BEAGLEV-AHEAD V11_no_logo-2-3.drl 40 + BEAGLEV-AHEAD V11_no_logo-2-4.drl 201 + BEAGLEV-AHEAD V11_no_logo-2-5.drl 111 + BEAGLEV-AHEAD V11_no_logo-3-5.drl 165 + BEAGLEV-AHEAD V11_no_logo-4-5.drl 54 + BEAGLEV-AHEAD V11_no_logo-5-6.drl 1561 + BEAGLEV-AHEAD V11_no_logo-6-10.drl 1055 + BEAGLEV-AHEAD V11_no_logo-6-7.drl 147 + BEAGLEV-AHEAD V11_no_logo-6-8.drl 121 + BEAGLEV-AHEAD V11_no_logo-7-10.drl 104 + BEAGLEV-AHEAD V11_no_logo-7-8.drl 12 + BEAGLEV-AHEAD V11_no_logo-7-9.drl 6 + BEAGLEV-AHEAD V11_no_logo-8-10.drl 151 + BEAGLEV-AHEAD V11_no_logo-8-9.drl 16 + BEAGLEV-AHEAD V11_no_logo-9-10.drl 366; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree; equal to the header Quantity sum 7830; 7559 coordinate lines plus 271 holes from repeat codes (R<n>); 20 drill spans between the layers 1 to 10; 25 positions occur in two spans and count twice"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 37
+source = "37 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 96520000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in OUTLINE.art (BOARD GEOMETRY/OUTLINE film; it also holds two dimensions), one-off RS-274X script; gerbonara 1.5.0 on soldtop.art agrees within 1 um; the dimensions drawn on OUTLINE.art read 96.52MM and 60.7MM"
+
+[[facts]]
+name = "outline_height"
+expect = 60706000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in OUTLINE.art (BOARD GEOMETRY/OUTLINE film; it also holds two dimensions), one-off RS-274X script; gerbonara 1.5.0 on soldtop.art agrees within 1 um; the dimensions drawn on OUTLINE.art read 96.52MM and 60.7MM"

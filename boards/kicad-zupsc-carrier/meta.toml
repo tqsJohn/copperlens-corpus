@@ -1,0 +1,139 @@
+schema_version = 1
+id = "kicad-zupsc-carrier"
+title = "ZuPSC power supply controller carrier board, revision A (10-layer)"
+eda = "kicad"
+eda_version = "9.0.4"
+eda_version_source = "psc_carrier_brd-B_Cu.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,9.0.4-9.0.4-0~ubuntu22.04.1*%"
+category = "kicad"
+source_repo = "https://github.com/NSLS2/zupsc-hw"
+source_commit = "eda9cfab67a27a20f0156d58db4af569fee7d7d5"
+source_url = "https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/carrier/revA/fab"
+license = "BSD-3-Clause"
+license_url = "https://github.com/NSLS2/zupsc-hw/blob/eda9cfab67a27a20f0156d58db4af569fee7d7d5/LICENSE"
+license_evidence = "LICENSE@eda9cfab67a27a20f0156d58db4af569fee7d7d5 (repository root) is the BSD 3-Clause license text; GitHub reports BSD-3-Clause; README.md has no other license terms and there is no other LICENSE file."
+attribution = "National Synchrotron Light Source II (zupsc-hw)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "afb13ac19642b02e51d5727c66798f80444bd3d254a4a689e00ce6a595ed6b9f"
+board_zip_sha256 = "2f8e79d45569207ee55bf8166da33a3b73a62009998c763634f550ad0cd1be88"
+notes = "Repacked from carrier/revA/fab/: all files except psc_carrier_brd-F_Fab.gbr (assembly drawing). The Gerber job file still lists that file."
+
+[[files]]
+member = "psc_carrier_brd-B_Cu.gbr"
+sha256 = "4d4c6bfcdf56e1d94fcfc3012115a0d53d4d9473affd77ed47964d4e930cb6c8"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-B_Cu.gbr"
+upstream_sha256 = "4d4c6bfcdf56e1d94fcfc3012115a0d53d4d9473affd77ed47964d4e930cb6c8"
+
+[[files]]
+member = "psc_carrier_brd-B_Mask.gbr"
+sha256 = "d93f6f1fecf45c4dfb1847a717abe1e475a8d4845016aefb58d0f87be6bb40c8"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-B_Mask.gbr"
+upstream_sha256 = "d93f6f1fecf45c4dfb1847a717abe1e475a8d4845016aefb58d0f87be6bb40c8"
+
+[[files]]
+member = "psc_carrier_brd-B_Paste.gbr"
+sha256 = "92d7b1f2379006868186b6daef862bef37ead00d37a51f9a425bbcdc6fd598dd"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-B_Paste.gbr"
+upstream_sha256 = "92d7b1f2379006868186b6daef862bef37ead00d37a51f9a425bbcdc6fd598dd"
+
+[[files]]
+member = "psc_carrier_brd-B_Silkscreen.gbr"
+sha256 = "d0d6c8c370e01dcd3cb2422f5565570f0934c2180b966552bdad78bc0977a73e"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-B_Silkscreen.gbr"
+upstream_sha256 = "d0d6c8c370e01dcd3cb2422f5565570f0934c2180b966552bdad78bc0977a73e"
+
+[[files]]
+member = "psc_carrier_brd-Edge_Cuts.gbr"
+sha256 = "76d2168605d30272f10e62e59968fdfed5ccb9ea19d4f86e2757d0b1b388a755"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-Edge_Cuts.gbr"
+upstream_sha256 = "76d2168605d30272f10e62e59968fdfed5ccb9ea19d4f86e2757d0b1b388a755"
+
+[[files]]
+member = "psc_carrier_brd-F_Cu.gbr"
+sha256 = "96c7f267e7ca81291151795c5b898ab7d91da7f32c62a57f0ea0b9f2c24fd405"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-F_Cu.gbr"
+upstream_sha256 = "96c7f267e7ca81291151795c5b898ab7d91da7f32c62a57f0ea0b9f2c24fd405"
+
+[[files]]
+member = "psc_carrier_brd-F_Mask.gbr"
+sha256 = "48dc0c16768b514494cb385bd6cca1e56057ea866f2b1ea66f707fd102e6c26b"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-F_Mask.gbr"
+upstream_sha256 = "48dc0c16768b514494cb385bd6cca1e56057ea866f2b1ea66f707fd102e6c26b"
+
+[[files]]
+member = "psc_carrier_brd-F_Paste.gbr"
+sha256 = "b7c7bdeaba6404797990d52871debc0dcafbdd6ed197ad9b434d879c19a275f2"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-F_Paste.gbr"
+upstream_sha256 = "b7c7bdeaba6404797990d52871debc0dcafbdd6ed197ad9b434d879c19a275f2"
+
+[[files]]
+member = "psc_carrier_brd-F_Silkscreen.gbr"
+sha256 = "0f5eb83118165e7764146132efd98de2d246d923cd1f27f1337172f80c95bbc4"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-F_Silkscreen.gbr"
+upstream_sha256 = "0f5eb83118165e7764146132efd98de2d246d923cd1f27f1337172f80c95bbc4"
+
+[[files]]
+member = "psc_carrier_brd-In1_Cu - GND.gbr"
+sha256 = "03e0246427aeaf94997126705b8a4c991115ace7875c33765325ae833ca4e007"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In1_Cu - GND.gbr"
+upstream_sha256 = "03e0246427aeaf94997126705b8a4c991115ace7875c33765325ae833ca4e007"
+
+[[files]]
+member = "psc_carrier_brd-In2_Cu - Signal.gbr"
+sha256 = "d62471bfea385e2a5353099622f67e935496bd303c21ef55fd934b1cdc875355"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In2_Cu - Signal.gbr"
+upstream_sha256 = "d62471bfea385e2a5353099622f67e935496bd303c21ef55fd934b1cdc875355"
+
+[[files]]
+member = "psc_carrier_brd-In3_Cu - GND.gbr"
+sha256 = "ef10c1e21ea5940ddf4150426476506b37ddcff0c0767b5a50ca6ab5e4390cfb"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In3_Cu - GND.gbr"
+upstream_sha256 = "ef10c1e21ea5940ddf4150426476506b37ddcff0c0767b5a50ca6ab5e4390cfb"
+
+[[files]]
+member = "psc_carrier_brd-In4_Cu - PWR.gbr"
+sha256 = "86a5dfd6fb255f807376527141c6e503de430478fe98498e38decd0dd6268e55"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In4_Cu - PWR.gbr"
+upstream_sha256 = "86a5dfd6fb255f807376527141c6e503de430478fe98498e38decd0dd6268e55"
+
+[[files]]
+member = "psc_carrier_brd-In5_Cu -PWR.gbr"
+sha256 = "f93f2d3932cb72d46d36553e8dddc352f817aa37f427fb1ee08271ceef09d34c"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In5_Cu -PWR.gbr"
+upstream_sha256 = "f93f2d3932cb72d46d36553e8dddc352f817aa37f427fb1ee08271ceef09d34c"
+
+[[files]]
+member = "psc_carrier_brd-In6_Cu - GND.gbr"
+sha256 = "fa12c839f1d2b23d9838bd9089022d2212f6912aec51b411f21219f6f3798d83"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In6_Cu - GND.gbr"
+upstream_sha256 = "fa12c839f1d2b23d9838bd9089022d2212f6912aec51b411f21219f6f3798d83"
+
+[[files]]
+member = "psc_carrier_brd-In7_Cu - SIG.gbr"
+sha256 = "ee979aa8cf5c0429ab8b0d91a6d42314dd77acec179c57f0c27a68dc47b8e70b"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In7_Cu - SIG.gbr"
+upstream_sha256 = "ee979aa8cf5c0429ab8b0d91a6d42314dd77acec179c57f0c27a68dc47b8e70b"
+
+[[files]]
+member = "psc_carrier_brd-In8_Cu - GND.gbr"
+sha256 = "85b21cfe60f7b78dff3726266a6d751c6936635de5ab2a3a26f642ddc6a1177b"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-In8_Cu - GND.gbr"
+upstream_sha256 = "85b21cfe60f7b78dff3726266a6d751c6936635de5ab2a3a26f642ddc6a1177b"
+
+[[files]]
+member = "psc_carrier_brd-NPTH.drl"
+sha256 = "178a7578ce2175c3808c34c705df0773abfabbd763e02a9900ad2aec985a73bd"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-NPTH.drl"
+upstream_sha256 = "178a7578ce2175c3808c34c705df0773abfabbd763e02a9900ad2aec985a73bd"
+
+[[files]]
+member = "psc_carrier_brd-PTH.drl"
+sha256 = "ece096e7297cc45ca201c8caf2e108e2aa708380222c65f691a787df763cb780"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-PTH.drl"
+upstream_sha256 = "ece096e7297cc45ca201c8caf2e108e2aa708380222c65f691a787df763cb780"
+
+[[files]]
+member = "psc_carrier_brd-job.gbrjob"
+sha256 = "9ad72297623c9d98bb77ce10cf02952002c9b2aa1e4b2dd191b2b72a1a7a9775"
+upstream_path = "carrier/revA/fab/psc_carrier_brd-job.gbrjob"
+upstream_sha256 = "9ad72297623c9d98bb77ce10cf02952002c9b2aa1e4b2dd191b2b72a1a7a9775"

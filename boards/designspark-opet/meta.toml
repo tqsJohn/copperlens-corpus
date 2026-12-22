@@ -1,0 +1,97 @@
+schema_version = 1
+id = "designspark-opet"
+title = "OPET photovoltaic electrical tool, MPPT PCB (4-layer)"
+eda = "designspark"
+eda_version = "11.0 Build 5877"
+eda_version_source = "MPPT PCB - PCB design - Top Copper.gbr: G04 DesignSpark PCB Gerber Version 11.0 Build 5877*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/NatLabRockies/opet-hardware"
+source_commit = "7523b2b96a57109c2c694d3a35bebe4ede9908fb"
+source_url = "https://github.com/NatLabRockies/opet-hardware/tree/7523b2b96a57109c2c694d3a35bebe4ede9908fb/OPET_Manufacture_Files/OPET%20-%20Gerber"
+license = "CERN-OHL-P-2.0"
+license_url = "https://github.com/NatLabRockies/opet-hardware/blob/7523b2b96a57109c2c694d3a35bebe4ede9908fb/LICENSE"
+license_evidence = "LICENSE@7523b2b96a57109c2c694d3a35bebe4ede9908fb (repository root) is the CERN-OHL-P-2.0 text with the upstream copyright line; GitHub reports CERN-OHL-P-2.0; README.md has no other license terms."
+attribution = "Alliance for Sustainable Energy, LLC and Loughborough University (OPET)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "923e136462f49281a5d7b01d60ff3d33ce4a7162defbe0c30f2740f64466dc2c"
+board_zip_sha256 = "4e69b3ef2eb3cfff3290c71c58eb3f285bcfe4ffefdf978808d204bcb8746af2"
+notes = "Repacked from OPET_Manufacture_Files/OPET - Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: the plot report, the documentation layer and the drill ident drawing."
+
+[[files]]
+member = "MPPT PCB - PCB design - Board Outline.gbr"
+sha256 = "085b17e563ae9739f1f73ede5181f4fa95b2f2288ca535dd43b2721e131c7679"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Board Outline.gbr"
+upstream_sha256 = "085b17e563ae9739f1f73ede5181f4fa95b2f2288ca535dd43b2721e131c7679"
+
+[[files]]
+member = "MPPT PCB - PCB design - Bottom Copper (Paste).gbr"
+sha256 = "e3ee5786624b0f763c0c28fb73460ccc8910e22ce69814d854172b1dd3109bed"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Bottom Copper (Paste).gbr"
+upstream_sha256 = "e3ee5786624b0f763c0c28fb73460ccc8910e22ce69814d854172b1dd3109bed"
+
+[[files]]
+member = "MPPT PCB - PCB design - Bottom Copper (Resist).gbr"
+sha256 = "5d905d8447cb52a669b2ccf7fb5279a7e6762eb87781327822b2364963a9041b"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Bottom Copper (Resist).gbr"
+upstream_sha256 = "5d905d8447cb52a669b2ccf7fb5279a7e6762eb87781327822b2364963a9041b"
+
+[[files]]
+member = "MPPT PCB - PCB design - Bottom Copper.gbr"
+sha256 = "0733bb6816c43df6b060368cc2511ee195e622c0892c3d363bb62589d8c027e9"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Bottom Copper.gbr"
+upstream_sha256 = "0733bb6816c43df6b060368cc2511ee195e622c0892c3d363bb62589d8c027e9"
+
+[[files]]
+member = "MPPT PCB - PCB design - Bottom Silkscreen.gbr"
+sha256 = "e683e6241ce405218522e4f34da5e94373afcb89e388d952c1012db9eba7168b"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Bottom Silkscreen.gbr"
+upstream_sha256 = "e683e6241ce405218522e4f34da5e94373afcb89e388d952c1012db9eba7168b"
+
+[[files]]
+member = "MPPT PCB - PCB design - Drill Data - [Through Hole] (Unplated).drl"
+sha256 = "3cd5514e680f21d1a8e408b2005d0b6eaded530726d31893230e79d385120165"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Drill Data - [Through Hole] (Unplated).drl"
+upstream_sha256 = "3cd5514e680f21d1a8e408b2005d0b6eaded530726d31893230e79d385120165"
+
+[[files]]
+member = "MPPT PCB - PCB design - Drill Data - [Through Hole].drl"
+sha256 = "556a54cd1a1f554622ab95b15fd4729306a0cd0835d656ca27cd3f242a423aa1"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Drill Data - [Through Hole].drl"
+upstream_sha256 = "556a54cd1a1f554622ab95b15fd4729306a0cd0835d656ca27cd3f242a423aa1"
+
+[[files]]
+member = "MPPT PCB - PCB design - Inner 1 Top.gbr"
+sha256 = "36348b281b77bb4ca640388ddb1f56428f9e724c01607da5a350bfd985ab35d0"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Inner 1 Top.gbr"
+upstream_sha256 = "36348b281b77bb4ca640388ddb1f56428f9e724c01607da5a350bfd985ab35d0"
+
+[[files]]
+member = "MPPT PCB - PCB design - Inner 2 Bot.gbr"
+sha256 = "a09c94fc3d702315d9b936b7f1d57f45725a747f43e60f179dce2d3b50ee6f5e"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Inner 2 Bot.gbr"
+upstream_sha256 = "a09c94fc3d702315d9b936b7f1d57f45725a747f43e60f179dce2d3b50ee6f5e"
+
+[[files]]
+member = "MPPT PCB - PCB design - Top Copper (Paste).gbr"
+sha256 = "9a7c8551ed224906ada37eeefc9ece954bc7f878785b9ea6ae88626f3c681fe0"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Top Copper (Paste).gbr"
+upstream_sha256 = "9a7c8551ed224906ada37eeefc9ece954bc7f878785b9ea6ae88626f3c681fe0"
+
+[[files]]
+member = "MPPT PCB - PCB design - Top Copper (Resist).gbr"
+sha256 = "e1dbd65a7f019a3033dd54d5c0bfbb522c79d912b6c2cc0f3b62eff93afe1580"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Top Copper (Resist).gbr"
+upstream_sha256 = "e1dbd65a7f019a3033dd54d5c0bfbb522c79d912b6c2cc0f3b62eff93afe1580"
+
+[[files]]
+member = "MPPT PCB - PCB design - Top Copper.gbr"
+sha256 = "8ead6f30e8e2da6c045660828873661ddd53a6b70d112951748a1f3ef3f7ef30"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Top Copper.gbr"
+upstream_sha256 = "8ead6f30e8e2da6c045660828873661ddd53a6b70d112951748a1f3ef3f7ef30"
+
+[[files]]
+member = "MPPT PCB - PCB design - Top Silkscreen.gbr"
+sha256 = "d8696d5f84d68416d61ed0abc1c7461cf35ecb3cb2b3c455d2a7d51714442ee0"
+upstream_path = "OPET_Manufacture_Files/OPET - Gerber/MPPT PCB - PCB design - Top Silkscreen.gbr"
+upstream_sha256 = "d8696d5f84d68416d61ed0abc1c7461cf35ecb3cb2b3c455d2a7d51714442ee0"

@@ -1,0 +1,73 @@
+schema_version = 1
+id = "siemens-esp-moonlight"
+title = "ESP-Moonlight lamp main board V2.0 (2-layer, PADS)"
+eda = "siemens"
+eda_version = "PADS 9.5"
+eda_version_source = "01_top.pho: G04 PADS 9.5 Build Number: 522968 generated Gerber (RS-274-X) file*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/espressif/esp-moonlight"
+source_commit = "4359aa91b0053ab56cfa7ff80237491985b15b09"
+source_url = "https://github.com/espressif/esp-moonlight/tree/4359aa91b0053ab56cfa7ff80237491985b15b09/hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main%20Board"
+license = "Apache-2.0"
+license_url = "https://github.com/espressif/esp-moonlight/blob/4359aa91b0053ab56cfa7ff80237491985b15b09/LICENSE"
+license_evidence = "LICENSE@4359aa91b0053ab56cfa7ff80237491985b15b09 (repository root) is the Apache License 2.0 text; README.md has no other license terms and there is no upstream NOTICE file."
+attribution = "Espressif Systems (ESP-Moonlight)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "a43228f18c1bac25d044042c55ec8bd0accc4175960484b8853cc40987ff0a2d"
+board_zip_sha256 = "7fcff686a59e9f6ce4b8a747038e8d0b6e32820d5df79039c4e9b819ce42b43e"
+notes = "Repacked from hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/: only fabrication Gerber/Excellon layers are kept. Excluded: the drill drawing, the drill listing and the PADS reports. There is no separate outline file; the board outline is drawn on every artwork layer. The drill file has no M48 header."
+
+[[files]]
+member = "01_top.pho"
+sha256 = "794644ce7bfb2458393d6182bf4a6a56aa3027ac694bb4ed04f7f660a9592d1b"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/01_top.pho"
+upstream_sha256 = "794644ce7bfb2458393d6182bf4a6a56aa3027ac694bb4ed04f7f660a9592d1b"
+
+[[files]]
+member = "Bottom_pastemask.pho"
+sha256 = "a59ac2287cd1f045c3647a562c9097168ff3e3bf1070f53336467f12ecd22895"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Bottom_pastemask.pho"
+upstream_sha256 = "a59ac2287cd1f045c3647a562c9097168ff3e3bf1070f53336467f12ecd22895"
+
+[[files]]
+member = "Bottom_silkscreen.pho"
+sha256 = "8c90d9adb10e83fc0af5eca837e2793478ff083564e682970926bdc35231e9af"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Bottom_silkscreen.pho"
+upstream_sha256 = "8c90d9adb10e83fc0af5eca837e2793478ff083564e682970926bdc35231e9af"
+
+[[files]]
+member = "Bottom_soldermask.pho"
+sha256 = "ea2a458f5fd4ce4e71954bbc02fe59a57cb2a84b0ed6879ace5faafcb6748856"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Bottom_soldermask.pho"
+upstream_sha256 = "ea2a458f5fd4ce4e71954bbc02fe59a57cb2a84b0ed6879ace5faafcb6748856"
+
+[[files]]
+member = "Top_pastemask.pho"
+sha256 = "457d122cc5932dccd6cb750d72fbc26bc083742d869ca591afc8712f22c7e04c"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Top_pastemask.pho"
+upstream_sha256 = "457d122cc5932dccd6cb750d72fbc26bc083742d869ca591afc8712f22c7e04c"
+
+[[files]]
+member = "Top_silkscreen.pho"
+sha256 = "5e5663020aceb6ddf54d278adda4d59f197ee0f3867050ebf3a0fc5476e092ef"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Top_silkscreen.pho"
+upstream_sha256 = "5e5663020aceb6ddf54d278adda4d59f197ee0f3867050ebf3a0fc5476e092ef"
+
+[[files]]
+member = "Top_soldermask.pho"
+sha256 = "73f53889e9ddc7bc208ecc92a665956edfea0fabaf178fcecefbf31f03461997"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/Top_soldermask.pho"
+upstream_sha256 = "73f53889e9ddc7bc208ecc92a665956edfea0fabaf178fcecefbf31f03461997"
+
+[[files]]
+member = "bottom.pho"
+sha256 = "b2300d94515fce719c346eb3acfb1b3e574e9e772761124557d71d504fe8a6e2"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/bottom.pho"
+upstream_sha256 = "b2300d94515fce719c346eb3acfb1b3e574e9e772761124557d71d504fe8a6e2"
+
+[[files]]
+member = "ncdrill.drl"
+sha256 = "e78dfd36762a1a0455490f4721da6fd88bc7724bf8b39b6c699d8ac372e6f4d4"
+upstream_path = "hardware/ESP-Moonlight_V2.0_N_XX_20200421_V0.3/03_Gerber/Main Board/ncdrill.drl"
+upstream_sha256 = "e78dfd36762a1a0455490f4721da6fd88bc7724bf8b39b6c699d8ac372e6f4d4"

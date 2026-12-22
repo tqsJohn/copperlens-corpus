@@ -1,0 +1,127 @@
+schema_version = 1
+id = "kicad-zynq-som"
+title = "Zynq 7020 system on module (8-layer)"
+eda = "kicad"
+eda_version = "9.0.0"
+eda_version_source = "Zynq_SoM-L1 (Sig).gtl: G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.0-9.0.0-2~ubuntu24.10.1*"
+category = "kicad"
+source_repo = "https://github.com/pinguz97/Zynq-SoM"
+source_commit = "ad96951a225fbf9f263b555ef070a536b09ff710"
+source_url = "https://github.com/pinguz97/Zynq-SoM/tree/ad96951a225fbf9f263b555ef070a536b09ff710/manufacturing/fabrication/Gerbers"
+license = "CERN-OHL-S-2.0"
+license_url = "https://github.com/pinguz97/Zynq-SoM/blob/ad96951a225fbf9f263b555ef070a536b09ff710/LICENSE"
+license_evidence = "LICENSE@ad96951a225fbf9f263b555ef070a536b09ff710 (repository root) is the CERN-OHL-S-2.0 text; README.md has no other license terms."
+attribution = "pinguz97 (Zynq-SoM)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "e7cdeffe9165d5257a40880b55522c72abc778d200884c7df06d4171ef3c2ba7"
+board_zip_sha256 = "c07efa094b017760b3dea067b9274a2721e98d722ed5093ca75163803d73d054"
+notes = "Repacked from manufacturing/fabrication/Gerbers/: only fabrication Gerber/Excellon layers are kept. Excluded: Zynq_SoM-FAB.gbr (fabrication drawing) and the drill maps. The Gerber job file still lists Zynq_SoM-FAB.gbr."
+
+[[files]]
+member = "Zynq_SoM-B_Mask.gbs"
+sha256 = "d672263bc5e5e8206024be84ab00184ec468c1d1ac564b1ee024d24ff4e9bb0f"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-B_Mask.gbs"
+upstream_sha256 = "d672263bc5e5e8206024be84ab00184ec468c1d1ac564b1ee024d24ff4e9bb0f"
+
+[[files]]
+member = "Zynq_SoM-B_Paste.gbp"
+sha256 = "c01fd33e080feb6464119a7ab08e32d3f16e7a7f4cdcc9a8a6a3ea36e6d5d90a"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-B_Paste.gbp"
+upstream_sha256 = "c01fd33e080feb6464119a7ab08e32d3f16e7a7f4cdcc9a8a6a3ea36e6d5d90a"
+
+[[files]]
+member = "Zynq_SoM-B_Silkscreen.gbo"
+sha256 = "7b8f21f79059da149a4eed5a0764defe44fcacd14c8b234814aaade580dcfe2e"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-B_Silkscreen.gbo"
+upstream_sha256 = "7b8f21f79059da149a4eed5a0764defe44fcacd14c8b234814aaade580dcfe2e"
+
+[[files]]
+member = "Zynq_SoM-Edge_Cuts.gm1"
+sha256 = "f77d7cb6087865d6044674ef5df912dd1246d6ce8de1c84ee82aba92f7d05c68"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-Edge_Cuts.gm1"
+upstream_sha256 = "f77d7cb6087865d6044674ef5df912dd1246d6ce8de1c84ee82aba92f7d05c68"
+
+[[files]]
+member = "Zynq_SoM-F_Mask.gts"
+sha256 = "97b54d489708b2013ce64d61d0d5751d6b539f51e603a12bd67b8f8866e6dfcc"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-F_Mask.gts"
+upstream_sha256 = "97b54d489708b2013ce64d61d0d5751d6b539f51e603a12bd67b8f8866e6dfcc"
+
+[[files]]
+member = "Zynq_SoM-F_Paste.gtp"
+sha256 = "4a85aaf323eaeeeb8601220577fba1d2d3ec01a9eaa36ba676159cc19a745884"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-F_Paste.gtp"
+upstream_sha256 = "4a85aaf323eaeeeb8601220577fba1d2d3ec01a9eaa36ba676159cc19a745884"
+
+[[files]]
+member = "Zynq_SoM-F_Silkscreen.gto"
+sha256 = "bbe7b15ebe3518334d3970b6aa347c601a4a05525876c0d03f93e496c6dc771c"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-F_Silkscreen.gto"
+upstream_sha256 = "bbe7b15ebe3518334d3970b6aa347c601a4a05525876c0d03f93e496c6dc771c"
+
+[[files]]
+member = "Zynq_SoM-L1 (Sig).gtl"
+sha256 = "2ee25604f713b51ba146916027a70ae2142ce28366795197b129a3065cc6cb6f"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L1 (Sig).gtl"
+upstream_sha256 = "2ee25604f713b51ba146916027a70ae2142ce28366795197b129a3065cc6cb6f"
+
+[[files]]
+member = "Zynq_SoM-L2 (Gnd).g1"
+sha256 = "2ad88f713880d52a507db0a762b29cc4723d3ac843655bfb9afc132483860273"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L2 (Gnd).g1"
+upstream_sha256 = "2ad88f713880d52a507db0a762b29cc4723d3ac843655bfb9afc132483860273"
+
+[[files]]
+member = "Zynq_SoM-L3 (Pwr).g2"
+sha256 = "fa8065e75caad440edf550a4066da0fb09a4eb1210011fca58bd3755ef5baffa"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L3 (Pwr).g2"
+upstream_sha256 = "fa8065e75caad440edf550a4066da0fb09a4eb1210011fca58bd3755ef5baffa"
+
+[[files]]
+member = "Zynq_SoM-L4 (Sig+Pwr).g3"
+sha256 = "d012b5390059d0269d4406a13a332adb64fb89e2e662a6be648498d9b899cc26"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L4 (Sig+Pwr).g3"
+upstream_sha256 = "d012b5390059d0269d4406a13a332adb64fb89e2e662a6be648498d9b899cc26"
+
+[[files]]
+member = "Zynq_SoM-L5 (Gnd).g4"
+sha256 = "ac09b7be9706e2fe50916d9360a6426bfadfd0cfe07139a1777ac79da3c1385d"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L5 (Gnd).g4"
+upstream_sha256 = "ac09b7be9706e2fe50916d9360a6426bfadfd0cfe07139a1777ac79da3c1385d"
+
+[[files]]
+member = "Zynq_SoM-L6 (Sig+Pwr).g5"
+sha256 = "ac0f0278a2b43a736d3419a759bae7bc8e9b2c6e2fd968fa08be16e7dbe3ea8b"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L6 (Sig+Pwr).g5"
+upstream_sha256 = "ac0f0278a2b43a736d3419a759bae7bc8e9b2c6e2fd968fa08be16e7dbe3ea8b"
+
+[[files]]
+member = "Zynq_SoM-L7 (Gnd).g6"
+sha256 = "95b68824e3e22728b19223a6faba8b99e2676d6d3e596e6f6caf1b5dee2edff6"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L7 (Gnd).g6"
+upstream_sha256 = "95b68824e3e22728b19223a6faba8b99e2676d6d3e596e6f6caf1b5dee2edff6"
+
+[[files]]
+member = "Zynq_SoM-L8 (Sig).gbl"
+sha256 = "cb5f766f9e5cc7f32984d7ecdec97da6b3a3bff74dd2358f04cc40f4c9b6bf97"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-L8 (Sig).gbl"
+upstream_sha256 = "cb5f766f9e5cc7f32984d7ecdec97da6b3a3bff74dd2358f04cc40f4c9b6bf97"
+
+[[files]]
+member = "Zynq_SoM-NPTH.drl"
+sha256 = "5c22d46e35ea70224eb77d7cb417ae13652e52169abfea61d8ed9978ca0774fd"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-NPTH.drl"
+upstream_sha256 = "5c22d46e35ea70224eb77d7cb417ae13652e52169abfea61d8ed9978ca0774fd"
+
+[[files]]
+member = "Zynq_SoM-PTH.drl"
+sha256 = "4ee3b10a0ca4634e892b7ee29693388b5cfd5e573c4caf1298193a61c0b73089"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-PTH.drl"
+upstream_sha256 = "4ee3b10a0ca4634e892b7ee29693388b5cfd5e573c4caf1298193a61c0b73089"
+
+[[files]]
+member = "Zynq_SoM-job.gbrjob"
+sha256 = "ede12847d53f803cff0986bf50666cc2f29ba58ac78ce7b5c8d8cc3e0be180a9"
+upstream_path = "manufacturing/fabrication/Gerbers/Zynq_SoM-job.gbrjob"
+upstream_sha256 = "ede12847d53f803cff0986bf50666cc2f29ba58ac78ce7b5c8d8cc3e0be180a9"

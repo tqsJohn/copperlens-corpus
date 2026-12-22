@@ -1,0 +1,34 @@
+schema_version = 2
+board = "circuitmaker-helium-h2st"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 2
+source = "2 copper files by name (GTL, GBL); the files with a `G04 Layer_Physical_Order` comment are numbered 1..2"
+
+[[facts]]
+name = "total_hits"
+expect = 387
+source = "drilled holes: H2ST-Dev V1.0-RoundHoles.TXT 387 + H2ST-Dev V1.0-SlotHoles.TXT 0; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws); 5 routed slots (G00/M15/G01/M16) are not G85 slots and do not count"
+
+[[facts]]
+name = "file_count"
+expect = 10
+source = "10 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 85000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in H2ST-Dev V1.0.GKO (keep-out layer, the only layer with a board contour), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "outline_height"
+expect = 56000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in H2ST-Dev V1.0.GKO (keep-out layer, the only layer with a board contour), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"

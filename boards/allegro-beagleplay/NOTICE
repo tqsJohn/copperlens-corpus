@@ -1,0 +1,10 @@
+BeaglePlay single board computer (8-layer)
+
+Upstream: https://github.com/beagleboard/beagleplay at commit 7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea
+Source: https://github.com/beagleboard/beagleplay/tree/7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea/MFG/gerber_beagleplayv022_230215
+Attribution: Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeaglePlay)
+Upstream copyright notice: Copyright (c) 2023 Seeed Technology Co., Ltd; Copyright (c) 2023 BeagleBoard.org Foundation.
+License: CC-BY-4.0 (https://github.com/beagleboard/beagleplay/blob/7a59a98ae27dc4fd9e2bd8975ff90cdb44a366ea/LICENSE); the full license text is in LICENSE.
+
+Modifications: Unmodified. Every file in board.zip is byte-identical to the upstream file; only a subset of
+the upstream fabrication files was selected and repackaged (see meta.toml notes and [[files]]).

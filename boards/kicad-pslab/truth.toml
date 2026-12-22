@@ -1,0 +1,39 @@
+schema_version = 2
+board = "kicad-pslab"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 4
+source = "X2 TF.FileFunction Copper,L1..L4 in 4 files; PSLab-job.gbrjob GeneralSpecs.LayerNumber = 4"
+
+[[facts]]
+name = "total_hits"
+expect = 452
+source = "drilled holes: PSLab-NPTH.drl 4 + PSLab-PTH.drl 448; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 14
+source = "14 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "job_layer_number"
+expect = 4
+source = "PSLab-job.gbrjob GeneralSpecs.LayerNumber; equals the number of X2 copper files"
+
+[[facts]]
+name = "outline_width"
+expect = 99030000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in PSLab-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 99.13 x 53.41 incl. line width"
+
+[[facts]]
+name = "outline_height"
+expect = 53310000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in PSLab-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 99.13 x 53.41 incl. line width"

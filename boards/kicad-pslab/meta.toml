@@ -1,0 +1,103 @@
+schema_version = 1
+id = "kicad-pslab"
+title = "PSLab pocket science lab V6 (4-layer)"
+eda = "kicad"
+eda_version = "7.0.6"
+eda_version_source = "PSLab-L1_Front.gbr: G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,7.0.6-0*"
+category = "kicad"
+source_repo = "https://github.com/fossasia/pslab-hardware"
+source_commit = "c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc"
+source_url = "https://github.com/fossasia/pslab-hardware/tree/c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc/output/Gerber"
+license = "Apache-2.0"
+license_url = "https://github.com/fossasia/pslab-hardware/blob/c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc/LICENSE"
+license_evidence = "LICENSE@c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc (repository root) is the Apache License 2.0 text; README.md has no other license terms and there is no upstream NOTICE file."
+attribution = "FOSSASIA (pslab-hardware)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "0a2223752401727b99ea9b8d9b24e8b9b6c4c04a60cef85b6ff1c10e3ee67331"
+board_zip_sha256 = "3d1d716cc9d22d6d8c3282eaba32a916fa6991b251853196572b970955df7d7c"
+notes = "Repacked from output/Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: the drill maps."
+
+[[files]]
+member = "PSLab-B_Mask.gbr"
+sha256 = "39b6addd2eae3cd05850a062b3de167fd86a815bd21f4e4f2d572320b8b35a14"
+upstream_path = "output/Gerber/PSLab-B_Mask.gbr"
+upstream_sha256 = "39b6addd2eae3cd05850a062b3de167fd86a815bd21f4e4f2d572320b8b35a14"
+
+[[files]]
+member = "PSLab-B_Paste.gbr"
+sha256 = "3cd099d04f3dd7e2a2374bd9fd531091dbbb5eb3e91adbbbf1609b89aec613de"
+upstream_path = "output/Gerber/PSLab-B_Paste.gbr"
+upstream_sha256 = "3cd099d04f3dd7e2a2374bd9fd531091dbbb5eb3e91adbbbf1609b89aec613de"
+
+[[files]]
+member = "PSLab-B_Silkscreen.gbr"
+sha256 = "4b9c68c6461d43bfc494686dcacdbda4b57c23f443b61e1c79519040ca89a2e5"
+upstream_path = "output/Gerber/PSLab-B_Silkscreen.gbr"
+upstream_sha256 = "4b9c68c6461d43bfc494686dcacdbda4b57c23f443b61e1c79519040ca89a2e5"
+
+[[files]]
+member = "PSLab-Edge_Cuts.gbr"
+sha256 = "63e6e8ebe806d9083b37328281f1c3c00c66efb5d09097fec5bcff58af9e10cf"
+upstream_path = "output/Gerber/PSLab-Edge_Cuts.gbr"
+upstream_sha256 = "63e6e8ebe806d9083b37328281f1c3c00c66efb5d09097fec5bcff58af9e10cf"
+
+[[files]]
+member = "PSLab-F_Mask.gbr"
+sha256 = "ab9d9815be80565fb83d10a189544b0827177d4b9a4972f09e1e13c471931508"
+upstream_path = "output/Gerber/PSLab-F_Mask.gbr"
+upstream_sha256 = "ab9d9815be80565fb83d10a189544b0827177d4b9a4972f09e1e13c471931508"
+
+[[files]]
+member = "PSLab-F_Paste.gbr"
+sha256 = "56a981c8225bae0b3c994511774731c522d6a9a2309f32664323a3dc8c4e44a2"
+upstream_path = "output/Gerber/PSLab-F_Paste.gbr"
+upstream_sha256 = "56a981c8225bae0b3c994511774731c522d6a9a2309f32664323a3dc8c4e44a2"
+
+[[files]]
+member = "PSLab-F_Silkscreen.gbr"
+sha256 = "5f5d1d69505e28f54d0d8d3d00e20eda8b8584a4adda9c04dc02d0a91990e6f1"
+upstream_path = "output/Gerber/PSLab-F_Silkscreen.gbr"
+upstream_sha256 = "5f5d1d69505e28f54d0d8d3d00e20eda8b8584a4adda9c04dc02d0a91990e6f1"
+
+[[files]]
+member = "PSLab-L1_Front.gbr"
+sha256 = "5357ac807ddbd2b003bae5a0acdd4ed7daedc07da5eeacc9cc857a24e8cc2fe8"
+upstream_path = "output/Gerber/PSLab-L1_Front.gbr"
+upstream_sha256 = "5357ac807ddbd2b003bae5a0acdd4ed7daedc07da5eeacc9cc857a24e8cc2fe8"
+
+[[files]]
+member = "PSLab-L2_Ground.gbr"
+sha256 = "5fb0bc23fe59a741ae8b0af3c2930cf4bd97852b745159123c36c13ab9fc83e9"
+upstream_path = "output/Gerber/PSLab-L2_Ground.gbr"
+upstream_sha256 = "5fb0bc23fe59a741ae8b0af3c2930cf4bd97852b745159123c36c13ab9fc83e9"
+
+[[files]]
+member = "PSLab-L3_Power.gbr"
+sha256 = "e28097d469d5a64ae4fff677e5f0503863db24648d8808bd9b688ae55bca5498"
+upstream_path = "output/Gerber/PSLab-L3_Power.gbr"
+upstream_sha256 = "e28097d469d5a64ae4fff677e5f0503863db24648d8808bd9b688ae55bca5498"
+
+[[files]]
+member = "PSLab-L4_Signal.gbr"
+sha256 = "e13100e4f69f25f172f3535046f4e60179c2fc8980147b0ab0216d79b8f3992b"
+upstream_path = "output/Gerber/PSLab-L4_Signal.gbr"
+upstream_sha256 = "e13100e4f69f25f172f3535046f4e60179c2fc8980147b0ab0216d79b8f3992b"
+
+[[files]]
+member = "PSLab-NPTH.drl"
+sha256 = "9458e9ba86475cf0df29dbf85d032fc2185ed637b8c2c6a1b945f93ab3c7fb9b"
+upstream_path = "output/Gerber/PSLab-NPTH.drl"
+upstream_sha256 = "9458e9ba86475cf0df29dbf85d032fc2185ed637b8c2c6a1b945f93ab3c7fb9b"
+
+[[files]]
+member = "PSLab-PTH.drl"
+sha256 = "2ef16693282bbd721225afd0bb13de3c024b18aeec4ef5ad5e7b3b5480ab8709"
+upstream_path = "output/Gerber/PSLab-PTH.drl"
+upstream_sha256 = "2ef16693282bbd721225afd0bb13de3c024b18aeec4ef5ad5e7b3b5480ab8709"
+
+[[files]]
+member = "PSLab-job.gbrjob"
+sha256 = "4a7c05cb09866d0dc2b26e3ca8fdf2aedd6efd39357237df8023aa6a0c4d8459"
+upstream_path = "output/Gerber/PSLab-job.gbrjob"
+upstream_sha256 = "4a7c05cb09866d0dc2b26e3ca8fdf2aedd6efd39357237df8023aa6a0c4d8459"

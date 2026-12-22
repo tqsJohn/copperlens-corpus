@@ -1,0 +1,91 @@
+schema_version = 1
+id = "kicad-omodri-ecatexbrd"
+title = "Open motor driver initiative EtherCAT extension board (6-layer)"
+eda = "kicad"
+eda_version = "5.1.6"
+eda_version_source = "EcatExBrd-B_Cu.gbl: %TF.GenerationSoftware,KiCad,Pcbnew,(5.1.6)-1*%"
+category = "kicad"
+source_repo = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative"
+source_commit = "7c935402ec492b8c63faf8e48f80b26c8638fe5e"
+source_url = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/EcatExBrd/Gerber"
+license = "BSD-3-Clause"
+license_url = "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/blob/7c935402ec492b8c63faf8e48f80b26c8638fe5e/LICENSE"
+license_evidence = "LICENSE@7c935402ec492b8c63faf8e48f80b26c8638fe5e (repository root) is the BSD 3-Clause license text; README.md states that all the content of the repository is under the BSD-3 licence."
+attribution = "loco-3d (open-motor-driver-initiative)"
+retrieved = "2026-12-22"
+packaging = "upstream-zip"
+upstream_sha256 = "9b213fc5758b8b67470bce5b2e8178edf54514c81fa220d76646058ed1a61402"
+board_zip_sha256 = "9b213fc5758b8b67470bce5b2e8178edf54514c81fa220d76646058ed1a61402"
+notes = "board.zip is the unchanged upstream archive hardware/EcatExBrd/Gerber/EcatExBrd.zip; its members differ from the files next to it only in line ends (CR LF). One merged drill file, no paste layers and no Gerber job file upstream. 2 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots."
+
+[[files]]
+member = "EcatExBrd-B_Cu.gbl"
+sha256 = "0a02e2950ecd9091586303cf845e8437ba42f5792c70f5e33368c244966d59ac"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-B_Cu.gbl"
+upstream_sha256 = "0a02e2950ecd9091586303cf845e8437ba42f5792c70f5e33368c244966d59ac"
+
+[[files]]
+member = "EcatExBrd-B_Mask.gbs"
+sha256 = "097b2717a774add311c70f646e6096e0d759f2ee1a0a60c31ec04ba28cc1008f"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-B_Mask.gbs"
+upstream_sha256 = "097b2717a774add311c70f646e6096e0d759f2ee1a0a60c31ec04ba28cc1008f"
+
+[[files]]
+member = "EcatExBrd-B_SilkS.gbo"
+sha256 = "68a3b3b8278e34dfa60ac53663f571e9356780cb43b9f07ef63e7cadf21d381b"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-B_SilkS.gbo"
+upstream_sha256 = "68a3b3b8278e34dfa60ac53663f571e9356780cb43b9f07ef63e7cadf21d381b"
+
+[[files]]
+member = "EcatExBrd-Edge_Cuts.gml"
+sha256 = "68b1adb12fa6c0bf43456ad20da5ae7f0daf3e6a3807ad51ccbea6deec408f55"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-Edge_Cuts.gml"
+upstream_sha256 = "68b1adb12fa6c0bf43456ad20da5ae7f0daf3e6a3807ad51ccbea6deec408f55"
+
+[[files]]
+member = "EcatExBrd-F_Cu.gtl"
+sha256 = "7e32b20731b562db696e60ba9b343184d38aba0f5c613805af200fb56798fc4f"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-F_Cu.gtl"
+upstream_sha256 = "7e32b20731b562db696e60ba9b343184d38aba0f5c613805af200fb56798fc4f"
+
+[[files]]
+member = "EcatExBrd-F_Mask.gts"
+sha256 = "784ef67d37537a38f626d417f19331ca6960c5b454c26b689a282fb6a3da499f"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-F_Mask.gts"
+upstream_sha256 = "784ef67d37537a38f626d417f19331ca6960c5b454c26b689a282fb6a3da499f"
+
+[[files]]
+member = "EcatExBrd-F_SilkS.gto"
+sha256 = "55ed44e084a180c61480fabefd797affde984f2bbc5ce56ef836d773bd53dc33"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-F_SilkS.gto"
+upstream_sha256 = "55ed44e084a180c61480fabefd797affde984f2bbc5ce56ef836d773bd53dc33"
+
+[[files]]
+member = "EcatExBrd-In1_Cu.gl2"
+sha256 = "d0ba9cdc19109a64b559d485197a6784afed39b627ca1fb2730c33b992be1e87"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-In1_Cu.gl2"
+upstream_sha256 = "d0ba9cdc19109a64b559d485197a6784afed39b627ca1fb2730c33b992be1e87"
+
+[[files]]
+member = "EcatExBrd-In2_Cu.gl3"
+sha256 = "6df9fb4859bcf6db9e2716683a94790160e238f9e66c34f3b6086a5bd26bef52"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-In2_Cu.gl3"
+upstream_sha256 = "6df9fb4859bcf6db9e2716683a94790160e238f9e66c34f3b6086a5bd26bef52"
+
+[[files]]
+member = "EcatExBrd-In3_Cu.gl4"
+sha256 = "ad8e0dd4a12ffc0e1e395a0b41168241a337814e8718102ce82985f6e36dba9a"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-In3_Cu.gl4"
+upstream_sha256 = "ad8e0dd4a12ffc0e1e395a0b41168241a337814e8718102ce82985f6e36dba9a"
+
+[[files]]
+member = "EcatExBrd-In4_Cu.gl5"
+sha256 = "51573bcbda3813f145da266cf638b4fe296cf1842546e5defe86ba8404481e54"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd-In4_Cu.gl5"
+upstream_sha256 = "51573bcbda3813f145da266cf638b4fe296cf1842546e5defe86ba8404481e54"
+
+[[files]]
+member = "EcatExBrd.drl"
+sha256 = "d71c1bfd3d16d1afd2e9118e4205316d4d228d84666a045fab2d3d7be5af6262"
+upstream_path = "hardware/EcatExBrd/Gerber/EcatExBrd.zip!/EcatExBrd.drl"
+upstream_sha256 = "d71c1bfd3d16d1afd2e9118e4205316d4d228d84666a045fab2d3d7be5af6262"

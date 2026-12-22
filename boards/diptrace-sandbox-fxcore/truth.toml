@@ -1,0 +1,34 @@
+schema_version = 2
+board = "diptrace-sandbox-fxcore"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 4
+source = "X2 TF.FileFunction Copper,L1..L4 in 4 files; 4 file names follow the copper naming (\"1 - Top\" to \"4 - Bottom\")"
+
+[[facts]]
+name = "total_hits"
+expect = 177
+source = "drilled holes: Through.drl; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 3
+source = "3 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 13
+source = "13 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 82550000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in BoardOutline.gbr (Profile), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "outline_height"
+expect = 72644000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in BoardOutline.gbr (Profile), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"

@@ -1,0 +1,85 @@
+schema_version = 1
+id = "kicad-tef668x"
+title = "TEF668X headless USB radio tuner (2-layer)"
+eda = "kicad"
+eda_version = "8.0.4"
+eda_version_source = "TEF6687-F_Cu.gtl: G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,8.0.4*"
+category = "kicad"
+source_repo = "https://github.com/FMDX-org/tef668x-headless-usb-tuner"
+source_commit = "d2341573968ae8b2638f9ec46c055f3c74108e0e"
+source_url = "https://github.com/FMDX-org/tef668x-headless-usb-tuner/tree/d2341573968ae8b2638f9ec46c055f3c74108e0e/Gerbers"
+license = "CERN-OHL-W-2.0"
+license_url = "https://github.com/FMDX-org/tef668x-headless-usb-tuner/blob/d2341573968ae8b2638f9ec46c055f3c74108e0e/LICENSE"
+license_evidence = "LICENSE@d2341573968ae8b2638f9ec46c055f3c74108e0e (repository root) is the CERN-OHL-W-2.0 text; README.md states CERN-OHL-W v2."
+attribution = "FMDX.org (tef668x-headless-usb-tuner)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "f15070f0daba5e95636c87feda9baf1ca26683793a7a94446a534c728e246f9d"
+board_zip_sha256 = "6344287c892729ffedfa2e441b040d23cd38a3246977aa260e037463a6134846"
+notes = "Repacked from Gerbers/: only fabrication Gerber/Excellon layers are kept. Excluded: adhesive, courtyard, fabrication (assembly), margin and user layers and the drill maps. 6 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots. No Gerber job file upstream."
+
+[[files]]
+member = "TEF6687-B_Cu.gbl"
+sha256 = "b579066660f83275852a8fcff28e661b743cd5bc58680d1906357e594d56a721"
+upstream_path = "Gerbers/TEF6687-B_Cu.gbl"
+upstream_sha256 = "b579066660f83275852a8fcff28e661b743cd5bc58680d1906357e594d56a721"
+
+[[files]]
+member = "TEF6687-B_Mask.gbs"
+sha256 = "8820cbdca3514877d0f823ae8299f5e3a23c3eacaeb0d648c8d87b75c50f7712"
+upstream_path = "Gerbers/TEF6687-B_Mask.gbs"
+upstream_sha256 = "8820cbdca3514877d0f823ae8299f5e3a23c3eacaeb0d648c8d87b75c50f7712"
+
+[[files]]
+member = "TEF6687-B_Paste.gbp"
+sha256 = "eed691568ed56f1fe910d21d7ba367b14ee001856098b2cb6656eacc2b74f6e5"
+upstream_path = "Gerbers/TEF6687-B_Paste.gbp"
+upstream_sha256 = "eed691568ed56f1fe910d21d7ba367b14ee001856098b2cb6656eacc2b74f6e5"
+
+[[files]]
+member = "TEF6687-B_Silkscreen.gbo"
+sha256 = "325e4a5ef554afcf3f8709fd564cf878a31474e461c11c9d9ffbbabf72a39b55"
+upstream_path = "Gerbers/TEF6687-B_Silkscreen.gbo"
+upstream_sha256 = "325e4a5ef554afcf3f8709fd564cf878a31474e461c11c9d9ffbbabf72a39b55"
+
+[[files]]
+member = "TEF6687-Edge_Cuts.gm1"
+sha256 = "537b52b4ccf4fb9f21ae1ec79e035a7fdb9b1c7af2f6e5764b32e8eec461a437"
+upstream_path = "Gerbers/TEF6687-Edge_Cuts.gm1"
+upstream_sha256 = "537b52b4ccf4fb9f21ae1ec79e035a7fdb9b1c7af2f6e5764b32e8eec461a437"
+
+[[files]]
+member = "TEF6687-F_Cu.gtl"
+sha256 = "8e3dcf05446771a8714d6e023de129cfc3417be6c46309db7cb29e503138ec3d"
+upstream_path = "Gerbers/TEF6687-F_Cu.gtl"
+upstream_sha256 = "8e3dcf05446771a8714d6e023de129cfc3417be6c46309db7cb29e503138ec3d"
+
+[[files]]
+member = "TEF6687-F_Mask.gts"
+sha256 = "470183910d0fd344a71224811f72747daaef9e724f5fe02d00d662093342d641"
+upstream_path = "Gerbers/TEF6687-F_Mask.gts"
+upstream_sha256 = "470183910d0fd344a71224811f72747daaef9e724f5fe02d00d662093342d641"
+
+[[files]]
+member = "TEF6687-F_Paste.gtp"
+sha256 = "007b1633d78273bb7bdd2cc934f073cbc33bee4f060c9517d5660b4d5eb87745"
+upstream_path = "Gerbers/TEF6687-F_Paste.gtp"
+upstream_sha256 = "007b1633d78273bb7bdd2cc934f073cbc33bee4f060c9517d5660b4d5eb87745"
+
+[[files]]
+member = "TEF6687-F_Silkscreen.gto"
+sha256 = "bd0c2054885cfebac3980333b6c82b35e26965d806c8d582b15d097c1150a3c0"
+upstream_path = "Gerbers/TEF6687-F_Silkscreen.gto"
+upstream_sha256 = "bd0c2054885cfebac3980333b6c82b35e26965d806c8d582b15d097c1150a3c0"
+
+[[files]]
+member = "TEF6687-NPTH.drl"
+sha256 = "e1e42a165d3a32bf297cbcc0e785ec00aaa5dfbb98afdfea82efb4ec1ef46577"
+upstream_path = "Gerbers/TEF6687-NPTH.drl"
+upstream_sha256 = "e1e42a165d3a32bf297cbcc0e785ec00aaa5dfbb98afdfea82efb4ec1ef46577"
+
+[[files]]
+member = "TEF6687-PTH.drl"
+sha256 = "2b546963007472f9ed5393162cf6ce5e64b5b8a8c12609621a10455f36132687"
+upstream_path = "Gerbers/TEF6687-PTH.drl"
+upstream_sha256 = "2b546963007472f9ed5393162cf6ce5e64b5b8a8c12609621a10455f36132687"

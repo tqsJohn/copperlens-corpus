@@ -1,0 +1,97 @@
+schema_version = 1
+id = "kicad-esp32-poe-l1"
+title = "ESP32-PoE development board hardware revision L1 (4-layer)"
+eda = "kicad"
+eda_version = "5.1.6"
+eda_version_source = "ESP32-PoE_Rev_L-F_Cu.gbr: G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,5.1.6-c6e7f7d~87~ubuntu18.04.1*"
+category = "kicad"
+source_repo = "https://github.com/OLIMEX/ESP32-POE"
+source_commit = "a48aefca610ede3c000a1c92d3aa2effb6c1650e"
+source_url = "https://github.com/OLIMEX/ESP32-POE/tree/a48aefca610ede3c000a1c92d3aa2effb6c1650e/HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers"
+license = "Apache-2.0"
+license_url = "https://github.com/OLIMEX/ESP32-POE/blob/a48aefca610ede3c000a1c92d3aa2effb6c1650e/LICENSE"
+license_evidence = "LICENSE@a48aefca610ede3c000a1c92d3aa2effb6c1650e (repository root) is the Apache License 2.0 text; README.md states: Hardware is released under Apache 2.0 License (software GPL3 and documentation CC BY-SA 3.0 are separate and not used here). There is no other license file under HARDWARE/ and no upstream NOTICE file."
+attribution = "OLIMEX Ltd. (ESP32-POE)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "556ce8a279fba077d78124457392da1ee1ba33f7fc9df104dc09d0c2de6a41cb"
+board_zip_sha256 = "5cf5587ff1804ab4a99bf4f568651d691fdb3239e1e0c55f7673cf51dbdc212e"
+notes = "Repacked from HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/: all upstream files of the directory are kept. The file names say Rev_L; the directory and the design files say L1. The top copper file also holds fabrication notes (layer count, dimensions, a warning about milled slots) drawn as copper text below the board outline."
+
+[[files]]
+member = "ESP32-PoE_Rev_L-B_Cu.gbr"
+sha256 = "41c79e9e7c87de4baac01b93c3f8f3ef83f9a110de3c00b02fd1672ae6130914"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-B_Cu.gbr"
+upstream_sha256 = "41c79e9e7c87de4baac01b93c3f8f3ef83f9a110de3c00b02fd1672ae6130914"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-B_Mask.gbr"
+sha256 = "1f730cc73d7945ab3f35b55bc330533c52266391dab3d94d0a58125da89388b5"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-B_Mask.gbr"
+upstream_sha256 = "1f730cc73d7945ab3f35b55bc330533c52266391dab3d94d0a58125da89388b5"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-B_Paste.gbr"
+sha256 = "fe8f6702bafa635c692471a7605d50fb6005f705182d788ba0ee5424e27a125b"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-B_Paste.gbr"
+upstream_sha256 = "fe8f6702bafa635c692471a7605d50fb6005f705182d788ba0ee5424e27a125b"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-B_SilkS.gbr"
+sha256 = "3687d8c5e5f17a1da4cd5627db0e4b57df5e9fd0400f5892b015030cc7d0ed93"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-B_SilkS.gbr"
+upstream_sha256 = "3687d8c5e5f17a1da4cd5627db0e4b57df5e9fd0400f5892b015030cc7d0ed93"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-Edge_Cuts.gbr"
+sha256 = "f6dff32ca26b4dc2830e9f1a0e9ccaa882e4c5b3ebf997edd61135c3cc3f50d9"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-Edge_Cuts.gbr"
+upstream_sha256 = "f6dff32ca26b4dc2830e9f1a0e9ccaa882e4c5b3ebf997edd61135c3cc3f50d9"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-F_Cu.gbr"
+sha256 = "63c9038eefc137edc68f3484fcab4013c5bb2460c8f99793d3c6ba28bb19f466"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-F_Cu.gbr"
+upstream_sha256 = "63c9038eefc137edc68f3484fcab4013c5bb2460c8f99793d3c6ba28bb19f466"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-F_Mask.gbr"
+sha256 = "8a864bca3bba91a09f3b5964cbd2a9ccc66d684d837dd6ad8d558e0a48aa3eea"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-F_Mask.gbr"
+upstream_sha256 = "8a864bca3bba91a09f3b5964cbd2a9ccc66d684d837dd6ad8d558e0a48aa3eea"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-F_Paste.gbr"
+sha256 = "47eccb901084e7c76cd3ee497b78dbbd444ada5cf8336ce2d5b621cb86836f73"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-F_Paste.gbr"
+upstream_sha256 = "47eccb901084e7c76cd3ee497b78dbbd444ada5cf8336ce2d5b621cb86836f73"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-F_SilkS.gbr"
+sha256 = "5becb1d64775e31da856ae5651efc6ed199fc9a592a54d169d1a7903ab8ebc53"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-F_SilkS.gbr"
+upstream_sha256 = "5becb1d64775e31da856ae5651efc6ed199fc9a592a54d169d1a7903ab8ebc53"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-In1_Cu.gbr"
+sha256 = "b9a8621561ef777cf8e2d90995797daa6c5e863e7207f689156aadb541bcfe4a"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-In1_Cu.gbr"
+upstream_sha256 = "b9a8621561ef777cf8e2d90995797daa6c5e863e7207f689156aadb541bcfe4a"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-In2_Cu.gbr"
+sha256 = "8d21c349d6a4d83c1e4601bdb985f2e8b2a685ae8a68dfd56237b3dede06e3f6"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-In2_Cu.gbr"
+upstream_sha256 = "8d21c349d6a4d83c1e4601bdb985f2e8b2a685ae8a68dfd56237b3dede06e3f6"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-NPTH.drl"
+sha256 = "261573aede37b147938bbf67ff3baa656398ca0809663e06443390c874bcb63c"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-NPTH.drl"
+upstream_sha256 = "261573aede37b147938bbf67ff3baa656398ca0809663e06443390c874bcb63c"
+
+[[files]]
+member = "ESP32-PoE_Rev_L-PTH.drl"
+sha256 = "24bc7b6adaf60d3d9d69f50bc564949f725aceb0b753d586ce41e6df0fbfe3f3"
+upstream_path = "HARDWARE/ESP32-PoE-hardware-revision-L1/Gerbers/ESP32-PoE_Rev_L-PTH.drl"
+upstream_sha256 = "24bc7b6adaf60d3d9d69f50bc564949f725aceb0b753d586ce41e6df0fbfe3f3"

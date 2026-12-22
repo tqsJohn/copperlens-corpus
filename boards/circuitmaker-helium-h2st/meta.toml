@@ -1,0 +1,79 @@
+schema_version = 1
+id = "circuitmaker-helium-h2st"
+title = "H2ST-Dev LoRaWAN sensor development board V1.0 (2-layer)"
+eda = "circuitmaker"
+eda_version = "2.2.1"
+eda_version_source = "H2ST-Dev V1.0.GTL: G04 #@! TF.GenerationSoftware,Altium Limited,CircuitMaker,2.2.1 (2.2.1.6)*"
+category = "altium"
+source_repo = "https://github.com/hobbyiot/HELIUM-SENSORS"
+source_commit = "46dcef6fa05b7084d3ff5228e6ab8f56357030d6"
+source_url = "https://github.com/hobbyiot/HELIUM-SENSORS/tree/46dcef6fa05b7084d3ff5228e6ab8f56357030d6/H2ST-Dev%20V1.0/HW/GERBER"
+license = "MIT"
+license_url = "https://github.com/hobbyiot/HELIUM-SENSORS/blob/46dcef6fa05b7084d3ff5228e6ab8f56357030d6/LICENSE"
+license_evidence = "LICENSE@46dcef6fa05b7084d3ff5228e6ab8f56357030d6 (repository root) is the MIT license text; the README files have no other license terms."
+attribution = "hobbyiot (HELIUM-SENSORS)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "d65db1b22437928f36dc7810649ae5cd4eaa8085dfee609f030133ab30730e63"
+board_zip_sha256 = "b25630f43b22afc011c593c589f1edcd3ebd8b8c44eeb395c652c57e2623c9cd"
+notes = "Repacked from H2ST-Dev V1.0/HW/GERBER/: all Gerber and Excellon files; the drill report and an empty README are left out. The bottom paste file is empty and there is no bottom legend upstream. 5 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots."
+
+[[files]]
+member = "H2ST-Dev V1.0-RoundHoles.TXT"
+sha256 = "052715fa0a63c8913d552c9737cf9738be509298f8d4f95cfa245b188d1e2d41"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0-RoundHoles.TXT"
+upstream_sha256 = "052715fa0a63c8913d552c9737cf9738be509298f8d4f95cfa245b188d1e2d41"
+
+[[files]]
+member = "H2ST-Dev V1.0-SlotHoles.TXT"
+sha256 = "ef7e8951eec31774c4afb8ed8cc3e0c5cd5b3f9525ee27fc7fe9b1f9ee3905be"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0-SlotHoles.TXT"
+upstream_sha256 = "ef7e8951eec31774c4afb8ed8cc3e0c5cd5b3f9525ee27fc7fe9b1f9ee3905be"
+
+[[files]]
+member = "H2ST-Dev V1.0.GBL"
+sha256 = "1ca8f2410386f35fd540501ad7e1840b686cd44d0fe36d26a3216f409438e201"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GBL"
+upstream_sha256 = "1ca8f2410386f35fd540501ad7e1840b686cd44d0fe36d26a3216f409438e201"
+
+[[files]]
+member = "H2ST-Dev V1.0.GBP"
+sha256 = "8bc7814354a5058005f4f9c1f1e5132cf3975ed0e8892213ef2ce5700dba18d8"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GBP"
+upstream_sha256 = "8bc7814354a5058005f4f9c1f1e5132cf3975ed0e8892213ef2ce5700dba18d8"
+
+[[files]]
+member = "H2ST-Dev V1.0.GBS"
+sha256 = "0b65ebdafec4ddfecea4c871c424852f5f61fc3f312d2b0212ea8ab13a314caa"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GBS"
+upstream_sha256 = "0b65ebdafec4ddfecea4c871c424852f5f61fc3f312d2b0212ea8ab13a314caa"
+
+[[files]]
+member = "H2ST-Dev V1.0.GKO"
+sha256 = "56448ff4e8db0c0361a3ef772ee3d615e3b15e088cd3a1a1a8ead1c9f56e8338"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GKO"
+upstream_sha256 = "56448ff4e8db0c0361a3ef772ee3d615e3b15e088cd3a1a1a8ead1c9f56e8338"
+
+[[files]]
+member = "H2ST-Dev V1.0.GTL"
+sha256 = "019f18fd8aa6a2703db05d44855d9e1eebb08839ffb4b59faf06054a1d87a884"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GTL"
+upstream_sha256 = "019f18fd8aa6a2703db05d44855d9e1eebb08839ffb4b59faf06054a1d87a884"
+
+[[files]]
+member = "H2ST-Dev V1.0.GTO"
+sha256 = "de3620acb04801804854d73962563fd26e4092805be73f46406f4af90902c59c"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GTO"
+upstream_sha256 = "de3620acb04801804854d73962563fd26e4092805be73f46406f4af90902c59c"
+
+[[files]]
+member = "H2ST-Dev V1.0.GTP"
+sha256 = "21b285618d3d39abfdd12a636769227da5a2ccc06f1fcb1cf8e48db1f5a61741"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GTP"
+upstream_sha256 = "21b285618d3d39abfdd12a636769227da5a2ccc06f1fcb1cf8e48db1f5a61741"
+
+[[files]]
+member = "H2ST-Dev V1.0.GTS"
+sha256 = "dd5331dc48b4ada18f1bbcb94e2bc46a59f2d6949fd80cec55d56634df6ba05b"
+upstream_path = "H2ST-Dev V1.0/HW/GERBER/H2ST-Dev V1.0.GTS"
+upstream_sha256 = "dd5331dc48b4ada18f1bbcb94e2bc46a59f2d6949fd80cec55d56634df6ba05b"

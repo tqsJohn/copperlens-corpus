@@ -1,0 +1,139 @@
+schema_version = 1
+id = "kicad-aura-fpga"
+title = "AURA-FPGA Artix-7 system on module (10-layer)"
+eda = "kicad"
+eda_version = "10.0.1"
+eda_version_source = "FPGA_AURA-F_Cu.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,10.0.1*%"
+category = "kicad"
+source_repo = "https://github.com/alexander-armitage/AURA-FPGA"
+source_commit = "e04116702dcba45793ce8cb1eac29ebdd6aa4b24"
+source_url = "https://github.com/alexander-armitage/AURA-FPGA/tree/e04116702dcba45793ce8cb1eac29ebdd6aa4b24/FPGA_AURA/Production/FPGA_AURA_Gerber"
+license = "MIT"
+license_url = "https://github.com/alexander-armitage/AURA-FPGA/blob/e04116702dcba45793ce8cb1eac29ebdd6aa4b24/LICENSE"
+license_evidence = "LICENSE@e04116702dcba45793ce8cb1eac29ebdd6aa4b24 (repository root) is the MIT license text; the README files have no other license terms."
+attribution = "AURA-FPGA project (copyright holder as named in LICENSE)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "443c7e1dbf222b0785e6e30faff175578049897e47926447b20ee41563118f68"
+board_zip_sha256 = "ea51d63e372958c517adaa93f53190a0458e1142f426563127d6e4f8e4b63a07"
+notes = "Repacked from FPGA_AURA/Production/FPGA_AURA_Gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: the fabrication (assembly) layer and user drawings. The Gerber job file still lists these files. The non-plated drill file has no hits."
+
+[[files]]
+member = "FPGA_AURA-B_Cu.gbr"
+sha256 = "a7ab3984e978cdc1b33da749ffa00718fd5ea471659f394c84c580c7d25d716e"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-B_Cu.gbr"
+upstream_sha256 = "a7ab3984e978cdc1b33da749ffa00718fd5ea471659f394c84c580c7d25d716e"
+
+[[files]]
+member = "FPGA_AURA-B_Mask.gbr"
+sha256 = "f71f1ffc58250f004e6f1b77887f77b889a59ccd6edcc14d6dad9e9116b4f2ba"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-B_Mask.gbr"
+upstream_sha256 = "f71f1ffc58250f004e6f1b77887f77b889a59ccd6edcc14d6dad9e9116b4f2ba"
+
+[[files]]
+member = "FPGA_AURA-B_Paste.gbr"
+sha256 = "b9049176f548c53da02d0f60e385b8d8c6cc9dd61f73fce172b1bca70bfff54d"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-B_Paste.gbr"
+upstream_sha256 = "b9049176f548c53da02d0f60e385b8d8c6cc9dd61f73fce172b1bca70bfff54d"
+
+[[files]]
+member = "FPGA_AURA-B_Silkscreen.gbr"
+sha256 = "17b5e85616da9267d2849937c67e7c66b551f6aa7c0c861f59fe76be19e5e4be"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-B_Silkscreen.gbr"
+upstream_sha256 = "17b5e85616da9267d2849937c67e7c66b551f6aa7c0c861f59fe76be19e5e4be"
+
+[[files]]
+member = "FPGA_AURA-Edge_Cuts.gbr"
+sha256 = "b9f582e8cbcb1b0e322ccea3c0a089fd3af278f7515685f8a1bca18b8d11859a"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-Edge_Cuts.gbr"
+upstream_sha256 = "b9f582e8cbcb1b0e322ccea3c0a089fd3af278f7515685f8a1bca18b8d11859a"
+
+[[files]]
+member = "FPGA_AURA-F_Cu.gbr"
+sha256 = "075e34e16a28f0831cc80ffa5ec724c581dfda8228548c0ab715619d4e670459"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-F_Cu.gbr"
+upstream_sha256 = "075e34e16a28f0831cc80ffa5ec724c581dfda8228548c0ab715619d4e670459"
+
+[[files]]
+member = "FPGA_AURA-F_Mask.gbr"
+sha256 = "c4841ff3c4ce4f6acbb3253d4bde88291aa958683cdb3a738a4c6450d704c003"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-F_Mask.gbr"
+upstream_sha256 = "c4841ff3c4ce4f6acbb3253d4bde88291aa958683cdb3a738a4c6450d704c003"
+
+[[files]]
+member = "FPGA_AURA-F_Paste.gbr"
+sha256 = "98abd2fa79bf3d3a2515b4e99a0bf72361e473b3b82c8c6345cbcd935a3036e3"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-F_Paste.gbr"
+upstream_sha256 = "98abd2fa79bf3d3a2515b4e99a0bf72361e473b3b82c8c6345cbcd935a3036e3"
+
+[[files]]
+member = "FPGA_AURA-F_Silkscreen.gbr"
+sha256 = "35b9ab06df7bbac87d5c28d02533a85db50aa3b9f9d80837fcbb966e4c34cbda"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-F_Silkscreen.gbr"
+upstream_sha256 = "35b9ab06df7bbac87d5c28d02533a85db50aa3b9f9d80837fcbb966e4c34cbda"
+
+[[files]]
+member = "FPGA_AURA-In1_Cu.gbr"
+sha256 = "41f03dbace3965f13865af358a45f6b39989c600308d8860a4c7f57cc76e58e0"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In1_Cu.gbr"
+upstream_sha256 = "41f03dbace3965f13865af358a45f6b39989c600308d8860a4c7f57cc76e58e0"
+
+[[files]]
+member = "FPGA_AURA-In2_Cu.gbr"
+sha256 = "ee7bb39dd054754c43c4a28f5a4e608c602e5c3fe9bcc92cca1480ab43a1047d"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In2_Cu.gbr"
+upstream_sha256 = "ee7bb39dd054754c43c4a28f5a4e608c602e5c3fe9bcc92cca1480ab43a1047d"
+
+[[files]]
+member = "FPGA_AURA-In3_Cu.gbr"
+sha256 = "7f10e650b8f642d1337dea7693fab294e0e2caf6843a508ea17254fc31caee5f"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In3_Cu.gbr"
+upstream_sha256 = "7f10e650b8f642d1337dea7693fab294e0e2caf6843a508ea17254fc31caee5f"
+
+[[files]]
+member = "FPGA_AURA-In4_Cu.gbr"
+sha256 = "711a2ae2bb4efff55fb1d34a3a57971027d9c6ad997d43f228c08db01df14d41"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In4_Cu.gbr"
+upstream_sha256 = "711a2ae2bb4efff55fb1d34a3a57971027d9c6ad997d43f228c08db01df14d41"
+
+[[files]]
+member = "FPGA_AURA-In5_Cu.gbr"
+sha256 = "ce251c28278a9b0e88b9de0ecb263264d373265b15bf60e1533674fe9e6945ec"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In5_Cu.gbr"
+upstream_sha256 = "ce251c28278a9b0e88b9de0ecb263264d373265b15bf60e1533674fe9e6945ec"
+
+[[files]]
+member = "FPGA_AURA-In6_Cu.gbr"
+sha256 = "32eb6a58c2bdda460f71e7d6b5552d63354302ed8ef3e27fc4f9ed134d6205ef"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In6_Cu.gbr"
+upstream_sha256 = "32eb6a58c2bdda460f71e7d6b5552d63354302ed8ef3e27fc4f9ed134d6205ef"
+
+[[files]]
+member = "FPGA_AURA-In7_Cu.gbr"
+sha256 = "8048fb83ec1f5f35d7b8d7efc9f6ed891d8ca954b4475b1ce7dd686c7df1480a"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In7_Cu.gbr"
+upstream_sha256 = "8048fb83ec1f5f35d7b8d7efc9f6ed891d8ca954b4475b1ce7dd686c7df1480a"
+
+[[files]]
+member = "FPGA_AURA-In8_Cu.gbr"
+sha256 = "899b27e7154662655d08b3cd145af6933f428cef697a0bdc386c2d3095f5b526"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-In8_Cu.gbr"
+upstream_sha256 = "899b27e7154662655d08b3cd145af6933f428cef697a0bdc386c2d3095f5b526"
+
+[[files]]
+member = "FPGA_AURA-NPTH.drl"
+sha256 = "4eb41c0d1a6426fd4ee23855b464ac75c91e9fe31962ce1e73927d3c4a28b662"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-NPTH.drl"
+upstream_sha256 = "4eb41c0d1a6426fd4ee23855b464ac75c91e9fe31962ce1e73927d3c4a28b662"
+
+[[files]]
+member = "FPGA_AURA-PTH.drl"
+sha256 = "3dcc96e0d17285c0f94dedc0b163e2adb9f01d27b40459fe55fe264e71a4e3c9"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-PTH.drl"
+upstream_sha256 = "3dcc96e0d17285c0f94dedc0b163e2adb9f01d27b40459fe55fe264e71a4e3c9"
+
+[[files]]
+member = "FPGA_AURA-job.gbrjob"
+sha256 = "b6241eb50bb72977abe3a21cb31d6676df6673eab8b5af127fc177f5415f7ecf"
+upstream_path = "FPGA_AURA/Production/FPGA_AURA_Gerber/FPGA_AURA-job.gbrjob"
+upstream_sha256 = "b6241eb50bb72977abe3a21cb31d6676df6673eab8b5af127fc177f5415f7ecf"

@@ -1,0 +1,97 @@
+schema_version = 1
+id = "diptrace-sandbox-fxcore"
+title = "FXCore Sandbox DSP development board, main board (4-layer)"
+eda = "diptrace"
+eda_version = "5.2.0.4"
+eda_version_source = "1 - Top.gbr: G04 DipTrace 5.2.0.4*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/DisasterAreaDesigns/Sandbox-FXCore"
+source_commit = "60e6b85eeaf2e7b0592dd1a918918d66ded39ab0"
+source_url = "https://github.com/DisasterAreaDesigns/Sandbox-FXCore/tree/60e6b85eeaf2e7b0592dd1a918918d66ded39ab0/SandboxFX_dev/GERBERs/Main"
+license = "MIT"
+license_url = "https://github.com/DisasterAreaDesigns/Sandbox-FXCore/blob/60e6b85eeaf2e7b0592dd1a918918d66ded39ab0/LICENSE"
+license_evidence = "LICENSE@60e6b85eeaf2e7b0592dd1a918918d66ded39ab0 (repository root) is the MIT license text; README.md states the project and all associated tools are released under the MIT License; ThirdPartyNotices.txt concerns software only."
+attribution = "Disaster Area Designs LLC and Alexander Pedals LLC (Sandbox-FXCore)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "15292eb41bdfa1239cf465b4afb3e58ccdb9552b6612fb85646b596704a7743a"
+board_zip_sha256 = "3bc47f903a4b180a6b6364af10d944aab2d1374f4d0a9e3ef6251522249e76f9"
+notes = "Repacked from SandboxFX_dev/GERBERs/Main/: only fabrication Gerber/Excellon layers are kept (TopGlue.gbr is the adhesive layer). Excluded: assembly and dimension drawings."
+
+[[files]]
+member = "1 - Top.gbr"
+sha256 = "c64daf001d2792c1609a769196f3657da0974d04f4903cd4d2a92cf533216fb6"
+upstream_path = "SandboxFX_dev/GERBERs/Main/1 - Top.gbr"
+upstream_sha256 = "c64daf001d2792c1609a769196f3657da0974d04f4903cd4d2a92cf533216fb6"
+
+[[files]]
+member = "2 - Route2.gbr"
+sha256 = "2a368f5dec10576a2b346a2c196138509e0ccd6e1b929a755ae3bd5fb1b29a73"
+upstream_path = "SandboxFX_dev/GERBERs/Main/2 - Route2.gbr"
+upstream_sha256 = "2a368f5dec10576a2b346a2c196138509e0ccd6e1b929a755ae3bd5fb1b29a73"
+
+[[files]]
+member = "3 - GND.gbr"
+sha256 = "710506129babebc7237eda5f32fbee5efae3adefee269d9b20d4106cec804587"
+upstream_path = "SandboxFX_dev/GERBERs/Main/3 - GND.gbr"
+upstream_sha256 = "710506129babebc7237eda5f32fbee5efae3adefee269d9b20d4106cec804587"
+
+[[files]]
+member = "4 - Bottom.gbr"
+sha256 = "4108ee304d68abcc1ed18e7f30e66444e73c24b611e1ee4a424f084f798d9f5d"
+upstream_path = "SandboxFX_dev/GERBERs/Main/4 - Bottom.gbr"
+upstream_sha256 = "4108ee304d68abcc1ed18e7f30e66444e73c24b611e1ee4a424f084f798d9f5d"
+
+[[files]]
+member = "BoardOutline.gbr"
+sha256 = "0a87774cfaa751a24d902dde1e8b27e131beb9b15517f41ab07a2356baf447b5"
+upstream_path = "SandboxFX_dev/GERBERs/Main/BoardOutline.gbr"
+upstream_sha256 = "0a87774cfaa751a24d902dde1e8b27e131beb9b15517f41ab07a2356baf447b5"
+
+[[files]]
+member = "BottomMask.gbr"
+sha256 = "b2646fa470eeeebd58bb7c95030660279429564cc98b3585c96e0ebf34895a4c"
+upstream_path = "SandboxFX_dev/GERBERs/Main/BottomMask.gbr"
+upstream_sha256 = "b2646fa470eeeebd58bb7c95030660279429564cc98b3585c96e0ebf34895a4c"
+
+[[files]]
+member = "BottomPaste.gbr"
+sha256 = "4b2849484826985478a528c470db4fd3bdaed673206995a25fff3496ce25c543"
+upstream_path = "SandboxFX_dev/GERBERs/Main/BottomPaste.gbr"
+upstream_sha256 = "4b2849484826985478a528c470db4fd3bdaed673206995a25fff3496ce25c543"
+
+[[files]]
+member = "BottomSilk.gbr"
+sha256 = "0fdd3454b6fe978ba2716580d1a3da1ce29c9f32267106b1f905a3cf6d7b5d26"
+upstream_path = "SandboxFX_dev/GERBERs/Main/BottomSilk.gbr"
+upstream_sha256 = "0fdd3454b6fe978ba2716580d1a3da1ce29c9f32267106b1f905a3cf6d7b5d26"
+
+[[files]]
+member = "Through.drl"
+sha256 = "b7d4117792bf2c94e29b2373a534358f3e2ebbb2dc5dc97d3fd90c4c2db31849"
+upstream_path = "SandboxFX_dev/GERBERs/Main/Through.drl"
+upstream_sha256 = "b7d4117792bf2c94e29b2373a534358f3e2ebbb2dc5dc97d3fd90c4c2db31849"
+
+[[files]]
+member = "TopGlue.gbr"
+sha256 = "fadbe95f15f279b1930ea69e6412b3c76672eb32a60bad81a437e02f87a1e8c3"
+upstream_path = "SandboxFX_dev/GERBERs/Main/TopGlue.gbr"
+upstream_sha256 = "fadbe95f15f279b1930ea69e6412b3c76672eb32a60bad81a437e02f87a1e8c3"
+
+[[files]]
+member = "TopMask.gbr"
+sha256 = "ecd7f00f53f888185821b807b8cf8a6d96faa21d1672a2887d6da7d04832768c"
+upstream_path = "SandboxFX_dev/GERBERs/Main/TopMask.gbr"
+upstream_sha256 = "ecd7f00f53f888185821b807b8cf8a6d96faa21d1672a2887d6da7d04832768c"
+
+[[files]]
+member = "TopPaste.gbr"
+sha256 = "3d1fc7a1f0e08ed3525a81bb24aaa77112f250b8a8f077925ac11487456f8e57"
+upstream_path = "SandboxFX_dev/GERBERs/Main/TopPaste.gbr"
+upstream_sha256 = "3d1fc7a1f0e08ed3525a81bb24aaa77112f250b8a8f077925ac11487456f8e57"
+
+[[files]]
+member = "TopSilk.gbr"
+sha256 = "de7cb0c6b1aa9a922d83382d5651ba426944ecd58d37b9146a38cf286b02f2b1"
+upstream_path = "SandboxFX_dev/GERBERs/Main/TopSilk.gbr"
+upstream_sha256 = "de7cb0c6b1aa9a922d83382d5651ba426944ecd58d37b9146a38cf286b02f2b1"

@@ -1,0 +1,115 @@
+schema_version = 1
+id = "kicad-g4-arena-v10"
+title = "Modular LED Display G4 arena board 12-12 v10 for Teensy (6-layer)"
+eda = "kicad"
+eda_version = "8.0.6"
+eda_version_source = "teensy_arena_12-12-B_Cu.gbl: %TF.GenerationSoftware,KiCad,Pcbnew,8.0.6-8.0.6-0~ubuntu22.04.1*%"
+category = "kicad"
+source_repo = "https://github.com/floesche/LED-Display_G4_Hardware_Arena"
+source_commit = "9196385da2cc87389614be75cd3fce7fc34666b1"
+source_url = "https://github.com/floesche/LED-Display_G4_Hardware_Arena/tree/9196385da2cc87389614be75cd3fce7fc34666b1/arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber"
+license = "CC-BY-4.0"
+license_url = "https://github.com/floesche/LED-Display_G4_Hardware_Arena/blob/9196385da2cc87389614be75cd3fce7fc34666b1/LICENSE"
+license_evidence = "LICENSE@9196385da2cc87389614be75cd3fce7fc34666b1 (repository root) is the CC BY 4.0 text; GitHub reports CC-BY-4.0; README.mdown and the board README have no other license terms; teensy.pretty/LICENSE (MIT) covers a third-party footprint library in the design sources, which is not redistributed here."
+attribution = "Modular LED Display G4 Arena project (floesche/LED-Display_G4_Hardware_Arena)"
+retrieved = "2026-12-22"
+packaging = "upstream-zip"
+upstream_sha256 = "82efc4eb0d291e03ff307c831f04465687203624c573b8b7723dd3995fd18dc3"
+board_zip_sha256 = "82efc4eb0d291e03ff307c831f04465687203624c573b8b7723dd3995fd18dc3"
+notes = "board.zip is the unchanged upstream archive production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip; its members are identical to the files next to it. The non-plated drill file and the bottom legend are empty."
+
+[[files]]
+member = "teensy_arena_12-12-B_Cu.gbl"
+sha256 = "d5b05a6791dc048fa4729172103f62d13b0a40bdf77e08e6282bca66b58f7f50"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-B_Cu.gbl"
+upstream_sha256 = "d5b05a6791dc048fa4729172103f62d13b0a40bdf77e08e6282bca66b58f7f50"
+
+[[files]]
+member = "teensy_arena_12-12-B_Mask.gbs"
+sha256 = "1c20debf156c2426283536693f506d6bd82ecb521efc4299cef3b32fe944a5c0"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-B_Mask.gbs"
+upstream_sha256 = "1c20debf156c2426283536693f506d6bd82ecb521efc4299cef3b32fe944a5c0"
+
+[[files]]
+member = "teensy_arena_12-12-B_Paste.gbp"
+sha256 = "343dc7f72503487f09ef533128c26f91e7816e2adddc3e8e9c16bfad129b633e"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-B_Paste.gbp"
+upstream_sha256 = "343dc7f72503487f09ef533128c26f91e7816e2adddc3e8e9c16bfad129b633e"
+
+[[files]]
+member = "teensy_arena_12-12-B_Silkscreen.gbo"
+sha256 = "1804c3337121b8feb1f5ddc01328b08beaaa80ea18773ea93c2f4af51c50a654"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-B_Silkscreen.gbo"
+upstream_sha256 = "1804c3337121b8feb1f5ddc01328b08beaaa80ea18773ea93c2f4af51c50a654"
+
+[[files]]
+member = "teensy_arena_12-12-Edge_Cuts.gm1"
+sha256 = "9aadeb1661c3a21e9177f47e397e318de75b28585169ca047dc214edc29abc8c"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-Edge_Cuts.gm1"
+upstream_sha256 = "9aadeb1661c3a21e9177f47e397e318de75b28585169ca047dc214edc29abc8c"
+
+[[files]]
+member = "teensy_arena_12-12-F_Cu.gtl"
+sha256 = "652db0812912db58c214cf32c6856ccc94dae072422798a20fe2e537840fa3fe"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-F_Cu.gtl"
+upstream_sha256 = "652db0812912db58c214cf32c6856ccc94dae072422798a20fe2e537840fa3fe"
+
+[[files]]
+member = "teensy_arena_12-12-F_Mask.gts"
+sha256 = "2e9f89ecb879945b19a99613b1360b403c400f9a6e811e76f3580838bf5b213e"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-F_Mask.gts"
+upstream_sha256 = "2e9f89ecb879945b19a99613b1360b403c400f9a6e811e76f3580838bf5b213e"
+
+[[files]]
+member = "teensy_arena_12-12-F_Paste.gtp"
+sha256 = "a2b0cd5b890587e763f7751289ab249feaba01d1416760fb76deb19cb911b186"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-F_Paste.gtp"
+upstream_sha256 = "a2b0cd5b890587e763f7751289ab249feaba01d1416760fb76deb19cb911b186"
+
+[[files]]
+member = "teensy_arena_12-12-F_Silkscreen.gto"
+sha256 = "d01e51795ab404a5f8111a4b29a4b54b134f471b54d72dc9b4bcda618f8eea86"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-F_Silkscreen.gto"
+upstream_sha256 = "d01e51795ab404a5f8111a4b29a4b54b134f471b54d72dc9b4bcda618f8eea86"
+
+[[files]]
+member = "teensy_arena_12-12-In1_Cu.g2"
+sha256 = "20c9673b6b93a50031feba3eae7a8c7b8508c7bd5c2a5c83a93dcfb7230771be"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-In1_Cu.g2"
+upstream_sha256 = "20c9673b6b93a50031feba3eae7a8c7b8508c7bd5c2a5c83a93dcfb7230771be"
+
+[[files]]
+member = "teensy_arena_12-12-In2_Cu.g3"
+sha256 = "d471578750c73615de6d46a3837fabe2d7d77f32a928d70b72d50989d45da9d0"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-In2_Cu.g3"
+upstream_sha256 = "d471578750c73615de6d46a3837fabe2d7d77f32a928d70b72d50989d45da9d0"
+
+[[files]]
+member = "teensy_arena_12-12-In3_Cu.g4"
+sha256 = "9b7090259dd0d18a9d23233e7b8fa9683a1a8f19887e216705ad5811c29dec94"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-In3_Cu.g4"
+upstream_sha256 = "9b7090259dd0d18a9d23233e7b8fa9683a1a8f19887e216705ad5811c29dec94"
+
+[[files]]
+member = "teensy_arena_12-12-In4_Cu.g5"
+sha256 = "97a0178a099e350f83d426a60aaa09e9615e54f5d708318d77818a2ce1d638fa"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-In4_Cu.g5"
+upstream_sha256 = "97a0178a099e350f83d426a60aaa09e9615e54f5d708318d77818a2ce1d638fa"
+
+[[files]]
+member = "teensy_arena_12-12-NPTH.drl"
+sha256 = "5bb7630caa447aedfe1674899ba8d951c58df019a59692a2093870a3033fce8c"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-NPTH.drl"
+upstream_sha256 = "5bb7630caa447aedfe1674899ba8d951c58df019a59692a2093870a3033fce8c"
+
+[[files]]
+member = "teensy_arena_12-12-PTH.drl"
+sha256 = "d27d0a13e463798da7b090a87f0fcd03e8ce89cb65700692d067582d23b1a26c"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-PTH.drl"
+upstream_sha256 = "d27d0a13e463798da7b090a87f0fcd03e8ce89cb65700692d067582d23b1a26c"
+
+[[files]]
+member = "teensy_arena_12-12-job.gbrjob"
+sha256 = "a63c55a8fc80338007a6f5d7b6a09dfcb340f1b1099db7d474e44d4b68b5cae7"
+upstream_path = "arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber/teensy_arena_12-12_v0p1_r1.zip!/teensy_arena_12-12-job.gbrjob"
+upstream_sha256 = "a63c55a8fc80338007a6f5d7b6a09dfcb340f1b1099db7d474e44d4b68b5cae7"

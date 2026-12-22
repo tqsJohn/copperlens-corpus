@@ -75,7 +75,7 @@ description = "Number of file members in board.zip (directory entries excluded).
 
 [facts.total_hits]
 unit = "count"
-description = "Drill hits across all Excellon files: coordinate lines after the M48 header, excluding G85 slots and routed segments."
+description = "Drilled holes across all Excellon files: coordinate lines after the M48 header (all coordinate lines in a file without that header) plus the holes added by repeat codes (R<n>), excluding G85 slots and routed segments. A position that occurs in several files or with several tools counts each time."
 
 [facts.total_slots]
 unit = "count"
@@ -172,15 +172,15 @@ description = "Smallest annular ring of the board, over every copper layer and e
 # Difference vocabulary: every pairs/<id>/truth.toml fact name must be defined here.
 [pair_facts.drill_hits_unchanged]
 unit = "count"
-description = "Hits present in both versions with the same X, Y and drill diameter (within 1 um, zero offset, file coordinates), matched one to one; plating is not compared. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+description = "Hits present in both versions with the same X, Y and drill diameter (within 1 um, zero offset, file coordinates), matched one to one; plating is not compared. Round drill hits are the coordinate lines after the M48 header (all coordinate lines in a file without that header) plus the holes added by repeat codes (R<n>) in all Excellon files of a version, G85 slots and routed segments excluded."
 
 [pair_facts.drill_hits_removed]
 unit = "count"
-description = "Hits of the old version without an unchanged partner in the new version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+description = "Hits of the old version without an unchanged partner in the new version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header (all coordinate lines in a file without that header) plus the holes added by repeat codes (R<n>) in all Excellon files of a version, G85 slots and routed segments excluded."
 
 [pair_facts.drill_hits_added]
 unit = "count"
-description = "Hits of the new version without an unchanged partner in the old version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header in all Excellon files of a version, G85 slots and routed segments excluded."
+description = "Hits of the new version without an unchanged partner in the old version. A hole that only changes diameter counts once as removed and once as added. Round drill hits are the coordinate lines after the M48 header (all coordinate lines in a file without that header) plus the holes added by repeat codes (R<n>) in all Excellon files of a version, G85 slots and routed segments excluded."
 
 [pair_facts.copper_xor_area_top]
 unit = "um2"
@@ -201,6 +201,48 @@ description = "Y extent of the new board outline bounding box minus that of the 
 # [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
+id = "allegro-beagleplay"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beagleplay"
+
+[[boards]]
+id = "allegro-beaglev-ahead"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beaglev-ahead"
+
+[[boards]]
+id = "allegro-beaglev-fire"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beaglev-fire"
+
+[[boards]]
+id = "allegro-beagley-ai"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beagley-ai"
+
+[[boards]]
+id = "allegro-cm4-sata"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-cm4-sata"
+
+[[boards]]
+id = "allegro-netduino3"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-netduino3"
+
+[[boards]]
+id = "allegro-quad-vio"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-quad-vio"
+
+[[boards]]
 id = "altium-arduino-simplefoc-powershield"
 eda = "altium"
 category = "altium"
@@ -213,10 +255,52 @@ category = "altium"
 path = "boards/altium-fpd-linkiii-raspberry-hw"
 
 [[boards]]
+id = "altium-oak-dm3370"
+eda = "altium"
+category = "altium"
+path = "boards/altium-oak-dm3370"
+
+[[boards]]
 id = "altium-vision-fpga-som"
 eda = "altium"
 category = "altium"
 path = "boards/altium-vision-fpga-som"
+
+[[boards]]
+id = "circuitmaker-helium-h2st"
+eda = "circuitmaker"
+category = "altium"
+path = "boards/circuitmaker-helium-h2st"
+
+[[boards]]
+id = "designspark-opet"
+eda = "designspark"
+category = "easyeda-legacy"
+path = "boards/designspark-opet"
+
+[[boards]]
+id = "designspark-that-base"
+eda = "designspark"
+category = "easyeda-legacy"
+path = "boards/designspark-that-base"
+
+[[boards]]
+id = "diptrace-famicom-dumper2"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-famicom-dumper2"
+
+[[boards]]
+id = "diptrace-sandbox-fxcore"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-sandbox-fxcore"
+
+[[boards]]
+id = "diptrace-tsunami"
+eda = "diptrace"
+category = "easyeda-legacy"
+path = "boards/diptrace-tsunami"
 
 [[boards]]
 id = "eagle-gyw-555-timer"
@@ -261,16 +345,100 @@ category = "kicad"
 path = "boards/kicad-allpixel-mini"
 
 [[boards]]
+id = "kicad-aura-fpga"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-aura-fpga"
+
+[[boards]]
+id = "kicad-esp32-poe-l1"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-esp32-poe-l1"
+
+[[boards]]
+id = "kicad-exace"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-exace"
+
+[[boards]]
+id = "kicad-g4-arena-v10"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-g4-arena-v10"
+
+[[boards]]
+id = "kicad-omodri-ecatexbrd"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-omodri-ecatexbrd"
+
+[[boards]]
+id = "kicad-omodri-udriver3"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-omodri-udriver3"
+
+[[boards]]
+id = "kicad-pslab"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-pslab"
+
+[[boards]]
 id = "kicad-simplebus2-buzzer"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-simplebus2-buzzer"
 
 [[boards]]
+id = "kicad-ssl-control"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-ssl-control"
+
+[[boards]]
+id = "kicad-tef668x"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-tef668x"
+
+[[boards]]
 id = "kicad-tv070wxm-hat"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-tv070wxm-hat"
+
+[[boards]]
+id = "kicad-zupsc-carrier"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zupsc-carrier"
+
+[[boards]]
+id = "kicad-zupsc-daughter"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zupsc-daughter"
+
+[[boards]]
+id = "kicad-zynq-som"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zynq-som"
+
+[[boards]]
+id = "kicad-zynqpcb"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zynqpcb"
+
+[[boards]]
+id = "siemens-esp-moonlight"
+eda = "siemens"
+category = "easyeda-legacy"
+path = "boards/siemens-esp-moonlight"
 
 # [[pairs]] entries: id, eda, path = "pairs/<id>"
 

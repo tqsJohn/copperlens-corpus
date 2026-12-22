@@ -1,0 +1,139 @@
+schema_version = 1
+id = "allegro-beaglev-fire"
+title = "BeagleV-Fire single board computer, revision A (12-layer)"
+eda = "allegro"
+eda_version = "17.4-S031"
+eda_version_source = "TOP.art: G04 File Origin:  Cadence Allegro 17.4-S031*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/beagleboard/beaglev-fire"
+source_commit = "cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c"
+source_url = "https://github.com/beagleboard/beaglev-fire/tree/cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c/design/gerbers"
+license = "CC-BY-4.0"
+license_url = "https://github.com/beagleboard/beaglev-fire/blob/cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c/LICENSE"
+license_evidence = "LICENSE@cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c (repository root) is the CC BY 4.0 text with the copyright lines of both companies; README.md has no other license terms."
+attribution = "Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeagleV-Fire)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "83a57f446e40c070b4847880a4fc2fba4b401b5717e5f36ea08cc9ac5c3c597a"
+board_zip_sha256 = "162253843d8f48c45db0b895105f65c39b7a952bbf54e5c8c0ffe7779eb22ba9"
+notes = "Repacked from design/gerbers/: only fabrication Gerber/Excellon layers are kept. Excluded: DRILL.art (drill drawing), the Allegro parameter and tool lists, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board."
+
+[[files]]
+member = "BOTTOM.art"
+sha256 = "0663b48ff44143fdd018cdf93d4f69dea8a5e5ea174b4a2b150d6d8101e75c22"
+upstream_path = "design/gerbers/BOTTOM.art"
+upstream_sha256 = "0663b48ff44143fdd018cdf93d4f69dea8a5e5ea174b4a2b150d6d8101e75c22"
+
+[[files]]
+member = "BeagleV-FIRE_REV-A_230911-1-12.drl"
+sha256 = "8a9c049dd5a50777f095e47a753ef7caa6a34868fee9db5ede7b1aa1a682586d"
+upstream_path = "design/gerbers/BeagleV-FIRE_REV-A_230911-1-12.drl"
+upstream_sha256 = "8a9c049dd5a50777f095e47a753ef7caa6a34868fee9db5ede7b1aa1a682586d"
+
+[[files]]
+member = "LAY10.art"
+sha256 = "3e02b1decdab8ab333885757f737717680b9fdeadb79bf64cc578ddb3242abd1"
+upstream_path = "design/gerbers/LAY10.art"
+upstream_sha256 = "3e02b1decdab8ab333885757f737717680b9fdeadb79bf64cc578ddb3242abd1"
+
+[[files]]
+member = "LAY11_GND.art"
+sha256 = "cbd57cae3ffaa034e30f22b7ab61ca998284b807637ddf38766424a63587dd3a"
+upstream_path = "design/gerbers/LAY11_GND.art"
+upstream_sha256 = "cbd57cae3ffaa034e30f22b7ab61ca998284b807637ddf38766424a63587dd3a"
+
+[[files]]
+member = "LAY2_GND.art"
+sha256 = "038561c76fa29fcb79b453df76bf35edca1db1d606887914f7212277ee663be7"
+upstream_path = "design/gerbers/LAY2_GND.art"
+upstream_sha256 = "038561c76fa29fcb79b453df76bf35edca1db1d606887914f7212277ee663be7"
+
+[[files]]
+member = "LAY3.art"
+sha256 = "284f4f0578485dc3d7fe2401403990412d6d7108ff9e89dd5bbc4c7a050a78c2"
+upstream_path = "design/gerbers/LAY3.art"
+upstream_sha256 = "284f4f0578485dc3d7fe2401403990412d6d7108ff9e89dd5bbc4c7a050a78c2"
+
+[[files]]
+member = "LAY4_GND.art"
+sha256 = "32787ac939548fb8078d6ae968b6a347d48080764708fe67fbf2d541244d555f"
+upstream_path = "design/gerbers/LAY4_GND.art"
+upstream_sha256 = "32787ac939548fb8078d6ae968b6a347d48080764708fe67fbf2d541244d555f"
+
+[[files]]
+member = "LAY5.art"
+sha256 = "4b5ba207df6f3ca65f67132dcef4cc741923e276d6e72a5d5906d5ead761e89c"
+upstream_path = "design/gerbers/LAY5.art"
+upstream_sha256 = "4b5ba207df6f3ca65f67132dcef4cc741923e276d6e72a5d5906d5ead761e89c"
+
+[[files]]
+member = "LAY6_GND.art"
+sha256 = "206e77bf8da21595d7bd8c91a3e9b84866e483461197cc2c65933f47e6c05e46"
+upstream_path = "design/gerbers/LAY6_GND.art"
+upstream_sha256 = "206e77bf8da21595d7bd8c91a3e9b84866e483461197cc2c65933f47e6c05e46"
+
+[[files]]
+member = "LAY7_PWR.art"
+sha256 = "de1466e732cc6b2de7e2aa7666ac08ad70f53a1c1e98e13cee41663db22aa34e"
+upstream_path = "design/gerbers/LAY7_PWR.art"
+upstream_sha256 = "de1466e732cc6b2de7e2aa7666ac08ad70f53a1c1e98e13cee41663db22aa34e"
+
+[[files]]
+member = "LAY8_PWR.art"
+sha256 = "ae5adcd41a2058c693f39037271b7a9b8cf0011bd8fe4b78d25e08a897c75adc"
+upstream_path = "design/gerbers/LAY8_PWR.art"
+upstream_sha256 = "ae5adcd41a2058c693f39037271b7a9b8cf0011bd8fe4b78d25e08a897c75adc"
+
+[[files]]
+member = "LAY9_GND.art"
+sha256 = "6e140c6c12b875225812c8b1bc4157b973a544a694058cc79e46e14e77aa0c58"
+upstream_path = "design/gerbers/LAY9_GND.art"
+upstream_sha256 = "6e140c6c12b875225812c8b1bc4157b973a544a694058cc79e46e14e77aa0c58"
+
+[[files]]
+member = "MASK_BOT.art"
+sha256 = "ab6325ebe9cf6c94505a123dd9cc641bdc3260e3c8fa8c15e963e91ecd63d958"
+upstream_path = "design/gerbers/MASK_BOT.art"
+upstream_sha256 = "ab6325ebe9cf6c94505a123dd9cc641bdc3260e3c8fa8c15e963e91ecd63d958"
+
+[[files]]
+member = "MASK_TOP.art"
+sha256 = "8635f26abd0318f1e2abbd310944f3ad11513df222c73db4bd1ed8d8f843a96e"
+upstream_path = "design/gerbers/MASK_TOP.art"
+upstream_sha256 = "8635f26abd0318f1e2abbd310944f3ad11513df222c73db4bd1ed8d8f843a96e"
+
+[[files]]
+member = "OUTLINE.art"
+sha256 = "7c5172ac049b672c9bcb59181354a734a308710932bdb9ab9ff5a78990197789"
+upstream_path = "design/gerbers/OUTLINE.art"
+upstream_sha256 = "7c5172ac049b672c9bcb59181354a734a308710932bdb9ab9ff5a78990197789"
+
+[[files]]
+member = "PAST_BOT.art"
+sha256 = "5c03fa63e3a34540d6ce0be585641c3c9e45f842c0318cd68eec1d5fedf6e3ff"
+upstream_path = "design/gerbers/PAST_BOT.art"
+upstream_sha256 = "5c03fa63e3a34540d6ce0be585641c3c9e45f842c0318cd68eec1d5fedf6e3ff"
+
+[[files]]
+member = "PAST_TOP.art"
+sha256 = "125870ad3b9504c30988429be801187a6647d2c40d0e29b7aab9c61a362984dc"
+upstream_path = "design/gerbers/PAST_TOP.art"
+upstream_sha256 = "125870ad3b9504c30988429be801187a6647d2c40d0e29b7aab9c61a362984dc"
+
+[[files]]
+member = "SILK_BOT.art"
+sha256 = "80adb581b154929095903d119c9a8055fe40b5e87835d6859f12a15bbfd8e98e"
+upstream_path = "design/gerbers/SILK_BOT.art"
+upstream_sha256 = "80adb581b154929095903d119c9a8055fe40b5e87835d6859f12a15bbfd8e98e"
+
+[[files]]
+member = "SILK_TOP.art"
+sha256 = "a1c108086c3ab89c1a0e1988cb7457c175fecc2549cf1b307529cb72661c9d87"
+upstream_path = "design/gerbers/SILK_TOP.art"
+upstream_sha256 = "a1c108086c3ab89c1a0e1988cb7457c175fecc2549cf1b307529cb72661c9d87"
+
+[[files]]
+member = "TOP.art"
+sha256 = "f54de9df34c222e96d861608bc94636bce5919f6f9429367efb75bead8f4dc5a"
+upstream_path = "design/gerbers/TOP.art"
+upstream_sha256 = "f54de9df34c222e96d861608bc94636bce5919f6f9429367efb75bead8f4dc5a"
