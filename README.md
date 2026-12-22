@@ -2,8 +2,10 @@
 
 A corpus of real, openly licensed PCB manufacturing outputs (Gerber, Excellon,
 Gerber job files) plus independently derived, tool-independent "truth" facts
-(standard answers) for every board. Every board is pinned to a public upstream
-commit and carries its upstream license.
+(standard answers) for every board. It also holds version pairs: two published
+versions of one design with the standard answers for their differences. Every
+board and version pair is pinned to public upstream commits and carries its
+upstream license.
 
 This repository only holds the data and its static compliance check
 (`verify`). Running copperlens against the corpus, regression comparison and
@@ -26,6 +28,14 @@ performance measurement live in the copperlens repository.
 │       ├── truth.toml independently derived facts (standard answers)
 │       ├── LICENSE    upstream license text, verbatim
 │       └── NOTICE     attribution / share-alike / modification notes (when required)
+├── pairs/
+│   └── <id>/          one directory per version pair, <id> = <eda>-<slug>
+│       ├── old.zip    manufacturing outputs of the old version
+│       ├── new.zip    manufacturing outputs of the new version
+│       ├── meta.toml  provenance of both versions
+│       ├── truth.toml independently derived difference facts (old -> new)
+│       ├── LICENSE    upstream license text, verbatim
+│       └── NOTICE     as for boards (when required)
 └── runner/
     ├── corpus_runner.py
     └── tests/test_verify.py
@@ -34,9 +44,11 @@ performance measurement live in the copperlens repository.
 - `manifest.toml` holds the policy enforced by `verify` (license whitelist,
   NOTICE and share-alike sets, zip limits, forbidden keywords, coverage
   targets, category -> EDA mapping), the fact vocabulary (one
-  `[facts.<name>]` table per fact name with `unit` (`count` or `nm`) and
+  `[facts.<name>]` table per fact name with `unit` (`count`, `nm` or `um2`) and
   `description`) and one
-  `[[boards]]` entry (`id`, `eda`, `category`, `path`) per board.
+  `[[boards]]` entry (`id`, `eda`, `category`, `path`) per board. Version pairs
+  have their own vocabulary (`[pair_facts.<name>]`, same keys) and one
+  `[[pairs]]` entry (`id`, `eda`, `path`) per pair; both are optional.
 - `meta.toml` records where the board came from: `source_repo`,
   `source_commit` (40 hex), `source_url` and `license_url` (both at that
   commit), `license` (SPDX id), `license_evidence`, `attribution`, the EDA
@@ -49,7 +61,7 @@ performance measurement live in the copperlens repository.
   `name` must be defined in `manifest.toml` `[facts]`. `expect`, `abs_tol`
   and `rel_tol` are finite numbers (booleans, strings, nan and inf are
   rejected; tolerances are non-negative). A `count` fact has an integer
-  `expect`; an `nm` fact has a number. Without a tolerance a fact is exact:
+  `expect`; an `nm` or `um2` fact has a number. Without a tolerance a fact is exact:
   `expect` is an integer and a value matches when `actual == expect`. With
   `abs_tol` and/or `rel_tol` a value matches when
   `|actual - expect| <= max(abs_tol, rel_tol * |expect|)` (a missing tolerance
@@ -57,13 +69,31 @@ performance measurement live in the copperlens repository.
   comparison. Facts are derived without copperlens (Gerber job files, X2
   attributes, README dimensions, one-off parsing scripts); `source` says how
   and must not cite copperlens.
+- Copper area, minimum spacing and minimum line width are recorded per copper
+  layer (`_top`, `_bottom`, `_inner1`, `_inner2`, ...), the minimum annular ring
+  once per board. The exact definitions are the descriptions in `manifest.toml`.
+  They are purely geometric and are not design-rule values. A measure fact is
+  written only where independent methods agree and the definition has one clear
+  answer; a missing fact means "no answer", not zero.
+- A pair's `meta.toml` has the shared keys (`schema_version = 1`, `id`, `title`,
+  `eda`, `source_repo`, `license`, `license_evidence`, `attribution`,
+  `retrieved`, optional `notes`) and one table per version, `[old]` and `[new]`,
+  each with `eda_version`, `eda_version_source`, `source_commit`, `source_url`,
+  `license_url`, `packaging`, `upstream_sha256`, `zip_sha256` and a
+  `[[old.files]]` / `[[new.files]]` table (optional `modifications`), with the
+  same meaning as for boards.
+- A pair's `truth.toml` has `schema_version = 1`, `pair` and `[[facts]]` with the
+  same keys and comparison rule as for boards; `name` must be defined in
+  `[pair_facts]`. The facts describe the change from old to new at zero offset
+  in file coordinates; a quantity that does not change is an exact 0.
 
 ## License policy
 
 The root `LICENSE` (MIT) covers only the tooling: the runner, its tests, CI
 workflows and documentation. Each board is distributed under its own
 upstream license, recorded in `boards/<id>/meta.toml` and kept verbatim in
-`boards/<id>/LICENSE`.
+`boards/<id>/LICENSE`. Everything in this section applies to `pairs/<id>/` in
+the same way; a pair's NOTICE names both commits.
 
 Allowed licenses (SPDX): MIT, BSD-2-Clause, BSD-3-Clause, 0BSD, CC0-1.0,
 CC-BY-3.0, CC-BY-4.0, Apache-2.0, CERN-OHL-P-2.0, CC-BY-SA-3.0, CC-BY-SA-4.0,
@@ -87,7 +117,7 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
   with EDA installers, no KiCad demo boards, no Ucamco samples, no tracespace
   boards.
 - `verify` scans every zip member, the member names, the zip comment and the
-  board's `meta.toml`, `truth.toml`, `LICENSE` and `NOTICE` for email
+  board's or pair's `meta.toml`, `truth.toml`, `LICENSE` and `NOTICE` for email
   addresses, user home directory paths, drive-letter and UNC paths and the
   `TJ.B_Owner` job attribute, and scans members and TOML files for forbidden
   keywords (Confidential, Proprietary, ITAR, EAR99, Export Controlled,
@@ -99,7 +129,8 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
   sha256) and in `NOTICE`. Boards that need no redaction are preferred.
 - Silkscreen text is geometry and cannot be scanned: every board's legend is
   rendered and reviewed by a person before it is added. Personal data in
-  geometry means the board is rejected.
+  geometry means the board is rejected. The same holds for both versions of a
+  pair.
 - Exception: copyright holders named in an upstream license text and the
   `attribution` field are license obligations and are kept as published.
   Upstream licenses that contain an email address are not accepted.
@@ -118,10 +149,12 @@ runner).
 
 - `verify`: static compliance gate (no copperlens needed). Checks the manifest
   policy and fact vocabulary (PII in `manifest.toml`, keywords in fact
-  descriptions), every board's layout, license, provenance, zip
+  descriptions), every board's and pair's layout, license, provenance, zip
   safety, PII and keywords, and every `truth.toml` against the schema and the
-  `[facts]` vocabulary. Prints `FAIL <scope> <code>: <detail>` lines and
-  `verify: <N> boards, <M> problems`.
+  `[facts]` or `[pair_facts]` vocabulary. Prints `FAIL <scope> <code>: <detail>`
+  lines, `pairs: <P> checked` when there are pairs, and
+  `verify: <N> boards, <M> problems`. `--boards` checks only the listed boards
+  and skips the pairs and the coverage targets.
 - `pack`: deterministic zip (sorted members, 1980-01-01 timestamps, deflate
   level 9, mode 0644).
 
@@ -143,14 +176,30 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    the repository description.
 5. Write `meta.toml` and at least 3 independently derived truth facts whose
    names are defined in `manifest.toml` `[facts]` (add a `[facts.<name>]`
-   entry with `unit` `count` or `nm` and `description` for a new kind of
+   entry with `unit` `count`, `nm` or `um2` and `description` for a new kind of
    fact).
 6. Render the legend layers and review them for personal data.
 7. Add the `[[boards]]` entry and run
    `python3 runner/corpus_runner.py verify --boards <id>`; it must report 0
    problems.
 8. Never add KiCad demos, Ucamco samples, tracespace boards, customer files or
-   EDA installer examples, and take at most one board per upstream repository.
+   EDA installer examples, and take at most one entry per upstream repository:
+   one board or one version pair.
+
+## Adding a version pair
+
+The rules for boards apply to both versions, with these differences:
+
+1. Both versions come from the same upstream repository, as two commits or as two
+   directories of one commit, and the same license text covers both.
+2. Keep the same kinds of files on both sides. Leave out a drill file that only
+   repeats hits of another one, and say so in `notes`.
+3. Pack each version separately:
+   `pack --src DIR --out pairs/<id>/old.zip` and `.../new.zip`.
+4. Derive the difference facts from the two final zips with two independent
+   methods and use only names defined in `manifest.toml` `[pair_facts]`.
+5. Add the `[[pairs]]` entry and run `python3 runner/corpus_runner.py verify`
+   without `--boards`; it must report 0 problems.
 
 ## Coverage
 
@@ -158,6 +207,7 @@ Each category (`kicad`, `eagle`, `altium`, `easyeda-legacy`) needs at least 3
 boards and the corpus at least 12; `verify` fails otherwise. The `altium`
 category also accepts CircuitMaker and Protel output; `easyeda-legacy` accepts
 EasyEDA and other tools (DipTrace, Allegro, OrCAD, Siemens, DesignSpark).
+Version pairs do not count towards coverage.
 
 ## Boards
 
@@ -175,3 +225,11 @@ EasyEDA and other tools (DipTrace, Allegro, OrCAD, Siemens, DesignSpark).
 | kicad-allpixel-mini | kicad | kicad | 4.0.4 | MIT | https://github.com/ManiacalLabs/AllPixel/tree/20bef16a42ae6cde7445153fe22a3c419e95f3a8/PCB/AllPixelMini/PCB/gerber |
 | kicad-simplebus2-buzzer | kicad | kicad | 6.0.2 | CC0-1.0 | https://github.com/plusvic/simplebus2-intercom/tree/d3a0fd15acb94dc279f4a11ddfe211b590f1c61a/buzzer/pcb |
 | kicad-tv070wxm-hat | kicad | kicad | 9.0.9 | CC0-1.0 | https://github.com/ScandentLLC/tv070wxm-hat/tree/2299914500a9d1bdfc43bdbb44e0e76727f3ea3b/gerbers |
+
+## Version pairs
+
+| id | eda | eda_version (old -> new) | license | old | new |
+|---|---|---|---|---|---|
+| altium-as5600-sensor | altium | 20.1.12 -> 22.11.1 | MIT | https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/tree/f77d72c10956438d6455e2f65d074b35bf0df9d0/AS5600_AS5601/Project%20Outputs%20for%20AS5600_AS5601 | https://github.com/S-LABc/AMS-AS5600-AS5601-Sensors-Board/tree/3ec4d504d92eeb0f5a8a1ebe03cfb73d125a1454/AS5600_AS5601/Project%20Outputs%20for%20AS5600_AS5601 |
+| easyeda-picoled | easyeda | Pro 2.2.38.8 -> Pro 2.2.39.2 | Apache-2.0 | https://github.com/kaydensigh/PicoLED/tree/f68812e349e09f700bb77cbee93b3032a7a2d54a/export/Gerber | https://github.com/kaydensigh/PicoLED/tree/d9a1b98ec9c513afb24e9f2f907cc29b3e359794/export/Gerber |
+| kicad-kvm-opto-harness | kicad | 7.0.11 | CERN-OHL-P-2.0 | https://github.com/IMUR/kvm-opto-harness/tree/575cc088026a4ef026e24f1124eed01e5b4097ec/rev1/fab | https://github.com/IMUR/kvm-opto-harness/tree/575cc088026a4ef026e24f1124eed01e5b4097ec/rev2/fab |
