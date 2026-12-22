@@ -27,3 +27,43 @@ source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G02 corner arcs 
 name = "file_count"
 expect = 11
 source = "number of members in board.zip (8 Gerber + 3 Excellon)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 316328191
+rel_tol = 0.0001
+source = "Gerber_TopLayer.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 6 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 312631758
+rel_tol = 0.0001
+source = "Gerber_BottomLayer.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 5 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 194230
+abs_tol = 100
+source = "Gerber_TopLayer.GTL: closest pair of disconnected copper islands at (50.165, -35.9372) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 30 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 282499
+abs_tol = 100
+source = "Gerber_BottomLayer.GBL: closest pair of disconnected copper islands at (35.4042, -15.7192) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 32 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 254000
+source = "Gerber_TopLayer.GTL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 25 of 36 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 254000
+source = "Gerber_BottomLayer.GBL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 3 of 3 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 157300
+abs_tol = 100
+source = "minimum over all copper layers at the 0.305 mm hole at (22.206, -5.588) mm on Gerber_TopLayer.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

@@ -27,3 +27,38 @@ name = "outline_height"
 expect = 23165000
 abs_tol = 500000
 source = "bbox of TDR1.boardoutline.ger (%INBoard Outline*%) draw geometry incl. arc extrema (one-off script outline_extents.py)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 555526812
+rel_tol = 0.0001
+source = "TDR1.toplayer.ger: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 578587018
+rel_tol = 0.0001
+source = "TDR1.bottomlayer.ger: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 152426
+abs_tol = 100
+source = "TDR1.toplayer.ger: closest pair of disconnected copper islands at (17.6344, 6.838) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 3 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 152426
+abs_tol = 100
+source = "TDR1.bottomlayer.ger: closest pair of disconnected copper islands at (19.1956, 8.402) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 74 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 609600
+source = "TDR1.toplayer.ger: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 11 of 13 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 126500
+abs_tol = 100
+source = "minimum over all copper layers at the 0.35 mm hole at (16.828, 17.78) mm on TDR1.toplayer.ger: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

@@ -27,3 +27,43 @@ source = "centerline bbox of all draws in SimpleFOCDriver.GM1, inch %FSLAX25Y25%
 name = "file_count"
 expect = 10
 source = "number of members in board.zip (10 Gerber/Excellon files)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 2247638756
+rel_tol = 0.0001
+source = "SimpleFOCDriver.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 2226835043
+rel_tol = 0.0001
+source = "SimpleFOCDriver.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 136271
+abs_tol = 100
+source = "SimpleFOCDriver.GTL: closest pair of disconnected copper islands at (18.0762, 7.1862) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 129 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 199862
+abs_tol = 100
+source = "SimpleFOCDriver.GBL: closest pair of disconnected copper islands at (31.2284, 47.8926) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 64 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 199898
+source = "SimpleFOCDriver.GTL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 3 of 11 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 254000
+source = "SimpleFOCDriver.GBL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 102 of 109 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 150114
+abs_tol = 100
+source = "minimum over all copper layers at the 0.4999 mm hole at (36.068, 33.401) mm on SimpleFOCDriver.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

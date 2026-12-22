@@ -32,3 +32,72 @@ name = "outline_height"
 expect = 30250000
 abs_tol = 500000
 source = "bbox of APmini-Edge.Cuts.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 549319627
+rel_tol = 0.0001
+source = "APmini-F.Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 1033131674
+rel_tol = 0.0001
+source = "APmini-In1.Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1044583323
+rel_tol = 0.0001
+source = "APmini-In2.Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 94260990
+rel_tol = 0.0001
+source = "APmini-B.Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 10 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 200850
+abs_tol = 100
+source = "APmini-F.Cu.gbr: closest pair of disconnected copper islands at (28.37, -40.6529) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 50 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 282107
+abs_tol = 100
+source = "APmini-In1.Cu.gbr: closest pair of disconnected copper islands at (36.312, -45.5112) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 10 nm, gerbv 2.10 zoom at 0.1 um/px within 2 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 325000
+abs_tol = 100
+source = "APmini-In2.Cu.gbr: closest pair of disconnected copper islands at (47.75, -38.375) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 400000
+abs_tol = 100
+source = "APmini-B.Cu.gbr: closest pair of disconnected copper islands at (41.55, -49) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 250000
+source = "APmini-F.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 109 of 139 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 250000
+source = "APmini-In2.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 3 of 30 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 250000
+source = "APmini-B.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 18 of 23 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 100000
+abs_tol = 100
+source = "minimum over all copper layers at the 0.4 mm hole at (34.5, -36.75) mm on APmini-F.Cu.gbr: hole centre to pad edge minus hole radius; plating not declared in the merged drill file; two G85 slots excluded; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

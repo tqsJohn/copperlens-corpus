@@ -27,3 +27,112 @@ source = "centerline bbox of TINYMODULE-V3_Profile.gbr, inch %FSLAX26Y26% (one-o
 name = "file_count"
 expect = 14
 source = "number of members in board.zip (13 Gerber X2 + 1 Excellon)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 275427622
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_Top.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 12 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 610045829
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_1.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 4 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 193322329
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_2.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 14 ppm, gerbv 2.10 raster at 4 um/px within 0.14 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 315498294
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_3.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 8 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 590487385
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_4.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 4 ppm, gerbv 2.10 raster at 4 um/px within 0.10 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 231759964
+rel_tol = 0.0001
+source = "TINYMODULE-V3_Copper_Signal_Bot.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 13 ppm, gerbv 2.10 raster at 4 um/px within 0.09 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 45209
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_Top.gbr: closest pair of disconnected copper islands (a rounded-rectangle pad and a 0.484632 mm draw) at (1.5233, 21.3313) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 5 nm, gerbv 2.10 zoom at 0.1 um/px within 64 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 126982
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_1.gbr: closest pair of disconnected copper islands at (12.5477, 13.8625) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 4 nm, gerbv 2.10 zoom at 0.1 um/px within 37 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 126988
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_2.gbr: closest pair of disconnected copper islands at (11.1926, 1.8098) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 21 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 126983
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_3.gbr: closest pair of disconnected copper islands at (17.1448, 19.15) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 3 nm, gerbv 2.10 zoom at 0.1 um/px within 37 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 126982
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_4.gbr: closest pair of disconnected copper islands at (12.5477, 13.8625) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 4 nm, gerbv 2.10 zoom at 0.1 um/px within 37 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 97020
+abs_tol = 100
+source = "TINYMODULE-V3_Copper_Signal_Bot.gbr: closest pair of disconnected copper islands (a 0.449986 mm round pad and a 0.254 mm draw) at (7.1977, 3.5326) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 36 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 127000
+source = "TINYMODULE-V3_Copper_Signal_Top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 297 of 423 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner1"
+expect = 254000
+source = "TINYMODULE-V3_Copper_Signal_1.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 69 of 69 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 127000
+source = "TINYMODULE-V3_Copper_Signal_2.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 237 of 251 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner3"
+expect = 127000
+source = "TINYMODULE-V3_Copper_Signal_3.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 279 of 296 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_inner4"
+expect = 249987
+abs_tol = 1
+source = "TINYMODULE-V3_Copper_Signal_4.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 75 of 75 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 127000
+source = "TINYMODULE-V3_Copper_Signal_Bot.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 278 of 341 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 25032
+abs_tol = 100
+source = "minimum over all copper layers at the 0.5999 mm hole at (0, 11.13) mm on TINYMODULE-V3_Copper_Signal_Bot.gbr: hole centre to pad edge minus hole radius; plated half-hole on the board edge, centred on a 1.8 x 0.650011 mm rounded-rectangle pad, ring along the short side (0.650011/2 - 0.599948/2); one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"

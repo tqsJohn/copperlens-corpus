@@ -27,3 +27,38 @@ source = "centerline bbox of Gerber_BoardOutlineLayer.GKO incl. G03 corner arcs 
 name = "file_count"
 expect = 11
 source = "number of members in board.zip (9 Gerber + 2 Excellon)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1186110454
+rel_tol = 0.0001
+source = "Gerber_TopLayer.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1323815616
+rel_tol = 0.0001
+source = "Gerber_BottomLayer.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 204000
+abs_tol = 2500
+source = "Gerber_TopLayer.GTL: closest pair of disconnected copper islands at (4.318, -7.113) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm; abs_tol covers the start/end radius mismatch of arcs in this file"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 255864
+abs_tol = 2800
+source = "Gerber_BottomLayer.GBL: closest pair of disconnected copper islands at (-12.4399, -8.3025) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 145 nm; abs_tol covers the start/end radius mismatch of arcs in this file"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 187000
+source = "Gerber_TopLayer.GTL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 1 of 1 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 152500
+abs_tol = 100
+source = "minimum over all copper layers at the 0.305 mm hole at (0.061, -17.353) mm on Gerber_TopLayer.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"

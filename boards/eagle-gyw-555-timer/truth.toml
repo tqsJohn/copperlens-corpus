@@ -27,3 +27,43 @@ name = "outline_height"
 expect = 46660000
 abs_tol = 500000
 source = "bbox of profile.gbr (TF.FileFunction Profile,NP) draw geometry incl. arc extrema (one-off script outline_extents.py)"
+
+[[facts]]
+name = "copper_area_top"
+expect = 164541902
+rel_tol = 0.0001
+source = "copper_top.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 7 ppm, gerbv 2.10 raster at 4 um/px within 0.09 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1595141206
+rel_tol = 0.0001
+source = "copper_bottom.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 1016000
+abs_tol = 100
+source = "copper_top.gbr: closest pair of disconnected copper islands at (13.208, 23.622) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 254082
+abs_tol = 100
+source = "copper_bottom.gbr: closest pair of disconnected copper islands at (30.5344, 33.7684) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 nm, gerbv 2.10 zoom at 0.1 um/px within 73 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 1016000
+source = "copper_top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 2 of 2 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 609600
+source = "copper_bottom.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 5 of 6 such draws keep their own width in the final copper"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 253899
+abs_tol = 100
+source = "minimum over all copper layers at the 0.813 mm hole at (13.97, 43.18) mm on copper_top.gbr: hole centre to pad edge minus hole radius; plating not declared in the drill file; drawn pads not counted (they would give 253900); one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
