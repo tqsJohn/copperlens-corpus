@@ -294,14 +294,16 @@ def _check_entries(manifest: dict, kind: str, keys: tuple[str, ...], seen: set[s
     return out
 
 
-def check_manifest(manifest: dict) -> list[Problem]:
-    out = check_policy(manifest)
-    if out:
-        return out
+def _check_all_entries(manifest: dict) -> list[Problem]:
+    """Problems of [[boards]] and [[pairs]]; needs a policy without problems."""
     seen: set[str] = set()
-    out += _check_entries(manifest, "board", BOARD_ENTRY_KEYS, seen)
+    out = _check_entries(manifest, "board", BOARD_ENTRY_KEYS, seen)
     out += _check_entries(manifest, "pair", PAIR_ENTRY_KEYS, seen)
     return out
+
+
+def check_manifest(manifest: dict) -> list[Problem]:
+    return check_policy(manifest) or _check_all_entries(manifest)
 
 
 def _entries_by_id(manifest: dict, key: str) -> dict[str, dict]:
@@ -607,7 +609,7 @@ def upstream_listing_sha256(files: list[dict]) -> str:
     return sha256_bytes(lines.encode("utf-8"))
 
 
-def check_provenance(meta: dict, scope: str) -> list[Problem]:
+def check_provenance(meta: dict, scope: str, zip_key: str = "board_zip_sha256") -> list[Problem]:
     out = []
     files = [f for f in meta.get("files", []) if set(f) == FILE_KEYS]
     mods = meta.get("modifications", [])
@@ -615,8 +617,8 @@ def check_provenance(meta: dict, scope: str) -> list[Problem]:
     if meta.get("packaging") == "upstream-zip":
         if mods:
             out.append(Problem(scope, "provenance_modified_upstream_zip", "upstream-zip boards must not have modifications"))
-        if meta.get("upstream_sha256") != meta.get("board_zip_sha256"):
-            out.append(Problem(scope, "provenance_upstream_sha", "upstream-zip: upstream_sha256 must equal board_zip_sha256"))
+        if meta.get("upstream_sha256") != meta.get(zip_key):
+            out.append(Problem(scope, "provenance_upstream_sha", f"upstream-zip: upstream_sha256 must equal {zip_key}"))
         for f in files:
             if f["sha256"] != f["upstream_sha256"]:
                 out.append(Problem(scope, "provenance_file_sha", f"{f['member']}: sha256 != upstream_sha256"))
@@ -782,8 +784,6 @@ def check_pair(pair_dir: Path, policy: dict, vocab: dict) -> tuple[list[Problem]
     """All checks for one version pair directory. Returns problems and the parsed meta (or None)."""
     scope = pair_dir.name
     out = check_entry_dir(pair_dir, "pair", PAIR_ALLOWED_FILES)
-    if not _is_real_dir(pair_dir):
-        return out, None
     zips: dict[str, tuple[str, dict[str, str | None]]] = {}
     for side in SIDES:
         zip_path = _regular(pair_dir, f"{side}.zip")
@@ -791,6 +791,8 @@ def check_pair(pair_dir: Path, policy: dict, vocab: dict) -> tuple[list[Problem]
             zprobs, members = check_zip(zip_path, policy, f"{scope}/{side}")
             out += zprobs
             zips[side] = (sha256_file(zip_path), members)
+    if len(zips) == 2 and zips["old"][0] == zips["new"][0]:
+        out.append(Problem(scope, "pair_identical_zips", "old.zip and new.zip have the same sha256"))
     out += _scan_texts(pair_dir, policy)
     meta, probs = _load_entry_toml(pair_dir, "meta")
     out += probs
@@ -803,15 +805,13 @@ def check_pair(pair_dir: Path, policy: dict, vocab: dict) -> tuple[list[Problem]
             notice = _read_notice(pair_dir)
             for side in SIDES:
                 s = f"{scope}/{side}"
-                # the same shape as a board meta, so the board checks apply
-                view = {**meta[side], "license": meta["license"], "board_zip_sha256": meta[side]["zip_sha256"]}
-                out += check_notice(view, notice, policy, s)
+                out += check_notice({**meta[side], "license": meta["license"]}, notice, policy, s)
                 if side in zips:
                     zip_sha, members = zips[side]
                     if meta[side]["zip_sha256"] != zip_sha:
                         out.append(Problem(s, "zip_sha_mismatch", f"zip_sha256 != sha256({side}.zip)"))
-                    out += check_files_table(view, members, s)
-                out += check_provenance(view, s)
+                    out += check_files_table(meta[side], members, s)
+                out += check_provenance(meta[side], s, "zip_sha256")
     truth, probs = _load_entry_toml(pair_dir, "truth")
     out += probs
     if truth is not None:
@@ -830,12 +830,9 @@ def check_coverage(metas: dict[str, dict], policy: dict) -> list[Problem]:
     return out
 
 
-def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
-    manifest = load_manifest(corpus)
-    problems = check_policy(manifest)
-    if problems:
-        return 0, problems
-    problems = check_manifest(manifest)
+def _verify_boards(corpus: Path, manifest: dict, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
+    """Check the manifest entries and the boards; needs a policy without problems."""
+    problems = _check_all_entries(manifest)
     policy = manifest["policy"]
     vocab = manifest["facts"]
     problems += scan_pii((corpus / "manifest.toml").read_bytes(), "manifest.toml", "manifest")
@@ -872,12 +869,11 @@ def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[
     return len(dirs), problems
 
 
-def verify_pairs(corpus: Path) -> tuple[int, list[Problem]]:
-    """Check pairs/ against [[pairs]] and every pair in it. An unusable policy is reported by verify_corpus."""
-    manifest = load_manifest(corpus)
-    if check_policy(manifest):
-        return 0, []
+def _verify_pairs(corpus: Path, manifest: dict) -> tuple[int, list[Problem]]:
+    """Check pairs/ against [[pairs]] and every pair in it; needs a policy without problems."""
     pairs_dir = corpus / "pairs"
+    if os.path.lexists(pairs_dir) and not _is_real_dir(pairs_dir):
+        return 0, [Problem("pairs", "pairs_not_a_directory", "pairs/ must be a directory, not a symlink or a file")]
     entries = _entries_by_id(manifest, "pairs")
     dirs, problems = list_entry_dirs(pairs_dir, "pair", entries)
     for pid in dirs:
@@ -888,18 +884,35 @@ def verify_pairs(corpus: Path) -> tuple[int, list[Problem]]:
     return len(dirs), problems
 
 
+def verify_corpus(corpus: Path, board_ids: list[str] | None) -> tuple[int, list[Problem]]:
+    """Check the manifest and the boards (all, or only board_ids)."""
+    manifest = load_manifest(corpus)
+    problems = check_policy(manifest)
+    return (0, problems) if problems else _verify_boards(corpus, manifest, board_ids)
+
+
+def verify_pairs(corpus: Path) -> tuple[int, list[Problem]]:
+    """Check the manifest policy and all version pairs."""
+    manifest = load_manifest(corpus)
+    problems = check_policy(manifest)
+    return (0, problems) if problems else _verify_pairs(corpus, manifest)
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     corpus = args.corpus.resolve()
     ids = [x for x in args.boards.split(",") if x] if args.boards else None
     try:
-        n, problems = verify_corpus(corpus, ids)
-        pairs = 0
-        if ids is None:
-            pairs, pprobs = verify_pairs(corpus)
-            problems += pprobs
+        manifest = load_manifest(corpus)
     except UsageError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    n = pairs = 0
+    problems = check_policy(manifest)
+    if not problems:
+        n, problems = _verify_boards(corpus, manifest, ids)
+        if ids is None:
+            pairs, pprobs = _verify_pairs(corpus, manifest)
+            problems += pprobs
     problems = sorted(problems, key=lambda p: (p.scope, p.code, p.detail))
     if args.json:
         doc = {

@@ -154,7 +154,8 @@ runner).
   `[facts]` or `[pair_facts]` vocabulary. Prints `FAIL <scope> <code>: <detail>`
   lines, `pairs: <P> checked` when there are pairs, and
   `verify: <N> boards, <M> problems`. `--boards` checks only the listed boards
-  and skips the pairs and the coverage targets.
+  and skips the pairs, the 1:1 match between `[[boards]]` and `boards/`, and the
+  coverage targets.
 - `pack`: deterministic zip (sorted members, 1980-01-01 timestamps, deflate
   level 9, mode 0644).
 
@@ -180,8 +181,9 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    fact).
 6. Render the legend layers and review them for personal data.
 7. Add the `[[boards]]` entry and run
-   `python3 runner/corpus_runner.py verify --boards <id>`; it must report 0
-   problems.
+   `python3 runner/corpus_runner.py verify --boards <id>`, then once more
+   without `--boards` (only the complete run notices a missing `[[boards]]`
+   entry); both must report 0 problems.
 8. Never add KiCad demos, Ucamco samples, tracespace boards, customer files or
    EDA installer examples, and take at most one entry per upstream repository:
    one board or one version pair.

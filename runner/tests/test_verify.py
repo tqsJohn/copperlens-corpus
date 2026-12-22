@@ -845,6 +845,21 @@ class PairLayoutTests(PairCase):
         (self.pair / "NOTICE").symlink_to(self.pair / "LICENSE")
         self.assertEqual(self.recheck(), {(PAIR_ID, "pair_symlink")})
 
+    def test_identical_zips(self):
+        self.assertEqual(self.found(new_members=DEFAULT_MEMBERS), {(PAIR_ID, "pair_identical_zips")})
+
+    def test_pairs_root_not_a_directory(self):
+        make_pair(self.corpus)
+        root = self.corpus / "pairs"
+        real = root.rename(self.tmp / "elsewhere")
+        for label, create in (("symlink", lambda: root.symlink_to(real)),
+                              ("dangling symlink", lambda: root.symlink_to(self.tmp / "nowhere")),
+                              ("file", lambda: root.write_text("x"))):
+            with self.subTest(label):
+                create()
+                self.assertEqual(self.recheck(), {("pairs", "pairs_not_a_directory")})
+                root.unlink()
+
 
 class PairMetaTests(PairCase):
     def test_side_missing_key(self):
@@ -904,6 +919,50 @@ class PairMetaTests(PairCase):
         self.assertEqual(self.recheck(), set())
 
 
+class PairProvenanceTests(PairCase):
+    def edited(self, side: str, edit) -> list[tuple[str, str, str]]:
+        """[(scope, code, detail)] of verify_pairs after edit(meta[side])."""
+        make_pair(self.corpus)
+        path = self.pair / "meta.toml"
+        meta = tomllib.loads(path.read_text())
+        edit(meta[side])
+        path.write_text(pair_toml_dumps(meta))
+        return [(p.scope, p.code, p.detail) for p in cr.verify_pairs(self.corpus)[1]]
+
+    @staticmethod
+    def to_upstream_zip(table: dict) -> None:
+        table["packaging"] = "upstream-zip"
+        table["upstream_sha256"] = table["zip_sha256"]
+        for f in table["files"]:
+            f["upstream_path"] = f"gerbers/board.zip!/{f['member']}"
+
+    def test_upstream_zip_side_ok(self):
+        self.assertEqual(self.edited("old", self.to_upstream_zip), [])
+
+    def test_upstream_zip_side_sha_mismatch(self):
+        def edit(table: dict) -> None:
+            self.to_upstream_zip(table)
+            table["upstream_sha256"] = "f" * 64
+        self.assertEqual(self.edited("old", edit), [
+            (f"{PAIR_ID}/old", "provenance_upstream_sha", "upstream-zip: upstream_sha256 must equal zip_sha256")])
+
+    def test_repacked_side_listing_sha_mismatch(self):
+        self.assertEqual(self.edited("new", lambda table: table.update(upstream_sha256="f" * 64)), [
+            (f"{PAIR_ID}/new", "provenance_upstream_sha", "repacked: upstream_sha256 != listing sha256 of files")])
+
+    def test_unrecorded_change(self):
+        def edit(table: dict) -> None:
+            table["files"][0]["upstream_sha256"] = "e" * 64
+            table["upstream_sha256"] = cr.upstream_listing_sha256(table["files"])
+        self.assertEqual(self.edited("new", edit), [
+            (f"{PAIR_ID}/new", "provenance_file_sha", "test-B_Cu.gbr: changed without a modification record")])
+
+    def test_board_message_names_board_key(self):
+        meta = {"packaging": "upstream-zip", "upstream_sha256": "a" * 64, "board_zip_sha256": "b" * 64}
+        self.assertEqual([p.detail for p in cr.check_provenance(meta, BOARD_ID)],
+                         ["upstream-zip: upstream_sha256 must equal board_zip_sha256"])
+
+
 class PairTruthTests(PairCase):
     def test_board_fact_in_pair_truth(self):
         truth = default_pair_truth()
@@ -934,6 +993,33 @@ class PairManifestTests(PairCase):
         text = MANIFEST_HEAD + '\n[pair_facts.x]\nunit = "mm"\ndescription = "Bad unit."\n'
         problems = cr.check_policy(tomllib.loads(text))
         self.assertEqual([(p.code, p.detail.split(":")[0]) for p in problems], [("manifest_facts", "pair_facts.x")])
+
+    def test_bad_pair_facts_table(self):
+        good = {"unit": "count", "description": "d"}
+        for facts, code, detail in ((1, "manifest_type", "[pair_facts] must be a table of fact tables"),
+                                    ({"Bad-Name": good}, "manifest_facts", "pair_facts.Bad-Name: name must match [a-z0-9_]+"),
+                                    ({"x\n": good}, "manifest_facts", "pair_facts.x\n: name must match [a-z0-9_]+")):
+            with self.subTest(facts=facts):
+                manifest = {**tomllib.loads(MANIFEST_HEAD), "pair_facts": facts}
+                self.assertEqual([(p.code, p.detail) for p in cr.check_policy(manifest)], [(code, detail)])
+
+    def test_bad_pair_entry(self):
+        for change, code in (({"eda": None}, "manifest_pair_missing_key"),
+                             ({"eda": 1}, "manifest_type"),
+                             ({"id": "kicad-Bad", "path": "pairs/kicad-Bad"}, "manifest_pair_id"),
+                             ({"eda": "eagle"}, "manifest_pair_id_prefix"),
+                             ({"path": f"boards/{PAIR_ID}"}, "manifest_pair_path")):
+            with self.subTest(change=change):
+                entry = {k: v for k, v in {**PAIR_ENTRY, **change}.items() if v is not None}
+                problems = cr.check_manifest({**tomllib.loads(MANIFEST_HEAD), "pairs": [entry]})
+                self.assertEqual([(p.scope, p.code) for p in problems], [("manifest", code)])
+                self.assertTrue(problems[0].detail.startswith("pairs[0]"), problems[0].detail)
+
+    def test_unusable_policy_reported_by_verify_pairs(self):
+        self.replace_in_manifest("min_truth_facts = 3\n", "")
+        n, problems = cr.verify_pairs(self.corpus)
+        self.assertEqual((n, [(p.code, p.detail) for p in problems]),
+                         (0, [("manifest_missing_key", "policy.min_truth_facts")]))
 
     def test_keyword_in_pair_facts_description(self):
         make_pair(self.corpus)
@@ -985,6 +1071,11 @@ class PairCliTests(PairCase):
         rc, out = self.run_verify()
         self.assertEqual(rc, 1)
         self.assertIn(f"FAIL {PAIR_ID} license_empty: LICENSE is empty\n", out)
+
+    def test_cli_unusable_policy_reported_once(self):
+        self.replace_in_manifest("min_truth_facts = 3\n", "")
+        self.assertEqual(self.run_verify(), (1, "FAIL manifest manifest_missing_key: policy.min_truth_facts\n"
+                                                "verify: 0 boards, 1 problems\n"))
 
     def test_cli_boards_skips_pairs(self):
         (self.pair / "LICENSE").write_text("")

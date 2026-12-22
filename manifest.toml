@@ -167,7 +167,7 @@ description = "Smallest diameter of a solid round aperture (diameter above zero)
 
 [facts.min_annular_ring]
 unit = "nm"
-description = "Smallest annular ring of the board, over every copper layer and every round drill hit (Excellon or Gerber drill file) not declared non-plated; undeclared plating counts as plated. Ring = shortest distance from the hole centre to the edge of the dark flashed (D03) pads that contain it, minus half the drill diameter. Pads made of draws or regions and copper joined to a pad do not count; a hole without a flashed pad on a layer is skipped on that layer. G85 and routed slots are excluded. Pads are not clipped to the board outline, so half-holes on the board edge count."
+description = "Smallest annular ring of the board, over every copper layer and every round drill hit (Excellon or Gerber drill file) not declared non-plated; undeclared plating counts as plated. Ring = shortest distance from the hole centre to the edge of the union of all dark flashed (D03) pads on that layer that contain the hole centre, minus half the drill diameter; pads that share a hole are merged first, not rated one by one. Pads made of draws or regions and copper joined to a pad do not count; a hole without a flashed pad on a layer is skipped on that layer. G85 and routed slots are excluded. Pads are not clipped to the board outline, so half-holes on the board edge count."
 
 # Difference vocabulary: every pairs/<id>/truth.toml fact name must be defined here.
 [pair_facts.drill_hits_unchanged]
