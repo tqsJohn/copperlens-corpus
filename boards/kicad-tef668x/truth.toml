@@ -32,3 +32,40 @@ name = "outline_height"
 expect = 38500019
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in TEF6687-Edge_Cuts.gm1 (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 2556858716
+rel_tol = 0.0001
+source = "TEF6687-F_Cu.gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 2845257361
+rel_tol = 0.0001
+source = "TEF6687-B_Cu.gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 199999
+abs_tol = 100
+source = "TEF6687-F_Cu.gtl: closest pair of disconnected copper islands at (157.298, -64.7506) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 200000
+abs_tol = 100
+source = "TEF6687-B_Cu.gbl: closest pair of disconnected copper islands at (161.9, -60.0625) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 150000
+source = "TEF6687-F_Cu.gtl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 2 of 2 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 149410
+abs_tol = 100
+source = "minimum over all copper layers at the 0.3 mm hole at (149.714, -53.051) mm on TEF6687-F_Cu.gtl: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_bottom: the smallest round aperture is 0.2 mm, but none of its 8 draws keeps its own width in the final copper

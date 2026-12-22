@@ -77,7 +77,8 @@ performance measurement live in the copperlens repository.
   once per board. The exact definitions are the descriptions in `manifest.toml`.
   They are purely geometric and are not design-rule values. A measure fact is
   written only where independent methods agree and the definition has one clear
-  answer; a missing fact means "no answer", not zero.
+  answer; a missing fact means "no answer", not zero. The reason can stand in a
+  `# no answer: <fact name>: <reason>` comment at the end of `truth.toml`.
 - A pair's `meta.toml` has the shared keys (`schema_version = 1`, `id`, `title`,
   `eda`, `source_repo`, `license`, `license_evidence`, `attribution`,
   `retrieved`, optional `notes`) and one table per version, `[old]` and `[new]`,

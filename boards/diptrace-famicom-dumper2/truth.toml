@@ -32,3 +32,43 @@ name = "outline_height"
 expect = 41910000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in BoardOutline.gbr (Profile), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 2204195035
+rel_tol = 0.0001
+source = "Top.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.10 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 2163422368
+rel_tol = 0.0001
+source = "Bottom.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.11 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 149970
+abs_tol = 100
+source = "Top.gbr: closest pair of disconnected copper islands at (37.94, 36.5725) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 30 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 150000
+abs_tol = 100
+source = "Bottom.gbr: closest pair of disconnected copper islands at (61.925, 24.715) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 150000
+source = "Top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 285 of 310 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 150000
+source = "Bottom.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 181 of 196 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 192929
+abs_tol = 100
+source = "minimum over all copper layers at the 0.3 mm hole at (56.35, 29.69) mm on Top.gbr: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"

@@ -32,3 +32,43 @@ name = "outline_height"
 expect = 39000176
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in 01_top.pho (the board outline is drawn in the copper files; there is no outline file), one-off RS-274X script; gerbonara 1.5.0 on Top_soldermask.pho agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1224042382
+rel_tol = 0.0001
+source = "01_top.pho: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.11 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1226742757
+rel_tol = 0.0001
+source = "bottom.pho: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 69164
+abs_tol = 100
+source = "01_top.pho: closest pair of disconnected copper islands at (495.2721, 413.932) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 nm, gerbv 2.10 zoom at 0.1 um/px within 37 nm; the start/end radius mismatch of arcs in this file moves the gap by up to 48 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 113288
+abs_tol = 100
+source = "bottom.pho: closest pair of disconnected copper islands at (476.807, 399.9204) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 13 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 25400
+source = "01_top.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 2899 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 25400
+source = "bottom.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 1271 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 73787
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2499 mm hole at (482.5365, 408.5082) mm on 01_top.pho: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"

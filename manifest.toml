@@ -117,6 +117,38 @@ description = "Area of the final copper image of the inner copper layer 3 (coppe
 unit = "um2"
 description = "Area of the final copper image of the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
 
+[facts.copper_area_inner5]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 5 (copper layer 6 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner6]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 6 (copper layer 7 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner7]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 7 (copper layer 8 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner8]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 8 (copper layer 9 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner9]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 9 (copper layer 10 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner10]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 10 (copper layer 11 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner11]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 11 (copper layer 12 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
+[facts.copper_area_inner12]
+unit = "um2"
+description = "Area of the final copper image of the inner copper layer 12 (copper layer 13 of the stack-up, counted from the top): all dark (LPD) and clear (LPC) objects composed in file order, overlaps counted once. Pads, draws, regions, copper text and any outline drawn on the layer count; drill holes and slots are not subtracted; the image is not clipped to the board outline."
+
 [facts.min_spacing_top]
 unit = "nm"
 description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the top copper layer. Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
@@ -141,6 +173,38 @@ description = "Smallest edge-to-edge distance between two disconnected copper is
 unit = "nm"
 description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
 
+[facts.min_spacing_inner5]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 5 (copper layer 6 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner6]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 6 (copper layer 7 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner7]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 7 (copper layer 8 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner8]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 8 (copper layer 9 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner9]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 9 (copper layer 10 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner10]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 10 (copper layer 11 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner11]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 11 (copper layer 12 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
+[facts.min_spacing_inner12]
+unit = "nm"
+description = "Smallest edge-to-edge distance between two disconnected copper islands in the final copper image (LPD/LPC composed in file order) of the inner copper layer 12 (copper layer 13 of the stack-up, counted from the top). Purely geometric: islands of the same net count, gaps inside one island do not, islands that touch are one island. Drill holes and slots neither cut nor connect islands. It is not a design-rule clearance and can be far below one."
+
 [facts.min_line_width_top]
 unit = "nm"
 description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the top copper layer, copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
@@ -164,6 +228,38 @@ description = "Smallest diameter of a solid round aperture (diameter above zero)
 [facts.min_line_width_inner4]
 unit = "nm"
 description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 4 (copper layer 5 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner5]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 5 (copper layer 6 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner6]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 6 (copper layer 7 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner7]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 7 (copper layer 8 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner8]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 8 (copper layer 9 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner9]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 9 (copper layer 10 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner10]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 10 (copper layer 11 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner11]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 11 (copper layer 12 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
+
+[facts.min_line_width_inner12]
+unit = "nm"
+description = "Smallest diameter of a solid round aperture (diameter above zero) used by a dark (LPD) D01 line or arc on the inner copper layer 12 (copper layer 13 of the stack-up, counted from the top), copper text and fill strokes included. Flashes, regions, clear (LPC) draws, draws with other apertures and necks left in pours do not count. Recorded only where at least one draw with that aperture keeps its own width in the final copper image."
 
 [facts.min_annular_ring]
 unit = "nm"

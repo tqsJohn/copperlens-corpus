@@ -32,3 +32,43 @@ name = "outline_height"
 expect = 240030000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in ANATHING-BASE_OSH - Top Copper.gbr (the board outline is drawn in the copper files; there is no outline file), one-off RS-274X script; gerbonara 1.5.0 on the gerbv 2.10 RS-274X export agrees within 1 um; the later upstream archive ANATHING-BASE_OSH_V12s_production.zip has a separate BoardOutline.gbr with the same size"
+
+[[facts]]
+name = "copper_area_top"
+expect = 11537967189
+rel_tol = 0.0001
+source = "ANATHING-BASE_OSH - Top Copper.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.29 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 44532557907
+rel_tol = 0.0001
+source = "ANATHING-BASE_OSH - Bottom Copper.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 152400
+abs_tol = 100
+source = "ANATHING-BASE_OSH - Top Copper.gbr: closest pair of disconnected copper islands at (164.6758, 209.6897) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 152400
+abs_tol = 100
+source = "ANATHING-BASE_OSH - Bottom Copper.gbr: closest pair of disconnected copper islands at (187.0278, 54.0131) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 127000
+source = "ANATHING-BASE_OSH - Top Copper.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 22 of 22 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 127000
+source = "ANATHING-BASE_OSH - Bottom Copper.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 22 of 7350 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 190500
+abs_tol = 100
+source = "minimum over all copper layers at the 1.27 mm hole at (21.2725, 234.5817) mm on ANATHING-BASE_OSH - Top Copper.gbr: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"

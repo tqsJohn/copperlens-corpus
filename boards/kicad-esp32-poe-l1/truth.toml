@@ -32,3 +32,62 @@ name = "outline_height"
 expect = 80000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in ESP32-PoE_Rev_L-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1697569104
+rel_tol = 0.0001
+source = "ESP32-PoE_Rev_L-F_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 1667731887
+rel_tol = 0.0001
+source = "ESP32-PoE_Rev_L-In1_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1559321425
+rel_tol = 0.0001
+source = "ESP32-PoE_Rev_L-In2_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1239379835
+rel_tol = 0.0001
+source = "ESP32-PoE_Rev_L-B_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.09 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 145143
+abs_tol = 100
+source = "ESP32-PoE_Rev_L-F_Cu.gbr: closest pair of disconnected copper islands at (158.877, -197.5576) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 43 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 116000
+abs_tol = 100
+source = "ESP32-PoE_Rev_L-In1_Cu.gbr: closest pair of disconnected copper islands at (96.97, -155.956) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 52502
+abs_tol = 100
+source = "ESP32-PoE_Rev_L-In2_Cu.gbr: closest pair of disconnected copper islands at (98.3306, -160.713) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 2 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 152399
+abs_tol = 100
+source = "ESP32-PoE_Rev_L-B_Cu.gbr: closest pair of disconnected copper islands at (113.594, -148.469) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 88 nm"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 49660
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2997 mm hole at (109.4435, -148.3436) mm on ESP32-PoE_Rev_L-F_Cu.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_top: the smallest round aperture is 0.0254 mm, but none of its 2657 draws keeps its own width in the final copper
+# no answer: min_line_width_inner1: the smallest round aperture is 0.0254 mm, but none of its 1475 draws keeps its own width in the final copper
+# no answer: min_line_width_inner2: the smallest round aperture is 0.0254 mm, but none of its 1766 draws keeps its own width in the final copper
+# no answer: min_line_width_bottom: the smallest round aperture is 0.0254 mm, but none of its 3663 draws keeps its own width in the final copper
