@@ -16,7 +16,7 @@ retrieved = "2026-12-22"
 packaging = "repacked"
 upstream_sha256 = "afb13ac19642b02e51d5727c66798f80444bd3d254a4a689e00ce6a595ed6b9f"
 board_zip_sha256 = "2f8e79d45569207ee55bf8166da33a3b73a62009998c763634f550ad0cd1be88"
-notes = "Repacked from carrier/revA/fab/: all files except psc_carrier_brd-F_Fab.gbr (assembly drawing)."
+notes = "Repacked from carrier/revA/fab/: all files except psc_carrier_brd-F_Fab.gbr (assembly drawing). The Gerber job file still lists that file."
 
 [[files]]
 member = "psc_carrier_brd-B_Cu.gbr"

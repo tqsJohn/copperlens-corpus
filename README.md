@@ -130,10 +130,12 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
   `REDACTED`, geometry is never changed. A redacted board is `repacked`, lists
   each change in `meta.toml` `[[modifications]]` (with upstream and new
   sha256) and in `NOTICE`. Boards that need no redaction are preferred.
-- Silkscreen text is geometry and cannot be scanned: every board's legend is
-  rendered and reviewed by a person before it is added. Personal data in
-  geometry means the board is rejected. The same holds for both versions of a
-  pair.
+- Text drawn in geometry cannot be scanned: every graphic layer of a board
+  (legend, copper including the inner layers, solder mask, paste, outline) is
+  rendered and reviewed by a person before it is added. Small letters in
+  copper do not show in an overview of the whole board, so copper is reviewed
+  at about 40 px/mm. Personal data in geometry means the board is rejected.
+  The same holds for both versions of a pair.
 - Exception: copyright holders named in an upstream license text and the
   `attribution` field are license obligations and are kept as published.
   Upstream licenses that contain an email address are not accepted.
@@ -182,7 +184,8 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    names are defined in `manifest.toml` `[facts]` (add a `[facts.<name>]`
    entry with `unit` `count`, `nm` or `um2` and `description` for a new kind of
    fact).
-6. Render the legend layers and review them for personal data.
+6. Render all graphic layers (legend, copper including the inner layers,
+   solder mask, paste, outline) and review them for personal data.
 7. Add the `[[boards]]` entry and run
    `python3 runner/corpus_runner.py verify --boards <id>`, then once more
    without `--boards` (only the complete run notices a missing `[[boards]]`
