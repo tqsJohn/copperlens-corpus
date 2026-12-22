@@ -69,6 +69,9 @@ performance measurement live in the copperlens repository.
   comparison. Facts are derived without copperlens (Gerber job files, X2
   attributes, README dimensions, one-off parsing scripts); `source` says how
   and must not cite copperlens.
+- `total_hits` is the number of drilled holes: Excellon repeat codes (`R<n>`)
+  are expanded, so it can be larger than the number of coordinate lines. G85
+  slots and routed segments do not count.
 - Copper area, minimum spacing and minimum line width are recorded per copper
   layer (`_top`, `_bottom`, `_inner1`, `_inner2`, ...), the minimum annular ring
   once per board. The exact definitions are the descriptions in `manifest.toml`.
@@ -185,8 +188,10 @@ Exit codes: 0 = ok, 1 = problems or failures, 2 = usage or environment error.
    without `--boards` (only the complete run notices a missing `[[boards]]`
    entry); both must report 0 problems.
 8. Never add KiCad demos, Ucamco samples, tracespace boards, customer files or
-   EDA installer examples, and take at most one entry per upstream repository:
-   one board or one version pair.
+   EDA installer examples, and take at most three entries per upstream
+   repository, only when they differ clearly (for example in layer count, size,
+   density or EDA version). One board is one entry; one version pair is also one
+   entry, although it holds two zips.
 
 ## Adding a version pair
 
