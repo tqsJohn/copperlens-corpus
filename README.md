@@ -139,6 +139,10 @@ CERN-OHL-S-2.0, CERN-OHL-W-2.0.
 - Exception: copyright holders named in an upstream license text and the
   `attribution` field are license obligations and are kept as published.
   Upstream licenses that contain an email address are not accepted.
+- Known exception: the legend of `boards/eagle-tiny-tdr` shows the author's
+  surname and a year, which match the copyright holder in its MIT license. It is
+  kept because it is already in the corpus; a new board with such a legend is
+  rejected.
 
 ## Usage
 
