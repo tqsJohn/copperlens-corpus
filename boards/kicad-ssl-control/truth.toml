@@ -1,0 +1,34 @@
+schema_version = 2
+board = "kicad-ssl-control"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 6
+source = "X2 TF.FileFunction Copper,L1..L6 in 6 files; drill files declare layers 1-6 (X2 TF.FileFunction)"
+
+[[facts]]
+name = "total_hits"
+expect = 613
+source = "drilled holes: control-NPTH.drl 0 + control-PTH.drl 613; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws); 4 routed slots (G00/M15/G01/M16) are not G85 slots and do not count"
+
+[[facts]]
+name = "file_count"
+expect = 16
+source = "16 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "outline_width"
+expect = 148000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in control-EdgeCuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "outline_height"
+expect = 86000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in control-EdgeCuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"

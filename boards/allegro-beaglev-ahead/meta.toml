@@ -1,0 +1,241 @@
+schema_version = 1
+id = "allegro-beaglev-ahead"
+title = "BeagleV-Ahead single board computer V1.1 (10-layer HDI, 20 drill spans)"
+eda = "allegro"
+eda_version = "17.4-S035"
+eda_version_source = "art01.art: G04 File Origin:  Cadence Allegro 17.4-S035*"
+category = "easyeda-legacy"
+source_repo = "https://github.com/beagleboard/beaglev-ahead"
+source_commit = "6b56e2d69485c375c5912eaa2791f79f1d089c07"
+source_url = "https://github.com/beagleboard/beaglev-ahead/tree/6b56e2d69485c375c5912eaa2791f79f1d089c07/design/gerber"
+license = "CC-BY-4.0"
+license_url = "https://github.com/beagleboard/beaglev-ahead/blob/6b56e2d69485c375c5912eaa2791f79f1d089c07/LICENSE"
+license_evidence = "LICENSE@6b56e2d69485c375c5912eaa2791f79f1d089c07 (repository root) is the CC BY 4.0 text with the copyright lines of both companies; README.md has no other license terms."
+attribution = "Seeed Technology Co., Ltd and BeagleBoard.org Foundation (BeagleV-Ahead)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "023f809629cf932d01bc0ec09da2e281305e9ff871d6d8bdbff46161248fcaee"
+board_zip_sha256 = "a891247058773b8581caa42321e6dce31859caa1f14d6fd67c23d40709bb33e0"
+notes = "Repacked from design/gerber/: only fabrication Gerber/Excellon layers are kept. Excluded: drill.art (drill drawing), the Allegro parameter and tool lists, and the NC rout file, because its header comment contains a local path; the slots cut by that file are therefore not in this board."
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-1-10.drl"
+sha256 = "d100a2438dd81be347093a6f3fbb6079a6bc52a3c6086414c9c38561f9c33912"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-1-10.drl"
+upstream_sha256 = "d100a2438dd81be347093a6f3fbb6079a6bc52a3c6086414c9c38561f9c33912"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-1-2.drl"
+sha256 = "672581d2c8d048824855cc21a5fad18621a982aea3eb3db289dd1ce103836baa"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-1-2.drl"
+upstream_sha256 = "672581d2c8d048824855cc21a5fad18621a982aea3eb3db289dd1ce103836baa"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-1-3.drl"
+sha256 = "b83e6ff6c4894833ad4e535ecacf7b319d2918cd97e6b283e612b74fd23eaa0c"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-1-3.drl"
+upstream_sha256 = "b83e6ff6c4894833ad4e535ecacf7b319d2918cd97e6b283e612b74fd23eaa0c"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-1-4.drl"
+sha256 = "7debdaefb32ba434d407ee644b1d7f9e1c2e185a45fe620cfeac86cded9355b9"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-1-4.drl"
+upstream_sha256 = "7debdaefb32ba434d407ee644b1d7f9e1c2e185a45fe620cfeac86cded9355b9"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-1-5.drl"
+sha256 = "873b9fa17811e3add0ec7cdd96628f1c951b8440864248b7e949a8c6810c3a8e"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-1-5.drl"
+upstream_sha256 = "873b9fa17811e3add0ec7cdd96628f1c951b8440864248b7e949a8c6810c3a8e"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-2-3.drl"
+sha256 = "fda96929c894992ce966c2a99347bf47af810d8b690deca39e66c7b5207f126b"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-2-3.drl"
+upstream_sha256 = "fda96929c894992ce966c2a99347bf47af810d8b690deca39e66c7b5207f126b"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-2-4.drl"
+sha256 = "7185431cf7a10ed27f737c6b6476e09a2e4ea37d58a4d9a422005f02a245b5b6"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-2-4.drl"
+upstream_sha256 = "7185431cf7a10ed27f737c6b6476e09a2e4ea37d58a4d9a422005f02a245b5b6"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-2-5.drl"
+sha256 = "8723b2291e1efa8c7c4f2504c7ed21831666389ab471343c782f7690c9f7c9ff"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-2-5.drl"
+upstream_sha256 = "8723b2291e1efa8c7c4f2504c7ed21831666389ab471343c782f7690c9f7c9ff"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-3-5.drl"
+sha256 = "9c88a1dabf1987171173f311907e95e4036c387c93488e25b8b42c062856eab8"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-3-5.drl"
+upstream_sha256 = "9c88a1dabf1987171173f311907e95e4036c387c93488e25b8b42c062856eab8"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-4-5.drl"
+sha256 = "e6efa8869b12b3ace36a6317abf606cb89c8b4447facf4ef817a55961df75ff2"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-4-5.drl"
+upstream_sha256 = "e6efa8869b12b3ace36a6317abf606cb89c8b4447facf4ef817a55961df75ff2"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-5-6.drl"
+sha256 = "f1ed5bd1d83d6d8353f61bf5928a3e6c4c27fb5753eb76d454850bc2bb59152d"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-5-6.drl"
+upstream_sha256 = "f1ed5bd1d83d6d8353f61bf5928a3e6c4c27fb5753eb76d454850bc2bb59152d"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-6-10.drl"
+sha256 = "3a69a602e73d6165471d7a60807ec5c71a666cb4e65fe614af438f910f213685"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-6-10.drl"
+upstream_sha256 = "3a69a602e73d6165471d7a60807ec5c71a666cb4e65fe614af438f910f213685"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-6-7.drl"
+sha256 = "551d203a10588eb1c17fb6cf0f952d764d24840301852f098e0ca86e3d86add2"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-6-7.drl"
+upstream_sha256 = "551d203a10588eb1c17fb6cf0f952d764d24840301852f098e0ca86e3d86add2"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-6-8.drl"
+sha256 = "7d6de91b2f14940dc14f9f62d796702ca9622d12c1dc7264cea1bbb5f280b75a"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-6-8.drl"
+upstream_sha256 = "7d6de91b2f14940dc14f9f62d796702ca9622d12c1dc7264cea1bbb5f280b75a"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-7-10.drl"
+sha256 = "e80a910f1b78146572a356eb8ea4db4effd49d072b97a38c2f55e6315ffc13bd"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-7-10.drl"
+upstream_sha256 = "e80a910f1b78146572a356eb8ea4db4effd49d072b97a38c2f55e6315ffc13bd"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-7-8.drl"
+sha256 = "ca2b2cba06edf5f9fad124e5ec3b4a87114a7c59c1170bce6e59820f5dbf9cfb"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-7-8.drl"
+upstream_sha256 = "ca2b2cba06edf5f9fad124e5ec3b4a87114a7c59c1170bce6e59820f5dbf9cfb"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-7-9.drl"
+sha256 = "d463385ce0af9cd5ebcb2418ee0d281232dec9ca9aee7105b0bb1a07f6066eae"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-7-9.drl"
+upstream_sha256 = "d463385ce0af9cd5ebcb2418ee0d281232dec9ca9aee7105b0bb1a07f6066eae"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-8-10.drl"
+sha256 = "08d63875f48a9c90bb179599e962e3f30555547edec8005b30880c33035a29e1"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-8-10.drl"
+upstream_sha256 = "08d63875f48a9c90bb179599e962e3f30555547edec8005b30880c33035a29e1"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-8-9.drl"
+sha256 = "4d7b7dd625a78f828e358c6b111b85524d818c1fd60d8e1a4aa7399c430f2f84"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-8-9.drl"
+upstream_sha256 = "4d7b7dd625a78f828e358c6b111b85524d818c1fd60d8e1a4aa7399c430f2f84"
+
+[[files]]
+member = "BEAGLEV-AHEAD V11_no_logo-9-10.drl"
+sha256 = "cac0c93657dc8565933a59413d50ade885cd3600f2cbd80bf24eb0ed4549b2ed"
+upstream_path = "design/gerber/BEAGLEV-AHEAD V11_no_logo-9-10.drl"
+upstream_sha256 = "cac0c93657dc8565933a59413d50ade885cd3600f2cbd80bf24eb0ed4549b2ed"
+
+[[files]]
+member = "OUTLINE.art"
+sha256 = "3b8a430e396a3e6bab4521a18975a1fefbf6af8796ba56409479f1186ca8fcbe"
+upstream_path = "design/gerber/OUTLINE.art"
+upstream_sha256 = "3b8a430e396a3e6bab4521a18975a1fefbf6af8796ba56409479f1186ca8fcbe"
+
+[[files]]
+member = "art01.art"
+sha256 = "8c01b0b90e37ae3f3e8fc7d4ce47ae11cab1b5da9b1abefa72735dbe1293570a"
+upstream_path = "design/gerber/art01.art"
+upstream_sha256 = "8c01b0b90e37ae3f3e8fc7d4ce47ae11cab1b5da9b1abefa72735dbe1293570a"
+
+[[files]]
+member = "art02.art"
+sha256 = "1b0a68a9083b6352be3474e31a8725910cc890ebe11b5ba577dde1bd87bb396b"
+upstream_path = "design/gerber/art02.art"
+upstream_sha256 = "1b0a68a9083b6352be3474e31a8725910cc890ebe11b5ba577dde1bd87bb396b"
+
+[[files]]
+member = "art03.art"
+sha256 = "ab37edbd628a5e581a8cc5209f18204491d845c462ca3e462336aef50862ca13"
+upstream_path = "design/gerber/art03.art"
+upstream_sha256 = "ab37edbd628a5e581a8cc5209f18204491d845c462ca3e462336aef50862ca13"
+
+[[files]]
+member = "art04.art"
+sha256 = "80305bacd223bb63b8b52f85d4f81c4db834eef4cf9bb06417e089ee242f565b"
+upstream_path = "design/gerber/art04.art"
+upstream_sha256 = "80305bacd223bb63b8b52f85d4f81c4db834eef4cf9bb06417e089ee242f565b"
+
+[[files]]
+member = "art05.art"
+sha256 = "bb34f24fbbc60dfdae7a98034127e4dac1b8c930e0ce5b2152d90db37a8a970c"
+upstream_path = "design/gerber/art05.art"
+upstream_sha256 = "bb34f24fbbc60dfdae7a98034127e4dac1b8c930e0ce5b2152d90db37a8a970c"
+
+[[files]]
+member = "art06.art"
+sha256 = "32c98f7089e47e6694cbe18c26d63c5e076d91ddebc554d4a0ed8eebe7adb5e8"
+upstream_path = "design/gerber/art06.art"
+upstream_sha256 = "32c98f7089e47e6694cbe18c26d63c5e076d91ddebc554d4a0ed8eebe7adb5e8"
+
+[[files]]
+member = "art07.art"
+sha256 = "a75f2e6a27c51f7a35b1a9f3a63a8597a165fdb38ec4dbc962c42ab215c37640"
+upstream_path = "design/gerber/art07.art"
+upstream_sha256 = "a75f2e6a27c51f7a35b1a9f3a63a8597a165fdb38ec4dbc962c42ab215c37640"
+
+[[files]]
+member = "art08.art"
+sha256 = "b3638a55a3a5432bbb3c45bae5dc32b6252e1b6226d7d4ab1d56ba3f392f593f"
+upstream_path = "design/gerber/art08.art"
+upstream_sha256 = "b3638a55a3a5432bbb3c45bae5dc32b6252e1b6226d7d4ab1d56ba3f392f593f"
+
+[[files]]
+member = "art09.art"
+sha256 = "6f23cac5b5726cc11547b1ca0f3152f03706475171bf8dfcaa073ac8ba586fb6"
+upstream_path = "design/gerber/art09.art"
+upstream_sha256 = "6f23cac5b5726cc11547b1ca0f3152f03706475171bf8dfcaa073ac8ba586fb6"
+
+[[files]]
+member = "art10.art"
+sha256 = "e208845b1532260ea223893a9ee3b11add079b744839b86c9079652e929f1e1c"
+upstream_path = "design/gerber/art10.art"
+upstream_sha256 = "e208845b1532260ea223893a9ee3b11add079b744839b86c9079652e929f1e1c"
+
+[[files]]
+member = "pastbotm.art"
+sha256 = "31e6ef37f32e3ec4badde86cbd988573afd9386ade37e499099c828ec8b93ff0"
+upstream_path = "design/gerber/pastbotm.art"
+upstream_sha256 = "31e6ef37f32e3ec4badde86cbd988573afd9386ade37e499099c828ec8b93ff0"
+
+[[files]]
+member = "pasttop.art"
+sha256 = "d149053610f41b1b56d6f32d54784b3a20d98809d7e2fb8a03d2c3dda204ffa4"
+upstream_path = "design/gerber/pasttop.art"
+upstream_sha256 = "d149053610f41b1b56d6f32d54784b3a20d98809d7e2fb8a03d2c3dda204ffa4"
+
+[[files]]
+member = "silkbotm.art"
+sha256 = "071de7516e8e336d25dc88c0764fc17055b7391d94893c4a3058daf8a4680101"
+upstream_path = "design/gerber/silkbotm.art"
+upstream_sha256 = "071de7516e8e336d25dc88c0764fc17055b7391d94893c4a3058daf8a4680101"
+
+[[files]]
+member = "silktop.art"
+sha256 = "42297a8457078184d47ebe5af5dd65c07e7826ac27b1ef2321f510c264a1867a"
+upstream_path = "design/gerber/silktop.art"
+upstream_sha256 = "42297a8457078184d47ebe5af5dd65c07e7826ac27b1ef2321f510c264a1867a"
+
+[[files]]
+member = "soldbotm.art"
+sha256 = "974cbf617e171bc8422ea17f2540e1dd99e72e63d1655d308414d8da638d87ad"
+upstream_path = "design/gerber/soldbotm.art"
+upstream_sha256 = "974cbf617e171bc8422ea17f2540e1dd99e72e63d1655d308414d8da638d87ad"
+
+[[files]]
+member = "soldtop.art"
+sha256 = "7e01419f32442ad079165627edf1e5a96a941865a13811d21ffb8daf841cdb75"
+upstream_path = "design/gerber/soldtop.art"
+upstream_sha256 = "7e01419f32442ad079165627edf1e5a96a941865a13811d21ffb8daf841cdb75"

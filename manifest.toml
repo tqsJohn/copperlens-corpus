@@ -201,6 +201,18 @@ description = "Y extent of the new board outline bounding box minus that of the 
 # [[boards]] entries: id, eda, category, path = "boards/<id>"
 
 [[boards]]
+id = "allegro-beaglev-ahead"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beaglev-ahead"
+
+[[boards]]
+id = "allegro-beaglev-fire"
+eda = "allegro"
+category = "easyeda-legacy"
+path = "boards/allegro-beaglev-fire"
+
+[[boards]]
 id = "allegro-beagley-ai"
 eda = "allegro"
 category = "easyeda-legacy"
@@ -235,6 +247,12 @@ id = "designspark-opet"
 eda = "designspark"
 category = "easyeda-legacy"
 path = "boards/designspark-opet"
+
+[[boards]]
+id = "designspark-that-base"
+eda = "designspark"
+category = "easyeda-legacy"
+path = "boards/designspark-that-base"
 
 [[boards]]
 id = "diptrace-sandbox-fxcore"
@@ -285,6 +303,12 @@ category = "kicad"
 path = "boards/kicad-allpixel-mini"
 
 [[boards]]
+id = "kicad-exace"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-exace"
+
+[[boards]]
 id = "kicad-g4-arena-v10"
 eda = "kicad"
 category = "kicad"
@@ -303,10 +327,28 @@ category = "kicad"
 path = "boards/kicad-omodri-udriver3"
 
 [[boards]]
+id = "kicad-pslab"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-pslab"
+
+[[boards]]
 id = "kicad-simplebus2-buzzer"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-simplebus2-buzzer"
+
+[[boards]]
+id = "kicad-ssl-control"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-ssl-control"
+
+[[boards]]
+id = "kicad-tef668x"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-tef668x"
 
 [[boards]]
 id = "kicad-tv070wxm-hat"
@@ -319,6 +361,18 @@ id = "kicad-zupsc-carrier"
 eda = "kicad"
 category = "kicad"
 path = "boards/kicad-zupsc-carrier"
+
+[[boards]]
+id = "kicad-zupsc-daughter"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zupsc-daughter"
+
+[[boards]]
+id = "kicad-zynq-som"
+eda = "kicad"
+category = "kicad"
+path = "boards/kicad-zynq-som"
 
 # [[pairs]] entries: id, eda, path = "pairs/<id>"
 

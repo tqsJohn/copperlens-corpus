@@ -1,0 +1,73 @@
+schema_version = 1
+id = "designspark-that-base"
+title = "THE ANALOG THING base board V1.2 (2-layer)"
+eda = "designspark"
+eda_version = "9.0 Build 5138"
+eda_version_source = "ANATHING-BASE_OSH - Top Copper.gbr: G04 DesignSpark PCB PRO Gerber Version 9.0 Build 5138 *"
+category = "easyeda-legacy"
+source_repo = "https://github.com/anabrid/the-analog-thing"
+source_commit = "5f59803830f023a0f1f42d80f2eb7c2572c519ff"
+source_url = "https://github.com/anabrid/the-analog-thing/tree/5f59803830f023a0f1f42d80f2eb7c2572c519ff/ANATHING_OSH/ANATHING-BASE_OSH_V12_production"
+license = "BSD-3-Clause"
+license_url = "https://github.com/anabrid/the-analog-thing/blob/5f59803830f023a0f1f42d80f2eb7c2572c519ff/LICENSE"
+license_evidence = "LICENSE@5f59803830f023a0f1f42d80f2eb7c2572c519ff (repository root) is the BSD 3-Clause license text with the upstream copyright line; both README files have no other license terms."
+attribution = "anabrid GmbH (THE ANALOG THING)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "7c8a14e1c11efbb729d7c27f44bc616390063e7ce80848d9ef171bbe1346d4ed"
+board_zip_sha256 = "b749d49d8a0bada97e339a7e03a8826948372d1e5fbeb0b09ab57e0da9a44664"
+notes = "Repacked from ANATHING_OSH/ANATHING-BASE_OSH_V12_production/: all Gerber and Excellon files; the bill of materials and the production hints are left out. There is no separate outline file: the outline is drawn in the copper, mask and legend files and routed in the unplated drill file. The unplated drill file also mills the four corner mounting holes as circles (G03), so they are not in total_hits. 10 slots are routed in the plated file."
+
+[[files]]
+member = "ANATHING-BASE_OSH - Bottom Copper.gbr"
+sha256 = "c6cbef1af522b1ae02d8ddac46a4ba66f60fe35f63a194f49b4b39035da33380"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Bottom Copper.gbr"
+upstream_sha256 = "c6cbef1af522b1ae02d8ddac46a4ba66f60fe35f63a194f49b4b39035da33380"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Bottom Silkscreen.gbr"
+sha256 = "1c94dd23c72644080c87ce7c2804c39b510e8e1e937767e0ed013cc18ce9ff2c"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Bottom Silkscreen.gbr"
+upstream_sha256 = "1c94dd23c72644080c87ce7c2804c39b510e8e1e937767e0ed013cc18ce9ff2c"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Bottom Soldermask.gbr"
+sha256 = "6db5326c6f0aee501cc2c85dfd75fb7156208a7b5408e53be25f76fb049ae25e"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Bottom Soldermask.gbr"
+upstream_sha256 = "6db5326c6f0aee501cc2c85dfd75fb7156208a7b5408e53be25f76fb049ae25e"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Drill Data - [Through Hole] (Unplated).drl"
+sha256 = "978bd4d98ab98be1e57c5e27eb317a3014746069213f79ee244dd7cd152cf1bd"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Drill Data - [Through Hole] (Unplated).drl"
+upstream_sha256 = "978bd4d98ab98be1e57c5e27eb317a3014746069213f79ee244dd7cd152cf1bd"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Drill Data - [Through Hole].drl"
+sha256 = "350a4d7d3091dfc5e3f39efaacda54f505030200dd12d1a0df35016bae566968"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Drill Data - [Through Hole].drl"
+upstream_sha256 = "350a4d7d3091dfc5e3f39efaacda54f505030200dd12d1a0df35016bae566968"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Top Copper (Paste).gbr"
+sha256 = "1ff73314e5016f7f8963c3eec9ad7d1360d8054b4848396a383af7429a4d5bc0"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Top Copper (Paste).gbr"
+upstream_sha256 = "1ff73314e5016f7f8963c3eec9ad7d1360d8054b4848396a383af7429a4d5bc0"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Top Copper.gbr"
+sha256 = "b547698d23a7ecef645f236094ec4c5b26efe9866f40b4144c77e9b883571019"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Top Copper.gbr"
+upstream_sha256 = "b547698d23a7ecef645f236094ec4c5b26efe9866f40b4144c77e9b883571019"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Top Silkscreen.gbr"
+sha256 = "dc41d03b064e86523b52b00606bb5298a47f701ee2d5ddd90e3294d0837abad8"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Top Silkscreen.gbr"
+upstream_sha256 = "dc41d03b064e86523b52b00606bb5298a47f701ee2d5ddd90e3294d0837abad8"
+
+[[files]]
+member = "ANATHING-BASE_OSH - Top Solder Mask.gbr"
+sha256 = "b5c3cf960ad7839d36780f67bd68f63d5f281c1a273839926275b69ea406a1df"
+upstream_path = "ANATHING_OSH/ANATHING-BASE_OSH_V12_production/ANATHING-BASE_OSH - Top Solder Mask.gbr"
+upstream_sha256 = "b5c3cf960ad7839d36780f67bd68f63d5f281c1a273839926275b69ea406a1df"

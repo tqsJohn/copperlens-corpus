@@ -1,0 +1,39 @@
+schema_version = 2
+board = "kicad-exace"
+
+[[facts]]
+name = "copper_layer_count"
+expect = 8
+source = "X2 TF.FileFunction Copper,L1..L8 in 8 files; Expansion_Card_Retrofit-job.gbrjob GeneralSpecs.LayerNumber = 8"
+
+[[facts]]
+name = "total_hits"
+expect = 374
+source = "drilled holes: Expansion_Card_Retrofit.drl; one-off Excellon script and gerbv 2.10 (RS-274X export, flash count) agree"
+
+[[facts]]
+name = "total_slots"
+expect = 0
+source = "0 G85 slot lines (one-off Excellon script; gerbv 2.10 exports the same number of slot draws)"
+
+[[facts]]
+name = "file_count"
+expect = 17
+source = "17 members in board.zip (zip listing; equals the [[files]] table of meta.toml)"
+
+[[facts]]
+name = "job_layer_number"
+expect = 8
+source = "Expansion_Card_Retrofit-job.gbrjob GeneralSpecs.LayerNumber; equals the number of X2 copper files"
+
+[[facts]]
+name = "outline_width"
+expect = 24000000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in Expansion_Card_Retrofit-Edge_Cuts.gm1 (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 24.05 x 27.3 incl. line width"
+
+[[facts]]
+name = "outline_height"
+expect = 27250000
+abs_tol = 500000
+source = "centreline bbox of the outer closed contour in Expansion_Card_Retrofit-Edge_Cuts.gm1 (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 24.05 x 27.3 incl. line width"

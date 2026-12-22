@@ -1,0 +1,115 @@
+schema_version = 1
+id = "kicad-ssl-control"
+title = "RoboCup SSL robot control board v3.0 (6-layer)"
+eda = "kicad"
+eda_version = "8.0.7"
+eda_version_source = "control-CuTop.gbr: %TF.GenerationSoftware,KiCad,Pcbnew,8.0.7*%"
+category = "kicad"
+source_repo = "https://github.com/SSL-A-Team/electrical"
+source_commit = "f366dbff76ff4fb5cfbae923f4c18fe846e4f497"
+source_url = "https://github.com/SSL-A-Team/electrical/tree/f366dbff76ff4fb5cfbae923f4c18fe846e4f497/robot/control/v3.0/control/jlcpcb/gerber"
+license = "MIT"
+license_url = "https://github.com/SSL-A-Team/electrical/blob/f366dbff76ff4fb5cfbae923f4c18fe846e4f497/LICENSE"
+license_evidence = "LICENSE@f366dbff76ff4fb5cfbae923f4c18fe846e4f497 (repository root) is the MIT license text; README.md has no other license terms."
+attribution = "SSL-A-Team (electrical)"
+retrieved = "2026-12-22"
+packaging = "repacked"
+upstream_sha256 = "6fdab5041d1a4e55cc26bffd5b0e36a7622aff7e74610745655e9b35fbfdb622"
+board_zip_sha256 = "819c501499140a4e19138c8baad9f1bda5adc9305247a408dcb65b74354bee28"
+notes = "Repacked from robot/control/v3.0/control/jlcpcb/gerber/: all Gerber and Excellon files; the drill map PDFs are left out. control-VScore.gbr is a comment layer (FileFunction Other,Comment) that only holds 8 circles. 4 slots are routed (G00/M15/G01/M16) and are counted neither in total_hits nor in total_slots. The non-plated drill file has no hits. No Gerber job file upstream."
+
+[[files]]
+member = "control-CuBottom.gbr"
+sha256 = "2fb176558cc2368631b587fa00a4cbf8dde2df94043852048794a89a57768936"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuBottom.gbr"
+upstream_sha256 = "2fb176558cc2368631b587fa00a4cbf8dde2df94043852048794a89a57768936"
+
+[[files]]
+member = "control-CuIn1.gbr"
+sha256 = "a2a46d1c926a6fd8255b9be7a4c7bc2e17a686fee2f9442077af6b0faeceb43f"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuIn1.gbr"
+upstream_sha256 = "a2a46d1c926a6fd8255b9be7a4c7bc2e17a686fee2f9442077af6b0faeceb43f"
+
+[[files]]
+member = "control-CuIn2.gbr"
+sha256 = "6b698e529ca6eacb90e42cb9d8b8c1af2f32d9d80b25ca35b36a6dccb45fe7fa"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuIn2.gbr"
+upstream_sha256 = "6b698e529ca6eacb90e42cb9d8b8c1af2f32d9d80b25ca35b36a6dccb45fe7fa"
+
+[[files]]
+member = "control-CuIn3.gbr"
+sha256 = "05f75e93df3ad4878def0e08246931c077f2b917e37e1b06b15b7434392ecc21"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuIn3.gbr"
+upstream_sha256 = "05f75e93df3ad4878def0e08246931c077f2b917e37e1b06b15b7434392ecc21"
+
+[[files]]
+member = "control-CuIn4.gbr"
+sha256 = "c8f18fdd11c4c4ad8024b7ee62df1898cd735c177d2d0171221d9afe478e9081"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuIn4.gbr"
+upstream_sha256 = "c8f18fdd11c4c4ad8024b7ee62df1898cd735c177d2d0171221d9afe478e9081"
+
+[[files]]
+member = "control-CuTop.gbr"
+sha256 = "2a9d517023f26e3a5763f73f9e783fe0b4e16b6bd2c2864012d42638909d6a84"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-CuTop.gbr"
+upstream_sha256 = "2a9d517023f26e3a5763f73f9e783fe0b4e16b6bd2c2864012d42638909d6a84"
+
+[[files]]
+member = "control-EdgeCuts.gbr"
+sha256 = "3e186aa1a936f8d8ec1e4a5d6dc7d1b4bb5c09659b6a78779b1467b4c64191d8"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-EdgeCuts.gbr"
+upstream_sha256 = "3e186aa1a936f8d8ec1e4a5d6dc7d1b4bb5c09659b6a78779b1467b4c64191d8"
+
+[[files]]
+member = "control-MaskBottom.gbr"
+sha256 = "9984fc1987bd8da1bc5db974840483cf7e2981152b0cb7a999e64e8d325355fe"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-MaskBottom.gbr"
+upstream_sha256 = "9984fc1987bd8da1bc5db974840483cf7e2981152b0cb7a999e64e8d325355fe"
+
+[[files]]
+member = "control-MaskTop.gbr"
+sha256 = "c9d970f78c869265ac960dcdd59db2ef918bbe999239b28b816da9a9228882b2"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-MaskTop.gbr"
+upstream_sha256 = "c9d970f78c869265ac960dcdd59db2ef918bbe999239b28b816da9a9228882b2"
+
+[[files]]
+member = "control-NPTH.drl"
+sha256 = "235da14fd3c07d2af3a1311e37be96cb6769b9907c9e140fc3422d5584d653fc"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-NPTH.drl"
+upstream_sha256 = "235da14fd3c07d2af3a1311e37be96cb6769b9907c9e140fc3422d5584d653fc"
+
+[[files]]
+member = "control-PTH.drl"
+sha256 = "231bebd2db18d346cf9fa2b4268a683e9f9fd57853042fa64cac5e979d9de2a2"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-PTH.drl"
+upstream_sha256 = "231bebd2db18d346cf9fa2b4268a683e9f9fd57853042fa64cac5e979d9de2a2"
+
+[[files]]
+member = "control-PasteBottom.gbr"
+sha256 = "836a770eaddfdbcd4f9f2f86689ec66ecaa4f985f5da7378b295498edb995b62"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-PasteBottom.gbr"
+upstream_sha256 = "836a770eaddfdbcd4f9f2f86689ec66ecaa4f985f5da7378b295498edb995b62"
+
+[[files]]
+member = "control-PasteTop.gbr"
+sha256 = "fb167b8b6192714bfddf55849d5f1918176136bc47ddd882f780eb57c7a36fbb"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-PasteTop.gbr"
+upstream_sha256 = "fb167b8b6192714bfddf55849d5f1918176136bc47ddd882f780eb57c7a36fbb"
+
+[[files]]
+member = "control-SilkBottom.gbr"
+sha256 = "21e21d1a16d6fbbfe4b3f3ecf4daaf1a5b593e42c5a11e98ca89f383975b1a03"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-SilkBottom.gbr"
+upstream_sha256 = "21e21d1a16d6fbbfe4b3f3ecf4daaf1a5b593e42c5a11e98ca89f383975b1a03"
+
+[[files]]
+member = "control-SilkTop.gbr"
+sha256 = "9a6a845f114c4034118c6ee258cd3d36e8c743b47c6c0bb72c65ba15ff0bbb17"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-SilkTop.gbr"
+upstream_sha256 = "9a6a845f114c4034118c6ee258cd3d36e8c743b47c6c0bb72c65ba15ff0bbb17"
+
+[[files]]
+member = "control-VScore.gbr"
+sha256 = "01d5e7882cd0c36b664cb6a63d875d672e00626b6257020217f8c120d872819b"
+upstream_path = "robot/control/v3.0/control/jlcpcb/gerber/control-VScore.gbr"
+upstream_sha256 = "01d5e7882cd0c36b664cb6a63d875d672e00626b6257020217f8c120d872819b"

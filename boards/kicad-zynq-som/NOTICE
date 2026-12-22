@@ -1,0 +1,10 @@
+Zynq 7020 system on module (8-layer)
+
+Upstream: https://github.com/pinguz97/Zynq-SoM at commit ad96951a225fbf9f263b555ef070a536b09ff710
+Source: https://github.com/pinguz97/Zynq-SoM/tree/ad96951a225fbf9f263b555ef070a536b09ff710/manufacturing/fabrication/Gerbers
+Attribution: pinguz97 (Zynq-SoM)
+The whole board directory is distributed under CERN-OHL-S-2.0.
+License: CERN-OHL-S-2.0 (https://github.com/pinguz97/Zynq-SoM/blob/ad96951a225fbf9f263b555ef070a536b09ff710/LICENSE); the full license text is in LICENSE.
+
+Modifications: Unmodified. Every file in board.zip is byte-identical to the upstream file; only a subset of
+the upstream fabrication files was selected and repackaged (see meta.toml notes and [[files]]).

@@ -223,12 +223,15 @@ Version pairs do not count towards coverage.
 
 | id | category | eda | eda_version | license | source |
 |---|---|---|---|---|---|
+| allegro-beaglev-ahead | easyeda-legacy | allegro | 17.4-S035 | CC-BY-4.0 | https://github.com/beagleboard/beaglev-ahead/tree/6b56e2d69485c375c5912eaa2791f79f1d089c07/design/gerber |
+| allegro-beaglev-fire | easyeda-legacy | allegro | 17.4-S031 | CC-BY-4.0 | https://github.com/beagleboard/beaglev-fire/tree/cdbd4b6892cebc5eab2d73c5a098b73aa0c2612c/design/gerbers |
 | allegro-beagley-ai | easyeda-legacy | allegro | 17.4-S035 | CC-BY-4.0 | https://github.com/beagleboard/beagley-ai/tree/d1c9f8b76c17c0b629341b79bd4286dbeebb1e3e/design/BeagleY-AI_Rev%20A_Gerber_240426 |
 | allegro-quad-vio | easyeda-legacy | allegro | 17.2-S082 | MIT | https://github.com/Yu-Robotics/quad-visual-inertial-hardware/tree/676fa47ec807a945459dda24b1627d26edb28eac/gerber |
 | altium-arduino-simplefoc-powershield | altium | altium | 18.0.7 | MIT | https://github.com/simplefoc/Arduino-SimpleFOC-PowerShield/tree/54bfe5be802040bc11d9c4d433e4b78ea358059a/Gerber |
 | altium-fpd-linkiii-raspberry-hw | altium | altium | 20.1.12 | MIT | https://github.com/InES-HPMM/FPD-LinkIII_Raspberry_HW/tree/ad1290789d75610de8e16953e364a523a6244d1a/fpdlink2raspi/GerberX2 |
 | altium-vision-fpga-som | altium | altium | 20.1.11 | MIT | https://github.com/tinyvision-ai-inc/Vision-FPGA-SoM/tree/ee1e6c09a1f62fd085cf7f10991de4372d3b0d2a/SoM/Boards/som/v3/Output%20Files |
 | designspark-opet | easyeda-legacy | designspark | 11.0 Build 5877 | CERN-OHL-P-2.0 | https://github.com/NatLabRockies/opet-hardware/tree/7523b2b96a57109c2c694d3a35bebe4ede9908fb/OPET_Manufacture_Files/OPET%20-%20Gerber |
+| designspark-that-base | easyeda-legacy | designspark | 9.0 Build 5138 | BSD-3-Clause | https://github.com/anabrid/the-analog-thing/tree/5f59803830f023a0f1f42d80f2eb7c2572c519ff/ANATHING_OSH/ANATHING-BASE_OSH_V12_production |
 | diptrace-sandbox-fxcore | easyeda-legacy | diptrace | 5.2.0.4 | MIT | https://github.com/DisasterAreaDesigns/Sandbox-FXCore/tree/60e6b85eeaf2e7b0592dd1a918918d66ded39ab0/SandboxFX_dev/GERBERs/Main |
 | eagle-gyw-555-timer | eagle | eagle | 9.0.0 | MIT | https://github.com/GanzYouthWorkshop/GYW-Electro-Curriculum/tree/bf388911916acfbd988aefcdc4d9a512d7956835/modules/02.%20Id%C5%91z%C3%ADt%C5%91%20modul/outputs |
 | eagle-tiny-tdr | eagle | eagle | 9.2.2 | MIT | https://github.com/tedyapo/tiny-tdr/tree/bc82f027367c27662082f04307507c1eb50562c1/gerbers |
@@ -237,12 +240,18 @@ Version pairs do not count towards coverage.
 | easyeda-hystepper | easyeda-legacy | easyeda | Pro 2.1.35 | Apache-2.0 | https://github.com/m24h/hyStepper/tree/ff2fd66444f30e20eb8bf87c3be3e7807825f22e/circuit/Gerber |
 | easyeda-picow-copter | easyeda-legacy | easyeda | 6.5.23 | MIT | https://github.com/anish-natekar/PicoW_Copter/tree/61f158cb834de13f8db9d29ea3db3497b5c901f3/Hardware/PCB_Gerber_PicoW_Copter |
 | kicad-allpixel-mini | kicad | kicad | 4.0.4 | MIT | https://github.com/ManiacalLabs/AllPixel/tree/20bef16a42ae6cde7445153fe22a3c419e95f3a8/PCB/AllPixelMini/PCB/gerber |
+| kicad-exace | kicad | kicad | 9.0.1 | CC-BY-4.0 | https://github.com/cdg66/ExAce/tree/694921502d0de9ea7316f1224f8f6d523915ce15/Outputs/Fabrication/01-Gerber/Gerber |
 | kicad-g4-arena-v10 | kicad | kicad | 8.0.6 | CC-BY-4.0 | https://github.com/floesche/LED-Display_G4_Hardware_Arena/tree/9196385da2cc87389614be75cd3fce7fc34666b1/arena_12-12/arena_12-12_v10_teensy/production/version_0p1_r1/gerber |
 | kicad-omodri-ecatexbrd | kicad | kicad | 5.1.6 | BSD-3-Clause | https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/EcatExBrd/Gerber |
 | kicad-omodri-udriver3 | kicad | kicad | 8.0.7 | BSD-3-Clause | https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative/tree/7c935402ec492b8c63faf8e48f80b26c8638fe5e/hardware/udriver3/Fab/gerber |
+| kicad-pslab | kicad | kicad | 7.0.6 | Apache-2.0 | https://github.com/fossasia/pslab-hardware/tree/c9d668747cf6cb6dd6fb204b8ea2e61044dfdfcc/output/Gerber |
 | kicad-simplebus2-buzzer | kicad | kicad | 6.0.2 | CC0-1.0 | https://github.com/plusvic/simplebus2-intercom/tree/d3a0fd15acb94dc279f4a11ddfe211b590f1c61a/buzzer/pcb |
+| kicad-ssl-control | kicad | kicad | 8.0.7 | MIT | https://github.com/SSL-A-Team/electrical/tree/f366dbff76ff4fb5cfbae923f4c18fe846e4f497/robot/control/v3.0/control/jlcpcb/gerber |
+| kicad-tef668x | kicad | kicad | 8.0.4 | CERN-OHL-W-2.0 | https://github.com/FMDX-org/tef668x-headless-usb-tuner/tree/d2341573968ae8b2638f9ec46c055f3c74108e0e/Gerbers |
 | kicad-tv070wxm-hat | kicad | kicad | 9.0.9 | CC0-1.0 | https://github.com/ScandentLLC/tv070wxm-hat/tree/2299914500a9d1bdfc43bdbb44e0e76727f3ea3b/gerbers |
 | kicad-zupsc-carrier | kicad | kicad | 9.0.4 | BSD-3-Clause | https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/carrier/revA/fab |
+| kicad-zupsc-daughter | kicad | kicad | 9.0.9 | BSD-3-Clause | https://github.com/NSLS2/zupsc-hw/tree/eda9cfab67a27a20f0156d58db4af569fee7d7d5/daughter/rev2/fab |
+| kicad-zynq-som | kicad | kicad | 9.0.0 | CERN-OHL-S-2.0 | https://github.com/pinguz97/Zynq-SoM/tree/ad96951a225fbf9f263b555ef070a536b09ff710/manufacturing/fabrication/Gerbers |
 
 ## Version pairs
 
