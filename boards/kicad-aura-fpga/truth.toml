@@ -37,3 +37,155 @@ name = "outline_height"
 expect = 50000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in FPGA_AURA-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 50.05 x 50.05 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1393898525
+rel_tol = 0.0001
+source = "FPGA_AURA-F_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.13 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 2283819825
+rel_tol = 0.0001
+source = "FPGA_AURA-In1_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.04 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1641291316
+rel_tol = 0.0001
+source = "FPGA_AURA-In2_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 1070750128
+rel_tol = 0.0001
+source = "FPGA_AURA-In3_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.12 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 2283819825
+rel_tol = 0.0001
+source = "FPGA_AURA-In4_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.04 %"
+
+[[facts]]
+name = "copper_area_inner5"
+expect = 441447672
+rel_tol = 0.0001
+source = "FPGA_AURA-In5_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.23 %"
+
+[[facts]]
+name = "copper_area_inner6"
+expect = 2283819825
+rel_tol = 0.0001
+source = "FPGA_AURA-In6_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.04 %"
+
+[[facts]]
+name = "copper_area_inner7"
+expect = 452304155
+rel_tol = 0.0001
+source = "FPGA_AURA-In7_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.19 %"
+
+[[facts]]
+name = "copper_area_inner8"
+expect = 2283819825
+rel_tol = 0.0001
+source = "FPGA_AURA-In8_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.04 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1545157590
+rel_tol = 0.0001
+source = "FPGA_AURA-B_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.10 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 99901
+abs_tol = 100
+source = "FPGA_AURA-F_Cu.gbr: closest pair of disconnected copper islands at (13.1501, 49.2) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 100000
+abs_tol = 100
+source = "FPGA_AURA-In1_Cu.gbr: closest pair of disconnected copper islands at (28.95, 1.5) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 75000
+abs_tol = 100
+source = "FPGA_AURA-In2_Cu.gbr: closest pair of disconnected copper islands at (35.2, 7.275) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 75000
+abs_tol = 100
+source = "FPGA_AURA-In3_Cu.gbr: closest pair of disconnected copper islands at (35.2, 7.275) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 100000
+abs_tol = 100
+source = "FPGA_AURA-In4_Cu.gbr: closest pair of disconnected copper islands at (28.95, 1.5) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner5"
+expect = 75000
+abs_tol = 100
+source = "FPGA_AURA-In5_Cu.gbr: closest pair of disconnected copper islands at (35.2, 7.275) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner6"
+expect = 100000
+abs_tol = 100
+source = "FPGA_AURA-In6_Cu.gbr: closest pair of disconnected copper islands at (28.95, 1.5) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner7"
+expect = 75000
+abs_tol = 100
+source = "FPGA_AURA-In7_Cu.gbr: closest pair of disconnected copper islands at (35.2, 7.275) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner8"
+expect = 100000
+abs_tol = 100
+source = "FPGA_AURA-In8_Cu.gbr: closest pair of disconnected copper islands at (28.95, 1.5) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 150000
+source = "FPGA_AURA-In2_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 2 of 6 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner3"
+expect = 150000
+source = "FPGA_AURA-In3_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 54 of 55 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner5"
+expect = 100000
+source = "FPGA_AURA-In5_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 91 of 95 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner7"
+expect = 100000
+source = "FPGA_AURA-In7_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 142 of 151 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 129800
+source = "FPGA_AURA-B_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 161 of 171 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 99331
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2 mm hole at (4.643, 15.198) mm on FPGA_AURA-F_Cu.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_spacing_bottom: 2 pairs of copper pieces touch without overlapping, so which pieces count as separate islands depends on rounding
+# no answer: min_line_width_top: the smallest round aperture is 0.117 mm, but none of its 2 draws keeps its own width in the final copper
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner4: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner6: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner8: the layer has no draw with a round aperture (flashes and regions only)

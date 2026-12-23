@@ -37,3 +37,156 @@ name = "outline_height"
 expect = 255000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in psc_carrier_brd-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 241.35 x 255.05 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 5722759799
+rel_tol = 0.0001
+source = "psc_carrier_brd-F_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 56799637542
+rel_tol = 0.0001
+source = "psc_carrier_brd-In1_Cu - GND.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 31487240387
+rel_tol = 0.0001
+source = "psc_carrier_brd-In2_Cu - Signal.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 56799637542
+rel_tol = 0.0001
+source = "psc_carrier_brd-In3_Cu - GND.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 35969802782
+rel_tol = 0.0001
+source = "psc_carrier_brd-In4_Cu - PWR.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner5"
+expect = 29625641899
+rel_tol = 0.0001
+source = "psc_carrier_brd-In5_Cu -PWR.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner6"
+expect = 56799637542
+rel_tol = 0.0001
+source = "psc_carrier_brd-In6_Cu - GND.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner7"
+expect = 34970789970
+rel_tol = 0.0001
+source = "psc_carrier_brd-In7_Cu - SIG.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner8"
+expect = 56799637542
+rel_tol = 0.0001
+source = "psc_carrier_brd-In8_Cu - GND.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 3725427914
+rel_tol = 0.0001
+source = "psc_carrier_brd-B_Cu.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.07 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-F_Cu.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 120003
+abs_tol = 100
+source = "psc_carrier_brd-In1_Cu - GND.gbr: closest pair of disconnected copper islands at (155.4411, -309.4575) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 223 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-In2_Cu - Signal.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 120003
+abs_tol = 100
+source = "psc_carrier_brd-In3_Cu - GND.gbr: closest pair of disconnected copper islands at (155.4411, -309.4575) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 223 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-In4_Cu - PWR.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_spacing_inner5"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-In5_Cu -PWR.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_spacing_inner6"
+expect = 120003
+abs_tol = 100
+source = "psc_carrier_brd-In6_Cu - GND.gbr: closest pair of disconnected copper islands at (155.4411, -309.4575) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 223 nm"
+
+[[facts]]
+name = "min_spacing_inner7"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-In7_Cu - SIG.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_spacing_inner8"
+expect = 120003
+abs_tol = 100
+source = "psc_carrier_brd-In8_Cu - GND.gbr: closest pair of disconnected copper islands at (155.4411, -309.4575) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 223 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 70821
+abs_tol = 100
+source = "psc_carrier_brd-B_Cu.gbr: closest pair of disconnected copper islands at (286.8657, -234.9317) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 128 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 110000
+source = "psc_carrier_brd-F_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 22 of 28 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 150000
+source = "psc_carrier_brd-In2_Cu - Signal.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 158 of 175 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner7"
+expect = 150000
+source = "psc_carrier_brd-In7_Cu - SIG.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 76 of 91 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 110000
+source = "psc_carrier_brd-B_Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 9 of 11 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 149293
+abs_tol = 100
+source = "minimum over all copper layers at the 0.3 mm hole at (264.162, -225.412) mm on psc_carrier_brd-F_Cu.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner3: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner4: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner5: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner6: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner8: the layer has no draw with a round aperture (flashes and regions only)
