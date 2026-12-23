@@ -118,7 +118,7 @@ source = "DM3370.G1: smallest round aperture used by dark D01 draws, read by a o
 [[facts]]
 name = "min_line_width_inner2"
 expect = 101000
-source = "DM3370.G2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 914 of 1003 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "DM3370.G2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 914 of 1003 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px; 914 without and 915 with the zero-length draw at (-6.8933, 45.9652) mm"
 
 [[facts]]
 name = "min_line_width_inner3"

@@ -165,8 +165,8 @@ source = "minimum over the copper layers each hole passes through (span given in
 # no answer: min_spacing_inner7: 20 pairs of copper pieces touch without overlapping, so which pieces count as separate islands depends on rounding
 # no answer: min_spacing_inner8: 22 pairs of copper pieces touch without overlapping, so which pieces count as separate islands depends on rounding
 # no answer: min_line_width_top: the smallest round aperture is 0.0635 mm, but its only draw does not keep its own width in the final copper
-# no answer: min_line_width_inner1: the smallest round aperture is 0.061 mm, but none of its 16 draws keeps its own width in the final copper
+# no answer: min_line_width_inner1: the smallest round aperture is 0.06096 mm, but none of its 16 draws keeps its own width in the final copper
 # no answer: min_line_width_inner2: the smallest round aperture is 0.0508 mm, but none of its 5 draws keeps its own width in the final copper
-# no answer: min_line_width_inner3: the smallest round aperture is 0.061 mm, but none of its 13 draws keeps its own width in the final copper
+# no answer: min_line_width_inner3: the smallest round aperture is 0.06096 mm, but none of its 13 draws keeps its own width in the final copper
 # no answer: min_line_width_inner4: the smallest round aperture is 0.0508 mm, but none of its 2 draws keeps its own width in the final copper
-# no answer: min_line_width_inner5: the smallest round aperture is 0.0584 mm, but its only draw does not keep its own width in the final copper
+# no answer: min_line_width_inner5: the smallest round aperture is 0.05842 mm, but its only draw does not keep its own width in the final copper
