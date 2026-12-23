@@ -84,17 +84,17 @@ source = "APmini-B.Cu.gbr: closest pair of disconnected copper islands at (41.55
 [[facts]]
 name = "min_line_width_top"
 expect = 250000
-source = "APmini-F.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 109 of 139 such draws keep their own width in the final copper"
+source = "APmini-F.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 115 of 139 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_line_width_inner2"
 expect = 250000
-source = "APmini-In2.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 3 of 30 such draws keep their own width in the final copper"
+source = "APmini-In2.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 5 of 30 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_line_width_bottom"
 expect = 250000
-source = "APmini-B.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 18 of 23 such draws keep their own width in the final copper"
+source = "APmini-B.Cu.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 20 of 23 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_annular_ring"

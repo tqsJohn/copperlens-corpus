@@ -55,7 +55,7 @@ source = "copper_bottom.gbr: closest pair of disconnected copper islands at (52.
 [[facts]]
 name = "min_line_width_top"
 expect = 406400
-source = "copper_top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 65 of 67 such draws keep their own width in the final copper"
+source = "copper_top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 66 of 67 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_line_width_bottom"
