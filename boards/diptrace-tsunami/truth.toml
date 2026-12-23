@@ -32,3 +32,66 @@ name = "outline_height"
 expect = 79999840
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in tsunami.outline.gm1 (board outline file), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 871231278
+rel_tol = 0.0001
+source = "tsunami.front.gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 3543464860
+rel_tol = 0.0001
+source = "tsunami.inner1.g2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 3476226751
+rel_tol = 0.0001
+source = "tsunami.inner2.g3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 283512047
+rel_tol = 0.0001
+source = "tsunami.back.gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.12 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 134620
+abs_tol = 100
+source = "tsunami.front.gtl: closest pair of disconnected copper islands at (36.1239, 21.1125) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 20 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 160069
+abs_tol = 100
+source = "tsunami.inner1.g2: closest pair of disconnected copper islands at (20.3824, 56.6831) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 97 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 161602
+abs_tol = 100
+source = "tsunami.inner2.g3: closest pair of disconnected copper islands at (36.7037, 88.6932) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 192 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 159048
+abs_tol = 100
+source = "tsunami.back.gbl: closest pair of disconnected copper islands at (43.443, 74.558) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 22 nm"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 203200
+source = "tsunami.back.gbl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 14 of 15 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 149860
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2997 mm hole at (17.4523, 86.2) mm on tsunami.front.gtl: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_top: the smallest round aperture is 0.1524 mm, but none of its 546 draws keeps its own width in the final copper
+# no answer: min_line_width_inner1: the smallest round aperture is 0.2032 mm, but its only draw does not keep its own width in the final copper
+# no answer: min_line_width_inner2: the smallest round aperture is 0.2032 mm, but its only draw does not keep its own width in the final copper

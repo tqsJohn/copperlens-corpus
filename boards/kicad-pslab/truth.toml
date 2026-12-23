@@ -37,3 +37,70 @@ name = "outline_height"
 expect = 53310000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in PSLab-Edge_Cuts.gbr (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 99.13 x 53.41 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1296112551
+rel_tol = 0.0001
+source = "PSLab-L1_Front.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 5084483791
+rel_tol = 0.0001
+source = "PSLab-L2_Ground.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1035069939
+rel_tol = 0.0001
+source = "PSLab-L3_Power.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.10 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 566672665
+rel_tol = 0.0001
+source = "PSLab-L4_Signal.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.14 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 50000
+abs_tol = 100
+source = "PSLab-L1_Front.gbr: closest pair of disconnected copper islands at (107.3, -69.25) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 150012
+abs_tol = 100
+source = "PSLab-L2_Ground.gbr: closest pair of disconnected copper islands at (156.4909, -84.4538) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 41 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 85600
+abs_tol = 100
+source = "PSLab-L3_Power.gbr: closest pair of disconnected copper islands at (123.65, -98.4928) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 85600
+abs_tol = 100
+source = "PSLab-L4_Signal.gbr: closest pair of disconnected copper islands at (123.65, -98.4928) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 150000
+source = "PSLab-L1_Front.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 866 of 1065 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 150000
+source = "PSLab-L3_Power.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 21 of 29 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 98400
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2997 mm hole at (187.4012, -83.8987) mm on PSLab-L1_Front.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_bottom: the smallest round aperture is 0.01 mm, but none of its 132 draws keeps its own width in the final copper

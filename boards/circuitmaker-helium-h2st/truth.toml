@@ -32,3 +32,40 @@ name = "outline_height"
 expect = 56000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in H2ST-Dev V1.0.GKO (keep-out layer, the only layer with a board contour), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 3742133103
+rel_tol = 0.0001
+source = "H2ST-Dev V1.0.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 4033868932
+rel_tol = 0.0001
+source = "H2ST-Dev V1.0.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 253917
+abs_tol = 100
+source = "H2ST-Dev V1.0.GTL: closest pair of disconnected copper islands at (26.0031, 31.9969) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.102 um/px within 5 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 253917
+abs_tol = 100
+source = "H2ST-Dev V1.0.GBL: closest pair of disconnected copper islands at (12.2031, 33.9969) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.102 um/px within 5 nm"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 500000
+source = "H2ST-Dev V1.0.GBL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 103 of 105 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 175000
+abs_tol = 100
+source = "minimum over all copper layers at the 0.33 mm hole at (36.85, 22.805) mm on H2ST-Dev V1.0.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_top: the smallest round aperture is 0.254 mm, but none of its 2 draws keeps its own width in the final copper

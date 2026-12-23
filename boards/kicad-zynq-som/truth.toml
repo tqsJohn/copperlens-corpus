@@ -37,3 +37,129 @@ name = "outline_height"
 expect = 42000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in Zynq_SoM-Edge_Cuts.gm1 (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 50.1 x 42.1 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 693575428
+rel_tol = 0.0001
+source = "Zynq_SoM-L1 (Sig).gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.19 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 1870811407
+rel_tol = 0.0001
+source = "Zynq_SoM-L2 (Gnd).g1: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1806549095
+rel_tol = 0.0001
+source = "Zynq_SoM-L3 (Pwr).g2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 1295976919
+rel_tol = 0.0001
+source = "Zynq_SoM-L4 (Sig+Pwr).g3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.11 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 1870811407
+rel_tol = 0.0001
+source = "Zynq_SoM-L5 (Gnd).g4: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner5"
+expect = 771820908
+rel_tol = 0.0001
+source = "Zynq_SoM-L6 (Sig+Pwr).g5: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.27 %"
+
+[[facts]]
+name = "copper_area_inner6"
+expect = 1870811407
+rel_tol = 0.0001
+source = "Zynq_SoM-L7 (Gnd).g6: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 621225800
+rel_tol = 0.0001
+source = "Zynq_SoM-L8 (Sig).gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.07 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 107005
+abs_tol = 100
+source = "Zynq_SoM-L1 (Sig).gtl: closest pair of disconnected copper islands at (126.0392, -99.547) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 77 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 127499
+abs_tol = 100
+source = "Zynq_SoM-L2 (Gnd).g1: closest pair of disconnected copper islands at (115.547, -92.7954) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 91 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 75000
+abs_tol = 100
+source = "Zynq_SoM-L4 (Sig+Pwr).g3: closest pair of disconnected copper islands at (122.875, -131.56) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 127499
+abs_tol = 100
+source = "Zynq_SoM-L5 (Gnd).g4: closest pair of disconnected copper islands at (115.547, -92.7954) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 91 nm"
+
+[[facts]]
+name = "min_spacing_inner5"
+expect = 124549
+abs_tol = 100
+source = "Zynq_SoM-L6 (Sig+Pwr).g5: closest pair of disconnected copper islands at (126.5498, -122.7286) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 77 nm"
+
+[[facts]]
+name = "min_spacing_inner6"
+expect = 127499
+abs_tol = 100
+source = "Zynq_SoM-L7 (Gnd).g6: closest pair of disconnected copper islands at (115.547, -92.7954) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 91 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 124999
+abs_tol = 100
+source = "Zynq_SoM-L8 (Sig).gbl: closest pair of disconnected copper islands at (134.4, -112.7) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 100000
+source = "Zynq_SoM-L1 (Sig).gtl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 172 of 214 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 500000
+source = "Zynq_SoM-L3 (Pwr).g2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 2 of 2 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner3"
+expect = 100000
+source = "Zynq_SoM-L4 (Sig+Pwr).g3: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 44 of 47 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner5"
+expect = 100000
+source = "Zynq_SoM-L6 (Sig+Pwr).g5: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 297 of 306 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 100000
+source = "Zynq_SoM-L8 (Sig).gbl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 73 of 79 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 49333
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2 mm hole at (142.952, -93.639) mm on Zynq_SoM-L1 (Sig).gtl: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_spacing_inner2: 1 pair of copper pieces touches without overlapping, so which pieces count as separate islands depends on rounding
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner4: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner6: the layer has no draw with a round aperture (flashes and regions only)

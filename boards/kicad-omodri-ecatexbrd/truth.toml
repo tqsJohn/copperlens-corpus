@@ -32,3 +32,104 @@ name = "outline_height"
 expect = 50000000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in EcatExBrd-Edge_Cuts.gml (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 1965277010
+rel_tol = 0.0001
+source = "EcatExBrd-F_Cu.gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 2032884056
+rel_tol = 0.0001
+source = "EcatExBrd-In1_Cu.gl2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 1999879355
+rel_tol = 0.0001
+source = "EcatExBrd-In2_Cu.gl3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 1955399442
+rel_tol = 0.0001
+source = "EcatExBrd-In3_Cu.gl4: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 2106378391
+rel_tol = 0.0001
+source = "EcatExBrd-In4_Cu.gl5: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 1851126342
+rel_tol = 0.0001
+source = "EcatExBrd-B_Cu.gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.05 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 74013
+abs_tol = 100
+source = "EcatExBrd-F_Cu.gtl: closest pair of disconnected copper islands at (135.5189, -65.8468) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 9 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 121111
+abs_tol = 100
+source = "EcatExBrd-In1_Cu.gl2: closest pair of disconnected copper islands at (116.8333, -53.0506) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 123 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 127001
+abs_tol = 100
+source = "EcatExBrd-In2_Cu.gl3: closest pair of disconnected copper islands at (110.2, -84.648) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 127000
+abs_tol = 100
+source = "EcatExBrd-In3_Cu.gl4: closest pair of disconnected copper islands at (115.23, -62.743) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 148770
+abs_tol = 100
+source = "EcatExBrd-In4_Cu.gl5: closest pair of disconnected copper islands at (128.9966, -73.9691) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 12 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 131976
+abs_tol = 100
+source = "EcatExBrd-B_Cu.gbl: closest pair of disconnected copper islands at (113.267, -84.9366) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 40 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 127000
+source = "EcatExBrd-F_Cu.gtl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 73 of 11137 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 127000
+source = "EcatExBrd-In2_Cu.gl3: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 248 of 8362 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner3"
+expect = 127000
+source = "EcatExBrd-In3_Cu.gl4: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 320 of 8068 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 127000
+source = "EcatExBrd-B_Cu.gbl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 116 of 16379 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 124500
+abs_tol = 100
+source = "minimum over all copper layers at the 0.35 mm hole at (139.75, -78.227) mm on EcatExBrd-In1_Cu.gl2: hole centre to pad edge minus hole radius; plating not declared in the drill file; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_inner1: the smallest round aperture is 0.127 mm, but none of its 16089 draws keeps its own width in the final copper
+# no answer: min_line_width_inner4: the smallest round aperture is 0.127 mm, but none of its 8925 draws keeps its own width in the final copper

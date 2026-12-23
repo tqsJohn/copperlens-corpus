@@ -37,3 +37,111 @@ name = "outline_height"
 expect = 27250000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in Expansion_Card_Retrofit-Edge_Cuts.gm1 (Profile,NP), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 24.05 x 27.3 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 184534150
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-F_Cu.gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 ppm, gerbv 2.10 raster at 4 um/px within 0.42 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 528710555
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In1_Cu(GND).g1: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 365152792
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In2_Cu.g2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 528710555
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In3_Cu(GND).g3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 501169149
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In4_Cu(1V1).g4: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner5"
+expect = 507169315
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In5_Cu(2V5).g5: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner6"
+expect = 528710555
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-In6_Cu(GND).g6: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 212535525
+rel_tol = 0.0001
+source = "Expansion_Card_Retrofit-B_Cu.gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 80790
+abs_tol = 100
+source = "Expansion_Card_Retrofit-F_Cu.gtl: closest pair of disconnected copper islands at (6.07, 11.8992) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 10 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 43565
+abs_tol = 100
+source = "Expansion_Card_Retrofit-In2_Cu.g2: closest pair of disconnected copper islands at (18.4466, 0.8674) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 152 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 120415
+abs_tol = 100
+source = "Expansion_Card_Retrofit-In4_Cu(1V1).g4: closest pair of disconnected copper islands at (21.9846, 16.4669) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 112 nm"
+
+[[facts]]
+name = "min_spacing_inner5"
+expect = 102097
+abs_tol = 100
+source = "Expansion_Card_Retrofit-In5_Cu(2V5).g5: closest pair of disconnected copper islands at (0.5562, 23.2789) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 130 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 85427
+abs_tol = 100
+source = "Expansion_Card_Retrofit-B_Cu.gbl: closest pair of disconnected copper islands at (1.9869, 5.5673) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 34 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 90000
+source = "Expansion_Card_Retrofit-F_Cu.gtl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 201 of 223 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 90000
+source = "Expansion_Card_Retrofit-In2_Cu.g2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 35 of 35 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 90000
+source = "Expansion_Card_Retrofit-B_Cu.gbl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 95 of 104 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 99307
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2 mm hole at (10.353, 24.097) mm on Expansion_Card_Retrofit-F_Cu.gtl: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_spacing_inner1: the layer is a single copper island
+# no answer: min_spacing_inner3: the layer is a single copper island
+# no answer: min_spacing_inner6: the layer is a single copper island
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner3: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner4: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner5: the smallest round aperture is 0.1524 mm, but none of its 2 draws keeps its own width in the final copper
+# no answer: min_line_width_inner6: the layer has no draw with a round aperture (flashes and regions only)

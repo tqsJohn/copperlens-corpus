@@ -32,3 +32,62 @@ name = "outline_height"
 expect = 144999964
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in MPPT PCB - PCB design - Board Outline.gbr (Board Outline file), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 6636553364
+rel_tol = 0.0001
+source = "MPPT PCB - PCB design - Top Copper.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.08 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 26096948912
+rel_tol = 0.0001
+source = "MPPT PCB - PCB design - Inner 1 Top.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 10777561073
+rel_tol = 0.0001
+source = "MPPT PCB - PCB design - Inner 2 Bot.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 23444855100
+rel_tol = 0.0001
+source = "MPPT PCB - PCB design - Bottom Copper.gbr: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 219964
+abs_tol = 100
+source = "MPPT PCB - PCB design - Top Copper.gbr: closest pair of disconnected copper islands at (72.0954, 46.2234) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 136 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 266241
+abs_tol = 100
+source = "MPPT PCB - PCB design - Inner 1 Top.gbr: closest pair of disconnected copper islands at (182.2137, 64.9492) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.106 um/px within 4 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 284773
+abs_tol = 100
+source = "MPPT PCB - PCB design - Inner 2 Bot.gbr: closest pair of disconnected copper islands at (142.0656, 15.6826) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.114 um/px within 5 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 202692
+abs_tol = 100
+source = "MPPT PCB - PCB design - Bottom Copper.gbr: closest pair of disconnected copper islands at (16.6454, 63.4622) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 9 nm"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 149987
+abs_tol = 100
+source = "minimum over all copper layers at the 1 mm hole at (31.8455, 10.9035) mm on MPPT PCB - PCB design - Top Copper.gbr: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_top: the smallest round aperture is 0.127 mm, but none of its 74 draws keeps its own width in the final copper
+# no answer: min_line_width_inner1: the smallest round aperture is 0.127 mm, but none of its 1036 draws keeps its own width in the final copper
+# no answer: min_line_width_inner2: the smallest round aperture is 0.127 mm, but none of its 633 draws keeps its own width in the final copper
+# no answer: min_line_width_bottom: the smallest round aperture is 0.127 mm, but none of its 1364 draws keeps its own width in the final copper

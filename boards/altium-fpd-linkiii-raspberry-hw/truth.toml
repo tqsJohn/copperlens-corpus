@@ -74,7 +74,7 @@ source = "fpdlink2raspi_Copper_Signal_Bot.gbr: closest pair of disconnected copp
 [[facts]]
 name = "min_line_width_top"
 expect = 130140
-source = "fpdlink2raspi_Copper_Signal_Top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 84 of 117 such draws keep their own width in the final copper"
+source = "fpdlink2raspi_Copper_Signal_Top.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 86 of 117 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_line_width_inner1"
@@ -84,7 +84,7 @@ source = "fpdlink2raspi_Copper_Signal_1.gbr: smallest round aperture used by dar
 [[facts]]
 name = "min_line_width_bottom"
 expect = 130140
-source = "fpdlink2raspi_Copper_Signal_Bot.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 20 of 25 such draws keep their own width in the final copper"
+source = "fpdlink2raspi_Copper_Signal_Bot.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 22 of 25 such draws keep their own width in the final copper"
 
 [[facts]]
 name = "min_annular_ring"
