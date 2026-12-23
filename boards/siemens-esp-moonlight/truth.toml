@@ -60,12 +60,12 @@ source = "bottom.pho: closest pair of disconnected copper islands at (476.807, 3
 [[facts]]
 name = "min_line_width_top"
 expect = 25400
-source = "01_top.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 2899 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "01_top.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 5 of 2899 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
 
 [[facts]]
 name = "min_line_width_bottom"
 expect = 25400
-source = "bottom.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 1271 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "bottom.pho: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 5 of 1271 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
 
 [[facts]]
 name = "min_annular_ring"

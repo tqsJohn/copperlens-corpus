@@ -89,12 +89,12 @@ source = "PSLab-L4_Signal.gbr: closest pair of disconnected copper islands at (1
 [[facts]]
 name = "min_line_width_top"
 expect = 150000
-source = "PSLab-L1_Front.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 798 of 1065 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "PSLab-L1_Front.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 866 of 1065 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
 
 [[facts]]
 name = "min_line_width_inner2"
 expect = 150000
-source = "PSLab-L3_Power.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 20 of 29 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "PSLab-L3_Power.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 21 of 29 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
 
 [[facts]]
 name = "min_annular_ring"

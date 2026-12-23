@@ -65,7 +65,7 @@ source = "ANATHING-BASE_OSH - Top Copper.gbr: smallest round aperture used by da
 [[facts]]
 name = "min_line_width_bottom"
 expect = 127000
-source = "ANATHING-BASE_OSH - Bottom Copper.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 22 of 7350 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+source = "ANATHING-BASE_OSH - Bottom Copper.gbr: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 28 of 7350 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px; 24 with the start and 26 with the end radius of arcs whose two radii differ"
 
 [[facts]]
 name = "min_annular_ring"
