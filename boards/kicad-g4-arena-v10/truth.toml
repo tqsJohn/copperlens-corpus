@@ -37,3 +37,96 @@ name = "outline_height"
 expect = 228600000
 abs_tol = 500000
 source = "centreline bbox of the outer closed contour in teensy_arena_12-12-Edge_Cuts.gm1 (Profile,NP; the round inner cut-out is a separate contour), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um; gbrjob Size 228.9 x 228.9 incl. line width"
+
+[[facts]]
+name = "copper_area_top"
+expect = 4173849712
+rel_tol = 0.0001
+source = "teensy_arena_12-12-F_Cu.gtl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 31765453172
+rel_tol = 0.0001
+source = "teensy_arena_12-12-In1_Cu.g2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 31746715912
+rel_tol = 0.0001
+source = "teensy_arena_12-12-In2_Cu.g3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 31742510719
+rel_tol = 0.0001
+source = "teensy_arena_12-12-In3_Cu.g4: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 31765453172
+rel_tol = 0.0001
+source = "teensy_arena_12-12-In4_Cu.g5: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 3182814922
+rel_tol = 0.0001
+source = "teensy_arena_12-12-B_Cu.gbl: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 199515
+abs_tol = 100
+source = "teensy_arena_12-12-F_Cu.gtl: closest pair of disconnected copper islands at (147.0351, -283.2917) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 70 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 200498
+abs_tol = 100
+source = "teensy_arena_12-12-In1_Cu.g2: closest pair of disconnected copper islands at (246.3422, -118.8519) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 109 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 200499
+abs_tol = 100
+source = "teensy_arena_12-12-In2_Cu.g3: closest pair of disconnected copper islands at (290.6558, -268.6728) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 106 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 200499
+abs_tol = 100
+source = "teensy_arena_12-12-In3_Cu.g4: closest pair of disconnected copper islands at (238.8014, -245.8966) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 58 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 200498
+abs_tol = 100
+source = "teensy_arena_12-12-In4_Cu.g5: closest pair of disconnected copper islands at (246.3422, -118.8519) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 109 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 200000
+abs_tol = 100
+source = "teensy_arena_12-12-B_Cu.gbl: closest pair of disconnected copper islands at (262.2844, -262.0818) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 1 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 200000
+source = "teensy_arena_12-12-F_Cu.gtl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 3053 of 4855 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 200000
+source = "teensy_arena_12-12-B_Cu.gbl: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 881 of 955 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = 148386
+abs_tol = 100
+source = "minimum over all copper layers at the 0.2997 mm hole at (74.2975, -232.8393) mm on teensy_arena_12-12-F_Cu.gtl: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
+
+# no answer: min_line_width_inner1: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner2: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner3: the layer has no draw with a round aperture (flashes and regions only)
+# no answer: min_line_width_inner4: the layer has no draw with a round aperture (flashes and regions only)

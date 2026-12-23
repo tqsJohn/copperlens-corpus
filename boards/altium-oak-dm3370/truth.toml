@@ -32,3 +32,111 @@ name = "outline_height"
 expect = 103426000
 abs_tol = 500000
 source = "centreline bbox of all strokes (outer contour with 8 gaps of at most 0.054 mm, one cutout inside it) in DM3370.GM1 (mechanical 1), one-off RS-274X script; gerbonara 1.5.0 agrees within 1 um"
+
+[[facts]]
+name = "copper_area_top"
+expect = 7209944424
+rel_tol = 0.0001
+source = "DM3370.GTL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner1"
+expect = 8447386053
+rel_tol = 0.0001
+source = "DM3370.G1: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner2"
+expect = 7226271103
+rel_tol = 0.0001
+source = "DM3370.G2: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.06 %"
+
+[[facts]]
+name = "copper_area_inner3"
+expect = 8312495295
+rel_tol = 0.0001
+source = "DM3370.G3: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.01 %"
+
+[[facts]]
+name = "copper_area_inner4"
+expect = 8408680379
+rel_tol = 0.0001
+source = "DM3370.G4: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.02 %"
+
+[[facts]]
+name = "copper_area_bottom"
+expect = 7523158111
+rel_tol = 0.0001
+source = "DM3370.GBL: exact-geometry composition of all dark/clear objects; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 ppm, gerbv 2.10 raster at 4 um/px within 0.03 %"
+
+[[facts]]
+name = "min_spacing_top"
+expect = 49208
+abs_tol = 100
+source = "DM3370.GTL: closest pair of disconnected copper islands at (20.3576, 10.4395) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 71 nm"
+
+[[facts]]
+name = "min_spacing_inner1"
+expect = 101555
+abs_tol = 100
+source = "DM3370.G1: closest pair of disconnected copper islands at (-40.88, 4.6178) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 90 nm"
+
+[[facts]]
+name = "min_spacing_inner2"
+expect = 88804
+abs_tol = 100
+source = "DM3370.G2: closest pair of disconnected copper islands at (-24.9064, 14.1951) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 2 nm, gerbv 2.10 zoom at 0.1 um/px within 6 nm"
+
+[[facts]]
+name = "min_spacing_inner3"
+expect = 101546
+abs_tol = 100
+source = "DM3370.G3: closest pair of disconnected copper islands at (1.6133, 25.6033) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 30 nm"
+
+[[facts]]
+name = "min_spacing_inner4"
+expect = 88852
+abs_tol = 100
+source = "DM3370.G4: closest pair of disconnected copper islands at (-34.7485, 28.081) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 5 nm"
+
+[[facts]]
+name = "min_spacing_bottom"
+expect = 20971
+abs_tol = 100
+source = "DM3370.GBL: closest pair of disconnected copper islands at (23.864, -2.2925) mm; one-off RS-274X script and gerbonara 1.6.3 geometry agree within 1 nm, gerbv 2.10 zoom at 0.1 um/px within 69 nm"
+
+[[facts]]
+name = "min_line_width_top"
+expect = 101000
+source = "DM3370.GTL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 980 of 1271 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner1"
+expect = 150000
+source = "DM3370.G1: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 4 of 4 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner2"
+expect = 101000
+source = "DM3370.G2: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 914 of 1003 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner3"
+expect = 102000
+source = "DM3370.G3: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 2 of 2 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_inner4"
+expect = 102000
+source = "DM3370.G4: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 111 of 131 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_line_width_bottom"
+expect = 101000
+source = "DM3370.GBL: smallest round aperture used by dark D01 draws, read by a one-off RS-274X script and gerbonara 1.6.3 (identical); 167 of 261 such draws keep their own width in the final copper, one of them measured in a gerbv 2.10 zoom at 0.1 um/px"
+
+[[facts]]
+name = "min_annular_ring"
+expect = -150000
+abs_tol = 100
+source = "minimum over all copper layers at the 3 mm hole at (-17.615, -9.101) mm on DM3370.G1: hole centre to pad edge minus hole radius; negative because the flashed pad is smaller than the plated hole; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 1 nm"
