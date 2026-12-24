@@ -101,3 +101,5 @@ name = "min_annular_ring"
 expect = 100000
 abs_tol = 100
 source = "minimum over all copper layers at the 0.4 mm hole at (34.5, -36.75) mm on APmini-F.Cu.gbr: hole centre to pad edge minus hole radius; plating not declared in the merged drill file; two G85 slots excluded; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"
+
+# no answer: min_line_width_inner1: the smallest round aperture is 0.25 mm, but none of its 16 draws keeps its own width in the final copper

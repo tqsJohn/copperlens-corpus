@@ -62,3 +62,5 @@ name = "min_annular_ring"
 expect = 152500
 abs_tol = 100
 source = "minimum over all copper layers at the 0.305 mm hole at (0.061, -17.353) mm on Gerber_TopLayer.GTL: hole centre to pad edge minus hole radius; one-off RS-274X/Excellon scripts and gerbonara 1.6.3 agree within 10 nm"
+
+# no answer: min_line_width_bottom: the smallest round aperture is 0.203 mm, but none of its 267 draws keeps its own width in the final copper
